@@ -19,9 +19,9 @@ _A point-of-sale system with a customer-facing menu, table management, and reser
 
 **Topics:** `restaurant-pos` · `multi-tenant` · `self-hosted` · `docker` · `fastapi` · `angular` · `postgresql` · `stripe` · `kitchen-display`
 
-**[Try the Tera demo →](https://donor-chart-kinds-warming.trycloudflare.com/)** · **[Demo guide](docs/tera-demo.md)**
+**[Try the Tera demo →](https://web-2cea.prg1.zerops.app/)** · **[Demo guide](docs/tera-demo.md)**
 
-Temporary hackathon hosting: the demo requires the local machine and tunnel to remain running.
+Hosted on Zerops with stable HTTPS, independent of any local machine or tunnel. Staff login: `demo@tera.test` / `TeraDemo2026!`. Courier login: `demo-courier@tera.test` / `TeraCourier2026!`. Expected cost is ~$7.75/mo; the shared Zerops subdomain has a 50MB upload cap and is not production-grade.
 
 ---
 </div>
