@@ -168,6 +168,8 @@ preparation and the clean-database bootstrap procedure are documented in the
 
 | Purpose | URL |
 |--------|-----|
+| **Hosted demo (Zerops, stable HTTPS)** | https://web-2cea.prg1.zerops.app/ |
+| **Hosted health check** | https://web-2cea.prg1.zerops.app/api/health |
 | **Unified app (frontend + API via HAProxy)** | http://localhost:4202 |
 | **API docs (Swagger)** | http://localhost:4202/api/docs |
 | **Health check** | http://localhost:4202/api/health |
