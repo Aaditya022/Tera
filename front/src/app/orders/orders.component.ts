@@ -2657,7 +2657,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
   showRemovedItems = false;
   viewMode = signal<'active' | 'not_paid' | 'history' | 'delivery'>('active');
 
-  /** Satisfecho Delivery create / edit forms */
+  /** Tera Delivery create / edit forms */
   createDeliveryOpen = signal(false);
   editDeliveryOrder = signal<Order | null>(null);
   creatingDelivery = signal(false);
