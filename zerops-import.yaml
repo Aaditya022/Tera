@@ -9,8 +9,8 @@ project:
   vault:
     PRODUCTION: "true"
     ROOT_PATH: /api
-    CORS_ORIGINS: https://tera.zerops.app
-    PUBLIC_APP_BASE_URL: https://tera.zerops.app
+    CORS_ORIGINS: https://web-2cea.prg1.zerops.app
+    PUBLIC_APP_BASE_URL: https://web-2cea.prg1.zerops.app
     SECRET_KEY:
       value: <@generateRandomString(32)>
       sensitive: true
