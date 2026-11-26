@@ -121,13 +121,12 @@ export class SeoService {
 
   /** Public /features/:slug detail pages (fixed English meta for crawlers). */
   applyFeatureDetail(path: string, title: string, description: string): void {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://satisfecho.de';
-    this.applyTags({ title, description, path }, origin);
+    this.applyTags({ title, description, path }, this.runtimeOrigin());
   }
 
   applyForUrl(rawUrl: string): void {
     const path = this.normalizePath(rawUrl);
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://satisfecho.de';
+    const origin = this.runtimeOrigin();
 
     if (this.isNoindexPath(path)) {
       this.applyTags({
