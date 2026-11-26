@@ -7,6 +7,7 @@ import { ApiService, type TenantSummary } from '../services/api.service';
 import { ApiErrorMessageService } from '../services/api-error-message.service';
 import { LanguagePickerComponent } from '../shared/language-picker.component';
 import { LegalLinksComponent } from '../shared/legal-links.component';
+import { TERA_BRANDING } from '../shared/branding';
 
 @Component({
   selector: 'app-login',
