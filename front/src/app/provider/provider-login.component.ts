@@ -5,6 +5,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ApiService } from '../services/api.service';
 import { ApiErrorMessageService } from '../services/api-error-message.service';
 import { LegalLinksComponent } from '../shared/legal-links.component';
+import { TERA_BRANDING } from '../shared/branding';
 
 @Component({
   selector: 'app-provider-login',
