@@ -1142,7 +1142,7 @@ ModuleRegistry.registerModules([
           </div>
         }
 
-        <!-- Edit Satisfecho Delivery metadata Modal -->
+        <!-- Edit Tera Delivery metadata Modal -->
         @if (editDeliveryOrder(); as dOrder) {
           <div class="modal-overlay">
             <div class="modal modal-order-edit" (click)="$event.stopPropagation()" appFocusFirstInput>
