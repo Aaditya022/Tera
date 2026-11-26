@@ -2920,7 +2920,7 @@ export class ApiService {
     );
   }
 
-  /** Tenant users with courier role (for Satisfecho Delivery assign). Uses ORDER_READ-scoped endpoint. */
+  /** Tenant users with courier role (for Tera Delivery assign). Uses ORDER_READ-scoped endpoint. */
   getCouriers(): Observable<User[]> {
     return this.http.get<User[]>(`${this.apiUrl}/users/couriers`).pipe(
       catchError(() => of([]))
@@ -2937,7 +2937,7 @@ export class ApiService {
     return this.http.post<SatisfechoDeliveryOrderResponse>(`${this.apiUrl}/orders/satisfecho-delivery`, body);
   }
 
-  /** Public guest: create Satisfecho Delivery order (address + phone required). */
+  /** Public guest: create Tera Delivery order (address + phone required). */
   createPublicSatisfechoDeliveryOrder(
     tenantId: number,
     body: PublicSatisfechoDeliveryOrderCreate,
