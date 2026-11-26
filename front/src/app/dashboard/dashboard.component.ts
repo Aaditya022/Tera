@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SidebarComponent } from '../shared/sidebar.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { TERA_BRANDING } from '../shared/branding';
 import { PermissionService } from '../services/permission.service';
 import {
   ApiService,
