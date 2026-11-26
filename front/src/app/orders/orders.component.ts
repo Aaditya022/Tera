@@ -2796,7 +2796,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
     if (tid != null) list = list.filter(o => o.table_id === tid);
     return list;
   });
-  /** Satisfecho Delivery + marketplace delivery orders (Delivery tab). */
+  /** Tera Delivery + marketplace delivery orders (Delivery tab). */
   deliveryOrders = computed(() => {
     return this.orders().filter(o => this.isDeliveryChannel(o));
   });
