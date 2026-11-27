@@ -276,4 +276,6 @@ import { TERA_BRANDING } from '../shared/branding';
     `,
   ],
 })
-export class AboutPageComponent {}
+export class AboutPageComponent {
+  protected readonly TERA = TERA_BRANDING;
+}
