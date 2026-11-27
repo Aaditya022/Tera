@@ -41,7 +41,7 @@ import { TERA_BRANDING } from './branding';
             <a routerLink="/about" data-testid="landing-about">{{ 'LANDING.NAV_ABOUT' | translate }}</a>
             <a routerLink="/manual-usuario" data-testid="landing-user-manual">{{ 'LANDING.USER_MANUAL' | translate }}</a>
             <a
-              href="https://github.com/satisfecho/pos/discussions"
+              [href]="TERA.discussionsUrl"
               target="_blank"
               rel="noopener noreferrer"
               data-testid="landing-contact-us"
@@ -58,7 +58,7 @@ import { TERA_BRANDING } from './branding';
             >{{ version || '0.0.0' }} <span class="landing-commit">{{ commitHash || '' }}</span></span
           >
           <a
-            href="https://github.com/satisfecho/pos/"
+            [href]="TERA.repoUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="landing-version-github"
