@@ -109,7 +109,7 @@ import { teraDocUrl } from '../shared/branding';
       <p class="hint docs">
         <a
           class="docs-link"
-          href="https://github.com/satisfecho/pos/blob/master/docs/0070-hardware-printing.md"
+          [href]="printingDocsUrl"
           target="_blank"
           rel="noopener noreferrer"
           data-testid="settings-printing-docs-link"
