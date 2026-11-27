@@ -180,10 +180,7 @@ export class SeoService {
   }
 
   private setOgBasics(opts: { title: string; description: string; url: string }): void {
-    const image = this.absoluteUrl(
-      typeof window !== 'undefined' ? window.location.origin : 'https://satisfecho.de',
-      OG_IMAGE_PATH,
-    );
+    const image = this.absoluteUrl(this.runtimeOrigin(), OG_IMAGE_PATH);
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: BRAND });
     this.meta.updateTag({ property: 'og:title', content: opts.title });
