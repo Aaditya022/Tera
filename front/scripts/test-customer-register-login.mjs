@@ -33,7 +33,7 @@ async function main() {
         }
       } catch (_) {}
     }
-    baseUrl = baseUrl || 'http://satisfecho.de';
+    baseUrl = baseUrl || 'http://127.0.0.1:4202';
   }
 
   const ts = Date.now();
