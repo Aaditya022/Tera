@@ -403,10 +403,10 @@ async function main() {
     console.log('\n---');
     if (hardFails.length) {
       for (const f of hardFails) console.error('FAIL:', f);
-      console.log('\n>>> RESULT: Staff Satisfecho Delivery smoke FAILED');
+      console.log('\n>>> RESULT: Staff Tera Delivery smoke FAILED');
       process.exit(1);
     }
-    console.log('>>> RESULT: Staff Satisfecho Delivery smoke OK (create + edit)');
+    console.log('>>> RESULT: Staff Tera Delivery smoke OK (create + edit)');
     process.exit(0);
   } catch (err) {
     console.error('Error:', err.message);
