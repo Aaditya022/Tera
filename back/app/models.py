@@ -1743,7 +1743,7 @@ class OrderCreate(SQLModel):
 
 
 class SatisfechoDeliveryOrderCreate(SQLModel):
-    """Staff create first-party Satisfecho Delivery order (no table, no marketplace integration)."""
+    """Staff create first-party Tera Delivery order (no table, no marketplace integration)."""
 
     items: list[OrderItemCreate]
     delivery_address: str
@@ -1754,7 +1754,7 @@ class SatisfechoDeliveryOrderCreate(SQLModel):
 
 
 class PublicSatisfechoDeliveryOrderCreate(SQLModel):
-    """Public guest create for Satisfecho Delivery (address + phone required; no courier assign)."""
+    """Public guest create for Tera Delivery (address + phone required; no courier assign)."""
 
     items: list[OrderItemCreate]
     delivery_address: str
@@ -1767,7 +1767,7 @@ class PublicSatisfechoDeliveryOrderCreate(SQLModel):
 
 
 class OrderDeliveryUpdate(SQLModel):
-    """Update delivery metadata on a Satisfecho Delivery order."""
+    """Update delivery metadata on a Tera Delivery order."""
 
     delivery_address: str | None = None
     customer_phone: str | None = None
