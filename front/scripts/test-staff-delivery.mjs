@@ -328,7 +328,7 @@ async function main() {
     if (!listOk) {
       hardFails.push('Delivery tab missing channel badge or created address');
     } else {
-      console.log('   Delivery list shows Satisfecho Delivery / address');
+      console.log('   Delivery list shows Tera Delivery / address');
     }
 
     // 4. Edit delivery metadata
