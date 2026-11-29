@@ -4850,7 +4850,7 @@ def update_tenant_settings(
         else:
             tenant.guest_birthday_consent_text = None
 
-    # Satisfecho Delivery fee + coverage
+    # Tera Delivery fee + coverage
     if tenant_update.delivery_fee_cents is not None:
         fee = int(tenant_update.delivery_fee_cents)
         if fee < 0:
