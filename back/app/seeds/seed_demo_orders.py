@@ -44,7 +44,7 @@ DAYS_BACK = 90
 # Approximate count: paid orders (for reports) + a few active orders (pending/preparing/ready/completed)
 NUM_PAID_ORDERS = 35
 NUM_ACTIVE_ORDERS = 5
-# Satisfecho Delivery samples (staff Delivery tab / courier / kitchen demo)
+# Tera Delivery samples (staff Delivery tab / courier / kitchen demo)
 NUM_PAID_DELIVERY_ORDERS = 5
 NUM_ACTIVE_DELIVERY_ORDERS = 4
 
