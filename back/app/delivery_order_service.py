@@ -1,4 +1,4 @@
-"""Create POS orders from delivery payloads (marketplace + Satisfecho Delivery)."""
+"""Create POS orders from delivery payloads (marketplace + Tera Delivery)."""
 
 from __future__ import annotations
 
