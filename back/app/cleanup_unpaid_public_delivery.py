@@ -1,4 +1,4 @@
-"""Cancel abandoned unpaid public Satisfecho Delivery orders past a TTL.
+"""Cancel abandoned unpaid public Tera Delivery orders past a TTL.
 
 Public checkout (`notify_kitchen=False`) tags orders with
 ``PUBLIC_SATISFECHO_DELIVERY_SESSION_ID``. Staff creates are never tagged and
