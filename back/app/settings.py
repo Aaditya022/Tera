@@ -211,7 +211,7 @@ class Settings(BaseSettings):
     # OpenAPI docs and spec URLs are correct (e.g. /api/docs, /api/openapi.json).
     root_path: str = Field(default="", validation_alias="ROOT_PATH")
 
-    # Rate limiting (see ROADMAP.md / satisfecho/pos ROADMAP)
+    # Rate limiting (see ROADMAP.md)
     rate_limit_enabled: bool = Field(default=True, validation_alias="RATE_LIMIT_ENABLED")
     rate_limit_redis_url: str = Field(
         default="", validation_alias="RATE_LIMIT_REDIS_URL"
