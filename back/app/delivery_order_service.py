@@ -487,7 +487,7 @@ def create_satisfecho_delivery_order(
 
 
 def publish_satisfecho_delivery_order(session: Session, order: models.Order) -> None:
-    """Notify kitchen/staff and deduct inventory for a Satisfecho Delivery order (e.g. after pay)."""
+    """Notify kitchen/staff and deduct inventory for a Tera Delivery order (e.g. after pay)."""
     if not order or order.tenant_id is None:
         return
     _publish_and_deduct(session, order, order.tenant_id, "Tera Delivery")
