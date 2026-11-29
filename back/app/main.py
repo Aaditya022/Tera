@@ -7415,7 +7415,7 @@ def _courier_pickup_context(session: Session, tenant_id: int) -> tuple[str | Non
 
 
 def _courier_order_base_query(tenant_id: int):
-    """Marketplace (integration) or first-party Satisfecho Delivery orders."""
+    """Marketplace (integration) or first-party Tera Delivery orders."""
     return (
         select(models.Order)
         .where(
