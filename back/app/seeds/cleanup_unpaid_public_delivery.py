@@ -47,7 +47,7 @@ def run(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Cancel unpaid public Satisfecho Delivery orders past TTL."
+        description="Cancel unpaid public Tera Delivery orders past TTL."
     )
     parser.add_argument(
         "--ttl-hours",
