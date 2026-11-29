@@ -42,7 +42,7 @@ def run() -> int:
 
     if total < MIN_DELIVERY_ORDERS:
         print(
-            f"Missing Satisfecho Delivery orders for tenant {DEMO_TENANT_ID}: "
+            f"Missing Tera Delivery orders for tenant {DEMO_TENANT_ID}: "
             f"got {total}, need ≥{MIN_DELIVERY_ORDERS}. "
             "Run: python -m app.seeds.reset_demo_data "
             "(or seed_demo_orders; Delivery samples are added even if table orders exist)."
