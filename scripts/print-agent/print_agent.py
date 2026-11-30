@@ -55,7 +55,7 @@ def _headers(token: str) -> dict[str, str]:
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
         "Content-Type": "application/json",
-        "User-Agent": "satisfecho-print-agent/1.0",
+        "User-Agent": "tera-print-agent/1.0",
     }
 
 
