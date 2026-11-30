@@ -1,7 +1,11 @@
 # Tera Documentation
 
 Tera is based on Satisfecho POS. See [the rebrand change log](tera-rebrand.md)
-for verification and preserved upstream, legal, and compatibility references.
+and the 2026-12 completion set: [audit](tera-rebranding-audit.md),
+[changes](tera-rebranding-changes.md), [legacy compatibility](tera-legacy-compatibility.md),
+[test report](tera-rebranding-test-report.md), and
+[deployment checklist](tera-rebranding-deployment-checklist.md). The machine-readable
+ledger is [tera-rebranding-inventory.tsv](tera-rebranding-inventory.tsv).
 
 This folder contains deployment guides, feature documentation, implementation plans, and reference notes. The main [README.md](../README.md) and [ROADMAP.md](../ROADMAP.md) in the repo root link to specific docs below.
 
