@@ -5,3 +5,22 @@ deployment history. The identifiers below intentionally retain legacy wording.
 They are not user-facing branding. Renaming any of them would risk persisted
 orders, client integrations, translation lookups, migrations, or deployment
 automation; this pass does not do so.
+
+## Functional contracts (must not be renamed casually)
+
+| Identifier | Location | Why it is retained |
+| --- | --- | --- |
+| `satisfecho_delivery` (`OrderChannel` value, `order_channel` DB value) | `back/app/models.py`, API, Angular models, tests | Persisted order rows and filters use this string; renaming requires a data migration and client compatibility window |
+| `/orders/satisfecho-delivery` | staff API, `api.service.ts`, scripts | Public HTTP contract used by the frontend and integrations |
+| `/public/tenants/{id}/satisfecho-delivery` and `.../satisfecho-delivery-config` | public API, delivery checkout | Guest checkout contract |
+| `PUBLIC_SATISFECHO_DELIVERY_SESSION_ID` / `public_satisfecho_delivery` session keys | backend session handling, tests | Active session correlation; renaming drops in-flight guest carts |
+| `OrderChannel.SATISFECHO_DELIVERY`, `SATISFECHO_DELIVERY` translation key | backend/i18n | Channel mapping and locale lookup |
+| `SATISFECHO_DELIVERY` feature landing slug (`front/src/app/features/feature-landings.ts`, sitemap) | SEO routing | Public URL slug; renaming breaks inbound links unless redirected |
+| `SatisfechoDeliveryOrderCreate`, `PublicSatisfechoDeliveryConfig`, `isSatisfechoDelivery`, `create_satisfecho_delivery_order` | Angular service/interfaces, backend | Internal API naming; comments renamed, identifiers kept |
+| `SatisfechoTSEStub1` | TSE stub token defaults | Test/development stub value referenced by configuration |
+| Migration revisions and file names under `back/alembic/versions/` | DB history | Alembic revision graph; never rename applied migrations |
+| `POS2` network/volume/container names | compose files, deploy scripts, docs | Infrastructure addresses; changing them breaks existing deployments and volumes |
+| `Gustazo` demo fixtures | i18n/demo content/seeds | Demo tenant content is data, not product branding |
+| `support@satisfecho.de` (`SUPPORT_USER_EMAIL`, backend and frontend checks) | support-access workflow | Retained upstream support identity with owner-granted admin access; see risk note |
+| `noreply@satisfecho.de` (`EMAIL_FROM` fallback) | backend settings, `config.env.example` | Safe fallback only; deployments **must** override. Not replaced because no Tera mailbox exists |
+| `satisfecho-delivery` feature demo route | Angular route/feature data | Compatibility with existing links/tests |
