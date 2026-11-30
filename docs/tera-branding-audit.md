@@ -1,5 +1,12 @@
 # Tera branding audit
 
+> **Update 2026-12-10:** the deferred items in this document were addressed in
+> the display-layer completion pass. See
+> [`tera-rebranding-audit.md`](tera-rebranding-audit.md),
+> [`tera-rebranding-changes.md`](tera-rebranding-changes.md), and the current
+> ledger [`tera-rebranding-inventory.tsv`](tera-rebranding-inventory.tsv).
+> Legal/historical/contract references documented below remain preserved.
+
 Audit date: **2026-11-24**. Scope: every tracked file in the public
 [Aaditya022/Tera](https://github.com/Aaditya022/Tera) repository. Goal: present
 Tera consistently without erasing the AGPL attribution, rewriting history, or
