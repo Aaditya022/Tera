@@ -209,7 +209,7 @@ Exit 0 means tenant 1 has T01-T10 with the correct seat counts; exit 1 reports m
 - **Health check:** http://localhost:8020/health
 - **Public booking:** http://localhost:4202/{public_slug}/book (or `/book/{tenantId}`, e.g. `/book/1`)
 - **Public waiting list:** http://localhost:4202/waitlist/{tenantId}
-- **Public Satisfecho Delivery:** http://localhost:4202/delivery/{tenantId}
+- **Public Tera Delivery:** http://localhost:4202/delivery/{tenantId}
 - **Public features (marketing):** http://localhost:4202/features - no login
 - **Courier portal:** http://localhost:4202/courier (login `/courier/login`; seed env `COURIER_EMAIL` / `COURIER_PASSWORD`, see Courier portal above)
 - **End-user customer portal:** http://localhost:4202/customer (register `/customer/register`, login `/customer/login`, verify `/customer/verify-email`) - separate from staff `/customers` Factura CRM
