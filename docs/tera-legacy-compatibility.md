@@ -54,3 +54,22 @@ release should:
 4. Document the change in the changelog and deployment checklist.
 
 This pass intentionally does not alter authentication or authorization logic.
+
+## Proposed (not executed) delivery-channel rename
+
+If a future release needs the public `satisfecho_delivery` value renamed:
+
+1. Add a new channel value (`tera_delivery`) while accepting both on read/write.
+2. Dual-write or backfill rows (`UPDATE orders SET order_channel='tera_delivery'
+   WHERE order_channel='satisfecho_delivery'`) in a transaction with a verified
+   backup.
+3. Update API schemas, frontend models, translations, and filters; keep URL
+   aliases for `/satisfecho-delivery` routes.
+4. Keep the old translation key and slug as fallbacks; add redirects if the slug
+   changes.
+5. Remove the old value only after a deprecation window and a rollback-capable
+   release.
+
+Do not perform this rename without a database backup and an integration test on a
+copy of production data. `scripts/migrate-demo-to-postgres.sh` and
+`back/app/schemas.py` reference these contracts as well.
