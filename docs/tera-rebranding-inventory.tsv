@@ -838,3 +838,143 @@ front/public/i18n/ur.json	3180	8	satisfecho	COMPATIBILITY	Preserve	Translation k
 front/public/i18n/ur.json	3435	23	Amvara	COMPATIBILITY	Preserve	Translation key/slug compatibility	"BENEFIT_3": "Amvara ┌⌐█Æ ╪░╪▒█î╪╣█Æ ┌⌐┘à█î┘ê┘å┘╣█î ╪º┘ê╪▒ ╪¬╪¼╪º╪▒╪¬█î ╪│┘╛┘ê╪▒┘╣█ö",
 front/public/i18n/zh-CN.json	159	42	Satisfecho	LEGAL	Preserve	Legal/attribution translation	"TOS_TITLE": "Terms of service ΓÇö Satisfecho",
 front/public/i18n/zh-CN.json	160	51	Satisfecho	LEGAL	Preserve	Legal/attribution translation	"TOS_INTRO": "These terms govern use of the Satisfecho service (satisfecho.de and related apps). Restaurants configure their own offerings; guests and staff use
+front/public/i18n/zh-CN.json	162	23	Satisfecho	LEGAL	Preserve	Legal/attribution translation	"TOS_S1_BODY": "Satisfecho is a cloud platform for restaurants: reservations, guest ordering, staff workflows, optional payment integrations, and related featur
+front/public/i18n/zh-CN.json	173	44	Satisfecho	LEGAL	Preserve	Legal/attribution translation	"PRIVACY_TITLE": "Privacy policy ΓÇö Satisfecho",
+front/public/i18n/zh-CN.json	174	91	Satisfecho	LEGAL	Preserve	Legal/attribution translation	"PRIVACY_INTRO": "This policy describes how personal data is processed when you use Satisfecho (satisfecho.de). The operator of the platform (together with each
+front/public/i18n/zh-CN.json	176	385	satisfecho	LEGAL	Preserve	Legal/attribution translation	"PRIVACY_S1_BODY": "The technical operator processes data required to run the platform. Each restaurant is typically responsible for guest and staff data it ent
+front/public/i18n/zh-CN.json	255	33	Amvara	LEGAL	Preserve	Legal/attribution translation	"COMPANY_OPERATOR": "σƒ║Σ║Ä Amvara Consulting S.L. σÅèΦ┤íτî«ΦÇàτÜä SatisfechoπÇé",
+front/public/i18n/zh-CN.json	277	11	SATISFECHO	COMPATIBILITY	Preserve	Translation key/slug compatibility	"FEAT_SATISFECHO_DELIVERY_TITLE": "Tera Delivery",
+front/public/i18n/zh-CN.json	278	11	SATISFECHO	COMPATIBILITY	Preserve	Translation key/slug compatibility	"FEAT_SATISFECHO_DELIVERY_DESC": "σ«óΣ║║σ£¿τ║┐τé╣σñûσìûσ╣╢σí½σåÖσ£░σ¥ÇπÇüΣ╗ÿµ¼╛Σ╕Äσêåσî║ΘàìΘÇüΦ┤╣∩╝¢σæÿσ╖ÑΣ╕ÄΘ¬æµëïσ▒Ñτ║ª∩╝îσ«óµê╖σÅ»Φ╖ƒΦ╕¬Φ«óσìòτè╢µÇüπÇé",
+front/public/i18n/zh-CN.json	1167	14	SATISFECHO	COMPATIBILITY	Preserve	Translation key/slug compatibility	"CHANNEL_SATISFECHO_DELIVERY": "Tera Delivery",
+front/public/i18n/zh-CN.json	2246	6	SATISFECHO	COMPATIBILITY	Preserve	Translation key/slug compatibility	"SATISFECHO_DELIVERY_TITLE": "Tera Delivery",
+front/public/i18n/zh-CN.json	2247	6	SATISFECHO	COMPATIBILITY	Preserve	Translation key/slug compatibility	"SATISFECHO_DELIVERY_DESC": "Flat delivery fee and coverage for first-party delivery checkout (postal codes and/or radius from restaurant coordinates).",
+front/public/i18n/zh-CN.json	2868	35	Satisfecho	COMPATIBILITY	Preserve	Legacy support-access workflow	"ADD_SUPPORT_ACCESS": "µ╖╗σèá Satisfecho µö»µîü",
+front/public/i18n/zh-CN.json	2869	73	Satisfecho	COMPATIBILITY	Preserve	Legacy support-access workflow	"ADD_SUPPORT_ACCESS_HINT": "Φ«╛τ╜«Σ╕┤µù╢σ»åτáüσ╣╢σ«ëσà¿σ£░σêåΣ║½τ╗Ö Satisfecho µö»µîüΣ║║σæÿπÇéΣ╕ìσåìΘ£ÇΦªüµö»µîüΦ«┐Θù«µù╢Φ»╖σêáΘÖñµêûµ¢┤µö╣µ¡ñτö¿µê╖πÇé",
+front/public/i18n/zh-CN.json	2870	36	Satisfecho	COMPATIBILITY	Preserve	Legacy support-access workflow	"SUPPORT_EDIT_EXISTING_HINT": "Satisfecho µö»µîüΦ«┐Θù«σ╖▓σÉ»τö¿πÇéΣ╕ìσåìΘ£ÇΦªüµù╢Φ»╖µ¢┤µû░σ»åτáüµêûσêáΘÖñµ¡ñτö¿µê╖πÇé",
+front/public/i18n/zh-CN.json	2872	30	Satisfecho	COMPATIBILITY	Preserve	Legacy support-access workflow	"SUPPORT_DEFAULT_NAME": "Satisfecho µö»µîü",
+front/public/i18n/zh-CN.json	3059	22	Satisfecho	LEGAL	Preserve	Legal/attribution translation	"COMPANY_BODY": "Satisfecho τö▒ Amvara Consulting S.L. Φ┐ÉΦÉÑ∩╝îΦ»Ñσà¼σÅ╕Σ╜ìΣ║ÄΦÑ┐τÅ¡τëÖσ╖┤σí₧τ╜ùΘéúσƒâσ░öΘ⌐¼µû»Φ»║∩╝êEl Masnou∩╝ëπÇé",
+front/public/i18n/zh-CN.json	3061	113	satisfecho	LEGAL	Preserve	Legal/attribution translation	"OPEN_SOURCE_BODY": "Σ║ºσôüΣ╗Ñσ╝Çµ║Éµû╣σ╝Åσ╝ÇσÅæπÇéµé¿σÅ»Σ╗ÑµƒÑτ£ïΣ╗úτáüπÇüµîë AGPLv3 Φç¬µëÿτ«í∩╝îµêûΣ╜┐τö¿ satisfecho.de Σ╕èτÜäµëÿτ«íµ£ìσèíπÇé",
+front/public/i18n/zh-CN.json	3180	8	satisfecho	COMPATIBILITY	Preserve	Translation key/slug compatibility	"satisfecho-delivery": {
+front/public/i18n/zh-CN.json	3435	30	Amvara	COMPATIBILITY	Preserve	Translation key/slug compatibility	"BENEFIT_3": "ΘÇÜΦ┐ç Amvara ΦÄ╖σ╛ùτñ╛σî║Σ╕ÄσòåΣ╕Üµö»µîüπÇé",
+front/public/sitemap.xml	65	43	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	<loc>https://your-domain.tld/features/satisfecho-delivery</loc>
+front/scripts/record-promo-video.mjs	10	27	satisfecho	TEST	Preserve	Test tooling/compatibility	*   BASE_URL=https://www.satisfecho.de node front/scripts/record-promo-video.mjs
+front/scripts/record-promo-video.mjs	228	32	satisfecho	TEST	Preserve	Test tooling/compatibility	const tmpOut = join(outDir, 'satisfecho-promo-with-credit.mp4');
+front/scripts/record-promo-video.mjs	321	34	satisfecho	TEST	Preserve	Test tooling/compatibility	const webmPath = join(outDir, `satisfecho-promo-raw-${stamp}.webm`);
+front/scripts/record-promo-video.mjs	322	33	satisfecho	TEST	Preserve	Test tooling/compatibility	const mp4Path = join(outDir, `satisfecho-promo-${stamp}.mp4`);
+front/scripts/record-promo-video.mjs	323	35	satisfecho	TEST	Preserve	Test tooling/compatibility	const latestMp4 = join(outDir, 'satisfecho-promo-latest.mp4');
+front/scripts/record-promo-video.mjs	373	8	Satisfecho	TEST	Preserve	Test tooling/compatibility	'Satisfecho promo draft (inspect)',
+front/scripts/test-about.mjs	4	19	Amvara	TEST	Preserve	Test tooling/compatibility	* Asserts shell, Amvara Consulting S.L. visible, footer link from home, no pageerrors.
+front/scripts/test-about.mjs	25	18	Amvara	TEST	Preserve	Test tooling/compatibility	const COMPANY = 'Amvara Consulting S.L.';
+front/scripts/test-about.mjs	152	71	Amvara	TEST	Preserve	Test tooling/compatibility	console.log('\n>>> RESULT: /about loads; footer About link works; Amvara Consulting S.L. visible.');
+front/scripts/test-amvara9-smoke.mjs	3	29	amvara	TEST	Preserve	Test tooling/compatibility	* Puppeteer smoke test for amvara9 production (www.satisfecho.de).
+front/scripts/test-amvara9-smoke.mjs	7	30	amvara	TEST	Preserve	Test tooling/compatibility	*   node front/scripts/test-amvara9-smoke.mjs
+front/scripts/test-amvara9-smoke.mjs	8	27	satisfecho	TEST	Preserve	Test tooling/compatibility	*   BASE_URL=https://www.satisfecho.de HEADLESS=1 node front/scripts/test-amvara9-smoke.mjs
+front/scripts/test-amvara9-smoke.mjs	11	48	satisfecho	TEST	Preserve	Test tooling/compatibility	*   BASE_URL   Base URL (default: https://www.satisfecho.de)
+front/scripts/test-amvara9-smoke.mjs	24	35	satisfecho	TEST	Preserve	Test tooling/compatibility	const DEFAULT_BASE = 'https://www.satisfecho.de';
+front/scripts/test-amvara9-smoke.mjs	30	16	amvara	TEST	Preserve	Test tooling/compatibility	console.log('amvara9 smoke test');
+front/scripts/test-amvara9-smoke.mjs	113	30	amvara	TEST	Preserve	Test tooling/compatibility	console.log('\n>>> RESULT: amvara9 smoke test passed (API + landing + login + book).');
+front/scripts/test-changelog.mjs	8	24	amvara	TEST	Preserve	Test tooling/compatibility	*   LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-changelog.mjs
+front/scripts/test-customer-register-login.mjs	40	63	amvara	TEST	Preserve	Test tooling/compatibility	const email = process.env.CUSTOMER_EMAIL || `customer-${ts}@amvara.de`;
+front/scripts/test-delivery-checkout.mjs	174	60	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	res.url().includes(`/public/tenants/${TENANT_ID}/satisfecho-delivery`) &&
+front/scripts/test-loyalty-recover.mjs	47	42	amvara	TEST	Preserve	Test tooling/compatibility	const UNIQUE = `recover372.${Date.now()}@amvara.de`;
+front/scripts/test-order-8-status.mjs	7	33	amvara	TEST	Preserve	Test tooling/compatibility	*   LOGIN_EMAIL=pos-staff-demo@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-order-8-status.mjs
+front/scripts/test-paywall.mjs	16	61	amvara	TEST	Preserve	Test tooling/compatibility	*   REGISTER_EMAIL     Optional; default test-paywall-<ts>@amvara.de
+front/scripts/test-paywall.mjs	132	70	amvara	TEST	Preserve	Test tooling/compatibility	const email = process.env.REGISTER_EMAIL || `test-paywall-${stamp}@amvara.de`;
+front/scripts/test-platform-operator.mjs	13	69	amvara	TEST	Preserve	Test tooling/compatibility	const EMAIL = process.env.PLATFORM_OPERATOR_EMAIL || 'platform-test@amvara.de';
+front/scripts/test-provider-register.mjs	13	63	amvara	TEST	Preserve	Test tooling/compatibility	*   PROVIDER_EMAIL      Email (default: provider-<timestamp>@amvara.de)
+front/scripts/test-provider-register.mjs	48	63	amvara	TEST	Preserve	Test tooling/compatibility	const email = process.env.PROVIDER_EMAIL || `provider-${ts}@amvara.de`;
+front/scripts/test-rate-limit.mjs	51	64	amvara	TEST	Preserve	Test tooling/compatibility	body: new URLSearchParams({ username: 'rate-limit-test@amvara.de', password: 'wrong' }),
+front/scripts/test-rate-limit.mjs	76	51	amvara	TEST	Preserve	Test tooling/compatibility	email: `rate-limit-reg-${Date.now()}-${i}@amvara.de`,
+front/scripts/test-rate-limit-puppeteer.mjs	64	66	amvara	TEST	Preserve	Test tooling/compatibility	await page.type('input[type="email"]', 'rate-limit-puppeteer@amvara.de');
+front/scripts/test-register.mjs	13	57	amvara	TEST	Preserve	Test tooling/compatibility	*   REGISTER_EMAIL    Email (default: test-<timestamp>@amvara.de)
+front/scripts/test-register.mjs	48	67	amvara	TEST	Preserve	Test tooling/compatibility	const email = process.env.REGISTER_EMAIL || `test-${Date.now()}@amvara.de`;
+front/scripts/test-reports.mjs	7	24	amvara	TEST	Preserve	Test tooling/compatibility	*   LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-reports.mjs
+front/scripts/test-reservation-create.mjs	4	35	amvara	TEST	Preserve	Test tooling/compatibility	* Use after deploying backend to amvara9 to trigger a reservation and check that
+front/scripts/test-reservation-create.mjs	13	49	amvara	TEST	Preserve	Test tooling/compatibility	*   BASE_URL   Default: http://127.0.0.1:4202 (amvara9). For local: auto-detect 4203/4202/4200.
+front/scripts/test-reservation-create.mjs	15	73	amvara	TEST	Preserve	Test tooling/compatibility	*   TEST_EMAIL Customer email for the reservation (default ralf.roeber@amvara.de so confirmations can be verified).
+front/scripts/test-reservation-create.mjs	85	62	amvara	TEST	Preserve	Test tooling/compatibility	const testEmail = process.env.TEST_EMAIL || 'ralf.roeber@amvara.de';
+front/scripts/test-reservation-create.mjs	170	68	amvara	TEST	Preserve	Test tooling/compatibility	console.log('      email should be sent. Check backend logs on amvara9 for:');
+front/scripts/test-settings-logo-upload.mjs	8	24	amvara	TEST	Preserve	Test tooling/compatibility	*   LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-settings-logo-upload.mjs
+front/scripts/test-staff-delivery.mjs	267	41	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	res.url().includes('/orders/satisfecho-delivery') &&
+front/scripts/test-staff-delivery.mjs	283	42	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	hardFails.push('POST /orders/satisfecho-delivery missing');
+front/scripts/test-staff-delivery.mjs	320	10	satisfecho	TEST	Preserve	Test tooling/compatibility	/satisfecho\s*delivery|entrega\s*satisfecho|satisfecho-lieferung|livraison\s*satisfecho/i.test(
+front/scripts/test-support-access.mjs	3	32	Satisfecho	TEST	Preserve	Test tooling/compatibility	* Puppeteer test: /users "Add Satisfecho support" pre-fills support@satisfecho.de as admin.
+front/scripts/test-support-access.mjs	17	32	satisfecho	TEST	Preserve	Test tooling/compatibility	const SUPPORT_EMAIL = 'support@satisfecho.de';
+front/scripts/test-working-plan.mjs	8	24	amvara	TEST	Preserve	Test tooling/compatibility	*   LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-working-plan.mjs
+front/sites/amigo-kebab/es/assets/menu/bebidas.svg	15	415252	pOs2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAMOGVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/amigo-kebab/es/assets/menu/durum.svg	15	565539	poS2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAL0GVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/ariba-doner/es/assets/menu/bebidas.svg	15	415252	pOs2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAMOGVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/ariba-doner/es/assets/menu/durum.svg	15	565539	poS2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAL0GVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/bar-jupiter/es/assets/menu/bebidas.svg	15	415252	pOs2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAMOGVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/bar-jupiter/es/assets/menu/durum.svg	15	565539	poS2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAL0GVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/bosskebabypizzeria/es/assets/menu/bebidas.svg	15	415252	pOs2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAMOGVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/bosskebabypizzeria/es/assets/menu/durum.svg	15	565539	poS2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAL0GVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/french-kebab/es/assets/menu/bebidas.svg	15	415252	pOs2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAMOGVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/french-kebab/es/assets/menu/durum.svg	15	565539	poS2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAL0GVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/kebab-express/es/assets/menu/bebidas.svg	15	415252	pOs2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAMOGVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/kebab-express/es/assets/menu/durum.svg	15	565539	poS2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAL0GVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/kebab-express/es/index.html	39	41	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<link rel="canonical" href="https://satisfecho.de/kebab-express/es/">
+front/sites/kebab-express/es/index.html	40	55	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<link rel="alternate" hreflang="es" href="https://satisfecho.de/kebab-express/es/">
+front/sites/kebab-express/es/index.html	41	62	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<link rel="alternate" hreflang="x-default" href="https://satisfecho.de/kebab-express/es/">
+front/sites/kebab-express/es/index.html	42	62	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<link rel="sitemap" type="application/xml" href="https://satisfecho.de/kebab-express/es/sitemap.xml">
+front/sites/kebab-express/es/index.html	49	46	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<meta property="og:url" content="https://satisfecho.de/kebab-express/es/">
+front/sites/kebab-express/es/index.html	50	48	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<meta property="og:image" content="https://satisfecho.de/kebab-express/es/assets/hero-poster.jpg">
+front/sites/kebab-express/es/index.html	56	49	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<meta name="twitter:image" content="https://satisfecho.de/kebab-express/es/assets/hero-poster.jpg">
+front/sites/kebab-express/es/index.html	62	25	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"@id": "https://satisfecho.de/kebab-express/es/#local",
+front/sites/kebab-express/es/index.html	64	25	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"url": "https://satisfecho.de/kebab-express/es/",
+front/sites/kebab-express/es/index.html	65	27	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"image": "https://satisfecho.de/kebab-express/es/assets/hero-poster.jpg",
+front/sites/kebab-express/es/index.html	69	26	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"menu": "https://satisfecho.de/kebab-express/es/#carta",
+front/sites/kebab-express/es/index.html	111	30	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"target": "https://satisfecho.de/book/153"
+front/sites/kebab-express/es/robots.txt	4	18	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	Sitemap: https://satisfecho.de/kebab-express/es/sitemap.xml
+front/sites/kebab-express/es/sitemap.xml	4	18	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<loc>https://satisfecho.de/kebab-express/es/</loc>
+front/sites/kebab-factory/es/app.js	3	20	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	base: 'https://satisfecho.de',
+front/sites/kebab-factory/es/app.js	5	25	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	tableMenu: 'https://satisfecho.de/menu/f66b0751-357c-452d-8669-795c6f303305',
+front/sites/kebab-factory/es/app.js	902	67	Satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	? 'Te lo llevamos a casa. El siguiente paso es el pago en Satisfecho Delivery. Sin pago, el pedido no entra.'
+front/sites/kebab-factory/es/app.js	1003	82	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	const feeRes = await fetch(`${POS.base}/api/public/tenants/${POS.tenantId}/satisfecho-delivery-config`);
+front/sites/kebab-factory/es/index.html	15	41	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<link rel="canonical" href="https://satisfecho.de/kebab-factory/es/" />
+front/sites/kebab-factory/es/index.html	16	55	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<link rel="alternate" hreflang="es" href="https://satisfecho.de/kebab-factory/es/" />
+front/sites/kebab-factory/es/index.html	17	62	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<link rel="alternate" hreflang="x-default" href="https://satisfecho.de/kebab-factory/es/" />
+front/sites/kebab-factory/es/index.html	18	62	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<link rel="sitemap" type="application/xml" href="https://satisfecho.de/kebab-factory/es/sitemap.xml" />
+front/sites/kebab-factory/es/index.html	28	46	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<meta property="og:url" content="https://satisfecho.de/kebab-factory/es/" />
+front/sites/kebab-factory/es/index.html	29	48	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<meta property="og:image" content="https://satisfecho.de/kebab-factory/es/assets/hero-durum.jpg" />
+front/sites/kebab-factory/es/index.html	38	49	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<meta name="twitter:image" content="https://satisfecho.de/kebab-factory/es/assets/hero-durum.jpg" />
+front/sites/kebab-factory/es/index.html	44	25	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"@id": "https://satisfecho.de/kebab-factory/es/#local",
+front/sites/kebab-factory/es/index.html	46	25	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"url": "https://satisfecho.de/kebab-factory/es/",
+front/sites/kebab-factory/es/index.html	47	27	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"image": "https://satisfecho.de/kebab-factory/es/assets/hero-durum.jpg",
+front/sites/kebab-factory/es/index.html	48	26	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"logo": "https://satisfecho.de/kebab-factory/es/assets/logo-pizza.png",
+front/sites/kebab-factory/es/index.html	52	26	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"menu": "https://satisfecho.de/kebab-factory/es/#carta",
+front/sites/kebab-factory/es/index.html	95	30	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"target": "https://satisfecho.de/delivery/186"
+front/sites/kebab-factory/es/index.html	149	29	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/menu/f66b0751-357c-452d-8669-795c6f303305"
+front/sites/kebab-factory/es/index.html	159	29	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/delivery/186"
+front/sites/kebab-factory/es/index.html	188	25	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/delivery/186"
+front/sites/kebab-factory/es/index.html	193	25	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/menu/f66b0751-357c-452d-8669-795c6f303305"
+front/sites/kebab-factory/es/index.html	198	25	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/waitlist/186"
+front/sites/kebab-factory/es/index.html	234	27	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/delivery/186"
+front/sites/kebab-factory/es/index.html	244	27	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/menu/f66b0751-357c-452d-8669-795c6f303305"
+front/sites/kebab-factory/es/index.html	254	27	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/waitlist/186"
+front/sites/kebab-factory/es/index.html	294	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/delivery/186"
+front/sites/kebab-factory/es/index.html	307	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/menu/f66b0751-357c-452d-8669-795c6f303305"
+front/sites/kebab-factory/es/index.html	317	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/waitlist/186"
+front/sites/kebab-factory/es/index.html	403	62	Satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	Pulsa A├▒adir. A domicilio sigue en el pago de Satisfecho. En el local, en la carta del restaurante.
+front/sites/kebab-factory/es/index.html	412	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/delivery/186"
+front/sites/kebab-factory/es/index.html	425	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/menu/f66b0751-357c-452d-8669-795c6f303305"
+front/sites/kebab-factory/es/index.html	435	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/waitlist/186"
+front/sites/kebab-factory/es/index.html	503	30	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<a href="https://satisfecho.de/delivery/186" target="_blank" rel="noopener noreferrer">Pedir online</a>
+front/sites/kebab-factory/es/index.html	505	30	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<a href="https://satisfecho.de/menu/f66b0751-357c-452d-8669-795c6f303305" target="_blank" rel="noopener noreferrer">Pedir en mesa</a>
+front/sites/kebab-factory/es/index.html	507	30	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<a href="https://satisfecho.de/waitlist/186" target="_blank" rel="noopener noreferrer">Lista de espera</a>
+front/sites/kebab-factory/es/index.html	528	23	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/menu/f66b0751-357c-452d-8669-795c6f303305"
+front/sites/kebab-factory/es/index.html	538	23	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="https://satisfecho.de/delivery/186"
+front/sites/kebab-factory/es/robots.txt	4	18	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	Sitemap: https://satisfecho.de/kebab-factory/es/sitemap.xml
+front/sites/kebab-factory/es/sitemap.xml	4	18	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	<loc>https://satisfecho.de/kebab-factory/es/</loc>
+front/sites/pita-house/es/assets/menu/bebidas.svg	15	415252	pOs2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAMOGVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/pita-house/es/assets/menu/durum.svg	15	565539	poS2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAL0GVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/rico-kebab/es/assets/menu/bebidas.svg	15	415252	pOs2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAMOGVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/sites/rico-kebab/es/assets/menu/durum.svg	15	565539	poS2	THIRD_PARTY	Preserve	Upstream marketing/tenant content	href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAYAAADBfpIzAAAL0GVYSWZJSSoACAAAAAAADgAAAAkA/gAEAAEAAAABAAAAAAEEAAEAAAC1AAAAAQEEAAEAAAAAAQAAAgEDAAMA
+front/src/app/delivery/delivery-checkout.component.ts	20	9	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	PublicSatisfechoDeliveryConfig,
+front/src/app/delivery/delivery-checkout.component.ts	79	33	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	deliveryConfig = signal<PublicSatisfechoDeliveryConfig | null>(null);
+front/src/app/delivery/delivery-checkout.component.ts	178	23	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	this.api.getPublicSatisfechoDeliveryConfig(tid).subscribe({
+front/src/app/delivery/delivery-checkout.component.ts	382	20	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	.createPublicSatisfechoDeliveryOrder(this.tenantId(), {
+front/src/app/features/feature-landings.ts	67	10	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	'satisfecho-delivery',
+front/src/app/features/feature-landings.ts	68	10	SATISFECHO	CONTRACT	Preserve	Persisted/API/key compatibility	'SATISFECHO_DELIVERY',
+front/src/app/orders/orders.component.ts	178	32	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	@if (isSatisfechoDelivery(order)) {
+front/src/app/orders/orders.component.ts	330	32	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	@if (isSatisfechoDelivery(order) && canUpdateStatus() && order.status !== 'cancelled') {
