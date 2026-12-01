@@ -421,8 +421,34 @@ class Settings(BaseSettings):
             raise ValueError(
                 "Production refuses placeholder secrets: "
                 + ", ".join(bad)
-                + ". Set strong random values (see config.env.example; "
-                "deploy-amvara9.sh generates them on virgin deploy)."
+                + ". Set strong random values (see config.env.example)."
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _reject_upstream_mail_identity_in_production(self) -> "Settings":
+        """Tera must not send or advertise mail as the original upstream project.
+
+        The legacy ``noreply@satisfecho.de`` fallback stays in place for local
+        development and tests, but production refuses it once SMTP credentials
+        are configured. ``send_email`` also blocks legacy senders at runtime so
+        a tenant-level SMTP setup cannot bypass this check.
+        """
+        if not self.is_production:
+            return self
+        smtp_configured = bool(
+            (self.smtp_user or "").strip() and (self.smtp_password or "").strip()
+        )
+        if smtp_configured and not is_deployment_mailbox(self.email_from):
+            raise ValueError(
+                "Production SMTP requires a valid sender. "
+                "Set EMAIL_FROM to a mailbox on a domain you control; the legacy "
+                "noreply@satisfecho.de fallback is unsafe. "
+                "See docs/0004-deployment.md."
+            )
+        if self.support_email and not is_deployment_mailbox(self.support_email):
+            raise ValueError(
+                "Set SUPPORT_EMAIL to a valid non-upstream mailbox you control, or leave it empty."
             )
         return self
 
