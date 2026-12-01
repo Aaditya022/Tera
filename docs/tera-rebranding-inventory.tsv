@@ -1,0 +1,140 @@
+file	line	column	match	category	decision	reason	context
+.env.example	13	36	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	# PROVIDER_TEST_EMAIL=pos-provider@amvara.de
+.secrets.example	2	44	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	# Loaded by `./run.sh` and `scripts/deploy-amvara9.sh` as an extra docker compose `--env-file`
+AGENTS.md	6	233	satisfecho	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	- **Branches:** The Tera repository default branch is **main**. Do routine work on **main**; sync with `git fetch origin main` before changing files. Do not pus
+AGENTS.md	21	312	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	- **NEVER use example.com for mail tests.** Do not use `@example.com` (or any example.com address) as a recipient or sender in code or tests that send or assert
+AGENTS.md	43	58	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	Γö£ΓöÇΓöÇ docker-compose.prod.yml  # Production overlay (amvara9: 80/443, SSL certs)
+AGENTS.md	96	119	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	**Compose files:** Local dev = `docker compose -f docker-compose.yml -f docker-compose.dev.yml`. Upstream production (amvara9) = `docker compose -f docker-compo
+AGENTS.md	98	20	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	**Upstream deploy (amvara9) - migrations:** `scripts/deploy-amvara9.sh` starts only db+redis, runs `python -m app.migrate` then `python -m app.migrate --sync-id
+AGENTS.md	134	13	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	cd /path/to/pos2
+AGENTS.md	146	13	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	cd /path/to/pos2/front
+AGENTS.md	169	186	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	The demo restaurant (tenant id 1) should have **T01-T10**: T01-T05 with 4 seats, T06-T10 with 2 seats, on a single floor "Main". **Deploy** runs the seed automa
+AGENTS.md	191	471	amvara	CONTRACT	Preserve	Persisted/API/key compatibility	**Demo orders/reservations/waiting-list reset (tenant 1 only):** Clears orders, reservations, and waiting-list entries for tenant 1, then re-seeds (including a 
+AGENTS.md	195	484	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	**Puppeteer test (catalog + images):** `front/scripts/test-catalog.mjs` logs in, opens /catalog, and reports total cards, how many have loaded images vs placeho
+back/app/cleanup_unpaid_public_delivery.py	4	10	SATISFECHO	CONTRACT	Preserve	Persisted/API/key compatibility	``PUBLIC_SATISFECHO_DELIVERY_SESSION_ID``. Staff creates are never tagged and
+back/app/cleanup_unpaid_public_delivery.py	16	47	SATISFECHO	CONTRACT	Preserve	Persisted/API/key compatibility	from app.delivery_order_service import PUBLIC_SATISFECHO_DELIVERY_SESSION_ID
+back/app/cleanup_unpaid_public_delivery.py	34	23	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	- order_channel = satisfecho_delivery
+back/app/cleanup_unpaid_public_delivery.py	35	27	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	- session_id = public_satisfecho_delivery (public create marker)
+back/app/cleanup_unpaid_public_delivery.py	52	59	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	models.Order.order_channel == models.OrderChannel.satisfecho_delivery,
+back/app/cleanup_unpaid_public_delivery.py	53	43	SATISFECHO	CONTRACT	Preserve	Persisted/API/key compatibility	models.Order.session_id == PUBLIC_SATISFECHO_DELIVERY_SESSION_ID,
+back/app/delivery_order_service.py	18	8	SATISFECHO	CONTRACT	Preserve	Persisted/API/key compatibility	PUBLIC_SATISFECHO_DELIVERY_SESSION_ID = "public_satisfecho_delivery"
+back/app/delivery_order_service.py	286	99	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	channel_val = channel.value if hasattr(channel, "value") else (channel or models.OrderChannel.satisfecho_delivery.value)
+back/app/delivery_order_service.py	412	12	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	def create_satisfecho_delivery_order(
+back/app/delivery_order_service.py	430	63	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	inventory deduct until payment confirmation calls publish_satisfecho_delivery_order.
+back/app/delivery_order_service.py	463	20	SATISFECHO	CONTRACT	Preserve	Persisted/API/key compatibility	PUBLIC_SATISFECHO_DELIVERY_SESSION_ID if not notify_kitchen else None
+back/app/delivery_order_service.py	467	43	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	order_channel=models.OrderChannel.satisfecho_delivery,
+back/app/delivery_order_service.py	489	13	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	def publish_satisfecho_delivery_order(session: Session, order: models.Order) -> None:
+back/app/main.py	1067	63	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	or _order_channel_value(order) != models.OrderChannel.satisfecho_delivery.value
+back/app/main.py	1082	59	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if _order_channel_value(order) == models.OrderChannel.satisfecho_delivery.value:
+back/app/main.py	1356	34	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	"/public/tenants/{tenant_id}/satisfecho-delivery-config",
+back/app/main.py	1361	16	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	def get_public_satisfecho_delivery_config(
+back/app/main.py	1414	63	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	or _order_channel_value(order) != models.OrderChannel.satisfecho_delivery.value
+back/app/main.py	1453	34	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	"/public/tenants/{tenant_id}/satisfecho-delivery",
+back/app/main.py	1458	19	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	def create_public_satisfecho_delivery_order(
+back/app/main.py	1462	24	Satisfecho	INTERNAL	Preserve	Backend identifier/docstring or config	body: models.PublicSatisfechoDeliveryOrderCreate,
+back/app/main.py	1486	16	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	create_satisfecho_delivery_order,
+back/app/main.py	1523	29	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	order, outcome = create_satisfecho_delivery_order(
+back/app/main.py	7404	67	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	models.Order.order_channel == models.OrderChannel.satisfecho_delivery,
+back/app/main.py	7426	67	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	models.Order.order_channel == models.OrderChannel.satisfecho_delivery,
+back/app/main.py	7650	67	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if _order_channel_value(order) == models.OrderChannel.satisfecho_delivery.value
+back/app/main.py	14511	20	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	@app.post("/orders/satisfecho-delivery")
+back/app/main.py	14512	12	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	def create_satisfecho_delivery_order_endpoint(
+back/app/main.py	14513	18	Satisfecho	INTERNAL	Preserve	Backend identifier/docstring or config	body: models.SatisfechoDeliveryOrderCreate,
+back/app/main.py	14531	51	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	from app.delivery_order_service import create_satisfecho_delivery_order
+back/app/main.py	14537	29	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	order, outcome = create_satisfecho_delivery_order(
+back/app/main.py	14589	59	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if _order_channel_value(order) != models.OrderChannel.satisfecho_delivery.value:
+back/app/main.py	14798	43	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if channel == models.OrderChannel.satisfecho_delivery.value:
+back/app/main.py	16773	61	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	metadata["order_channel"] = models.OrderChannel.satisfecho_delivery.value
+back/app/main.py	16950	72	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	and _order_channel_value(order) == models.OrderChannel.satisfecho_delivery.value
+back/app/main.py	16952	64	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	from app.delivery_order_service import publish_satisfecho_delivery_order
+back/app/main.py	16954	25	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	publish_satisfecho_delivery_order(session, order)
+back/app/main.py	17198	64	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	and _order_channel_value(order) == models.OrderChannel.satisfecho_delivery.value
+back/app/main.py	17200	56	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	from app.delivery_order_service import publish_satisfecho_delivery_order
+back/app/main.py	17202	17	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	publish_satisfecho_delivery_order(session, order)
+back/app/models.py	63	5	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	satisfecho_delivery = "satisfecho_delivery"  # first-party Tera Delivery
+back/app/models.py	271	35	Satisfecho	INTERNAL	Preserve	Backend identifier/docstring or config	# Platform SaaS subscription (Satisfecho paywall ΓÇö not restaurant guest payments)
+back/app/models.py	1745	7	Satisfecho	INTERNAL	Preserve	Backend identifier/docstring or config	class SatisfechoDeliveryOrderCreate(SQLModel):
+back/app/models.py	1756	13	Satisfecho	INTERNAL	Preserve	Backend identifier/docstring or config	class PublicSatisfechoDeliveryOrderCreate(SQLModel):
+back/app/order_payment_service.py	74	53	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if _channel_value(order) == models.OrderChannel.satisfecho_delivery.value:
+back/app/print_service.py	173	73	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if getattr(order, "order_channel", None) == models.OrderChannel.satisfecho_delivery:
+back/app/promo_service.py	19	29	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	models.OrderChannel.satisfecho_delivery.value,
+back/app/reports_routes.py	526	68	pos2	INTERNAL	Preserve	Backend identifier/docstring or config	headers={"Content-Disposition": f"attachment; filename=pos2-sales-{from_date}-{to_date}.xlsx"},
+back/app/reports_routes.py	601	64	pos2	INTERNAL	Preserve	Backend identifier/docstring or config	headers={"Content-Disposition": f"attachment; filename=pos2-sales-{report}-{from_date}-{to_date}.csv"},
+back/app/seeds/check_demo_delivery_orders.py	5	15	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	order_channel=satisfecho_delivery; exits 1 otherwise. Soft-warns (non-fail)
+back/app/seeds/check_demo_delivery_orders.py	29	28	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	channel = OrderChannel.satisfecho_delivery.value
+back/app/seeds/cleanup_unpaid_public_delivery.py	4	54	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	Public checkout tags orders with session_id ``public_satisfecho_delivery``.
+back/app/seeds/remove_extra_tenants.py	9	60	amvara	INTERNAL	Preserve	Backend identifier/docstring or config	user was in a non-Cobalto tenant). It is NOT run by deploy-amvara9.sh. If you run it on
+back/app/seeds/remove_extra_tenants.py	10	1	amvara	INTERNAL	Preserve	Backend identifier/docstring or config	amvara9, the demo account (and any other non-Cobalto tenant users) will be gone. To restore
+back/app/seeds/reset_demo_data.py	5	49	amvara	INTERNAL	Preserve	Backend identifier/docstring or config	Use this to refresh demo data on a server (e.g. amvara9) so Informes show meaningful data.
+back/app/seeds/seed_demo_orders.py	5	50	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	set of **Tera Delivery** samples (`order_channel=satisfecho_delivery`, no table) so the
+back/app/seeds/seed_demo_orders.py	13	61	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	deployment). If table orders already exist but there is no `satisfecho_delivery` row,
+back/app/seeds/seed_demo_orders.py	136	40	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	order_channel=OrderChannel.satisfecho_delivery,
+back/app/seeds/seed_demo_orders.py	172	40	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	order_channel=OrderChannel.satisfecho_delivery,
+back/app/seeds/seed_demo_orders.py	275	53	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	Order.order_channel == OrderChannel.satisfecho_delivery,
+back/app/seeds/wine_import.py	49	50	gustazo	INTERNAL	Preserve	Backend identifier/docstring or config	"referer": "https://tusumiller.isumi.es/rest-gustazo/list",
+back/app/seeds/wine_import.py	371	48	gustazo	INTERNAL	Preserve	Backend identifier/docstring or config	detail_url = f"{API_BASE_URL}/rest-gustazo/item/{item_id}"
+back/app/seeds/wine_import.py	374	48	gustazo	INTERNAL	Preserve	Backend identifier/docstring or config	detail_url = f"{API_BASE_URL}/rest-gustazo/item/{product_id}"
+back/app/settings.py	124	26	satisfecho	OPERATIONAL	Flagged	Legacy email fallback; deployment must override	default="noreply@satisfecho.de",
+back/app/settings.py	384	25	amvara	INTERNAL	Preserve	Backend identifier/docstring or config	"deploy-amvara9.sh generates them on virgin deploy)."
+back/app/tse_service.py	152	19	Satisfecho	INTERNAL	Preserve	Backend identifier/docstring or config	"v": "SatisfechoTSEStub1",
+back/migrations/20260621120000_align_user_role_column_enum.sql	2	16	amvara	CONTRACT	Preserve	Applied migration history/comment	-- Production (amvara9): column was bound to SQLAlchemy-created enum userrole without 'courier'.
+back/migrations/20260720220000_order_satisfecho_delivery.sql	1	16	Satisfecho	CONTRACT	Preserve	Applied migration history/comment	-- First-party Satisfecho Delivery on Order (not Glovo/Uber marketplace).
+back/migrations/20260723220000_delivery_zones_fees.sql	1	15	Satisfecho	CONTRACT	Preserve	Applied migration history/comment	-- Migration: Satisfecho Delivery zones/radius + fee snapshot (#306)
+back/migrations/20260723220000_delivery_zones_fees.sql	17	54	Satisfecho	CONTRACT	Preserve	Applied migration history/comment	COMMENT ON COLUMN tenant.delivery_fee_cents IS 'Flat Satisfecho Delivery fee in cents (0 = free)';
+back/migrations/20260723220000_delivery_zones_fees.sql	20	88	Satisfecho	CONTRACT	Preserve	Applied migration history/comment	COMMENT ON COLUMN "order".delivery_fee_cents IS 'Delivery fee snapshot at create time (Satisfecho Delivery)';
+back/scripts/debug_smtp.py	90	53	POS2	OPERATIONAL	Preserve	Upstream tooling/identifier; env override	ok = await send_email(to_email=to, subject="POS2 SMTP test", html_content="<p>Test.</p>", text_content="Test.")
+back/scripts/diagnose_reservation_email.py	4	8	amvara	OPERATIONAL	Preserve	Upstream tooling/identifier; env override	Run on amvara9 (or any deploy) inside the back container. Prints tenant SMTP status,
+back/tests/test_api_docs_production.py	24	39	satisfecho	TEST	Preserve	Test fixture/identifier	os.environ["CORS_ORIGINS"] = "https://satisfecho.de"
+back/tests/test_cleanup_unpaid_public_delivery.py	1	44	Satisfecho	TEST	Preserve	Test fixture/identifier	"""TTL cleanup for abandoned unpaid public Satisfecho Delivery orders."""
+back/tests/test_cleanup_unpaid_public_delivery.py	12	47	SATISFECHO	TEST	Preserve	Test fixture/identifier	from app.delivery_order_service import PUBLIC_SATISFECHO_DELIVERY_SESSION_ID
+back/tests/test_cleanup_unpaid_public_delivery.py	48	31	SATISFECHO	TEST	Preserve	Test fixture/identifier	session_id=PUBLIC_SATISFECHO_DELIVERY_SESSION_ID if public else None,
+back/tests/test_cleanup_unpaid_public_delivery.py	51	47	satisfecho	TEST	Preserve	Test fixture/identifier	order_channel=models.OrderChannel.satisfecho_delivery,
+back/tests/test_cleanup_unpaid_public_delivery.py	78	51	SATISFECHO	TEST	Preserve	Test fixture/identifier	self.assertEqual(order.session_id, PUBLIC_SATISFECHO_DELIVERY_SESSION_ID)
+back/tests/test_close_table_finishes_seated_reservation.py	33	57	amvara	TEST	Preserve	Test fixture/identifier	email=f"close-table-owner-{uuid4().hex[:8]}@amvara.de",
+back/tests/test_club_loyalty.py	37	34	amvara	TEST	Preserve	Test fixture/identifier	email="loyalty-admin@amvara.de",
+back/tests/test_club_loyalty.py	44	35	amvara	TEST	Preserve	Test fixture/identifier	email="loyalty-waiter@amvara.de",
+back/tests/test_club_loyalty.py	51	34	amvara	TEST	Preserve	Test fixture/identifier	email="loyalty-other@amvara.de",
+back/tests/test_club_loyalty.py	123	40	amvara	TEST	Preserve	Test fixture/identifier	"email": "alex.loyalty@amvara.de",
+back/tests/test_club_loyalty.py	142	43	amvara	TEST	Preserve	Test fixture/identifier	"email": "recover.loyalty@amvara.de",
+back/tests/test_club_loyalty.py	152	45	amvara	TEST	Preserve	Test fixture/identifier	json={"email": "recover.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	167	44	amvara	TEST	Preserve	Test fixture/identifier	json={"email": "nobody.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	180	45	amvara	TEST	Preserve	Test fixture/identifier	json={"email": "recover.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	190	75	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Search Alpha", "email": "alpha.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	194	73	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Search Beta", "email": "beta.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	212	76	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Delete Me", "email": "delete.me.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	313	64	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Sam", "email": "sam.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	377	64	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Wal", "email": "wal.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	404	40	amvara	TEST	Preserve	Test fixture/identifier	"email": "bday.loyalty@amvara.de",
+back/tests/test_club_loyalty.py	465	64	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Vip", "email": "vip.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	572	64	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Ref", "email": "ref.loyalty@amvara.de"},
+back/tests/test_club_loyalty.py	584	39	amvara	TEST	Preserve	Test fixture/identifier	"email": "ref.loyalty@amvara.de",
+back/tests/test_club_loyalty.py	603	42	amvara	TEST	Preserve	Test fixture/identifier	"email": "phself.loyalty@amvara.de",
+back/tests/test_club_loyalty.py	616	43	amvara	TEST	Preserve	Test fixture/identifier	"email": "invitee.loyalty@amvara.de",
+back/tests/test_club_loyalty.py	639	43	amvara	TEST	Preserve	Test fixture/identifier	"email": "invitee.loyalty@amvara.de",
+back/tests/test_club_loyalty.py	655	40	amvara	TEST	Preserve	Test fixture/identifier	"email": "nope.loyalty@amvara.de",
+back/tests/test_club_loyalty.py	671	41	amvara	TEST	Preserve	Test fixture/identifier	"email": "cross.loyalty@amvara.de",
+back/tests/test_contact_validation.py	7	44	Amvara	TEST	Preserve	Test fixture/identifier	assert normalize_email_address("  Test@Amvara.DE ") == "Test@amvara.de"
+back/tests/test_cors_origins_production.py	18	21	satisfecho	TEST	Preserve	Test fixture/identifier	_OK_CORS = "https://satisfecho.de,http://localhost:4202"
+back/tests/test_cors_origins_production.py	69	39	satisfecho	TEST	Preserve	Test fixture/identifier	os.environ["CORS_ORIGINS"] = "https://satisfecho.de,*"
+back/tests/test_cors_origins_production.py	139	17	satisfecho	TEST	Preserve	Test fixture/identifier	assert "https://satisfecho.de" in settings.cors_origins
+back/tests/test_courier_orders.py	154	21	Satisfecho	TEST	Preserve	Test fixture/identifier	"""Assigned Satisfecho Delivery orders expose address/phone/courier for Mine tab."""
+back/tests/test_courier_orders.py	165	47	satisfecho	TEST	Preserve	Test fixture/identifier	order_channel=models.OrderChannel.satisfecho_delivery,
+back/tests/test_courier_orders.py	196	47	satisfecho	TEST	Preserve	Test fixture/identifier	order_channel=models.OrderChannel.satisfecho_delivery,
+back/tests/test_courier_orders.py	226	50	satisfecho	TEST	Preserve	Test fixture/identifier	self.assertEqual(mine["order_channel"], "satisfecho_delivery")
+back/tests/test_courier_orders.py	277	47	satisfecho	TEST	Preserve	Test fixture/identifier	order_channel=models.OrderChannel.satisfecho_delivery,
+back/tests/test_customer_accounts.py	39	36	amvara	TEST	Preserve	Test fixture/identifier	email = "end-user-customer@amvara.de"
+back/tests/test_customer_accounts.py	80	70	amvara	TEST	Preserve	Test fixture/identifier	tenant_id=tenant.id, name="Company S.L.", email="factura@amvara.de"
+back/tests/test_customer_accounts.py	110	31	amvara	TEST	Preserve	Test fixture/identifier	email = "dup-customer@amvara.de"
+back/tests/test_customer_accounts.py	126	36	amvara	TEST	Preserve	Test fixture/identifier	email = "wrong-pw-customer@amvara.de"
+back/tests/test_customer_accounts.py	155	39	amvara	TEST	Preserve	Test fixture/identifier	email="staff-not-customer@amvara.de",
+back/tests/test_customer_accounts.py	181	31	amvara	TEST	Preserve	Test fixture/identifier	email="hash-check@amvara.de",
+back/tests/test_customer_display_invoice_email.py	77	50	amvara	TEST	Preserve	Test fixture/identifier	email = f"display-{uuid.uuid4().hex[:8]}@amvara.de"
+back/tests/test_default_tax_settings.py	34	39	amvara	TEST	Preserve	Test fixture/identifier	email="tax-settings-admin@amvara.de",
+back/tests/test_delete_floor_api.py	33	55	amvara	TEST	Preserve	Test fixture/identifier	email=f"del-floor-owner-{uuid4().hex[:8]}@amvara.de",
+back/tests/test_delete_table_api.py	33	55	amvara	TEST	Preserve	Test fixture/identifier	email=f"del-table-owner-{uuid4().hex[:8]}@amvara.de",
+back/tests/test_get_menu_dedup.py	14	41	amvara	TEST	Preserve	Test fixture/identifier	email="pos-table-menu-dedup@amvara.de",
+back/tests/test_guest_birthday.py	47	31	amvara	TEST	Preserve	Test fixture/identifier	email="bday-admin@amvara.de",
+back/tests/test_guest_birthday.py	54	31	amvara	TEST	Preserve	Test fixture/identifier	email="bday-other@amvara.de",
+back/tests/test_guest_feedback.py	244	42	amvara	TEST	Preserve	Test fixture/identifier	contact_email="guest@amvara.de" if rating == 5 else None,
+back/tests/test_link_demo_products_to_catalog.py	78	52	amvara	TEST	Preserve	Test fixture/identifier	email=f"pos-link-catalog-{uuid4().hex}@amvara.de",
+back/tests/test_list_products_image_backfill.py	43	52	amvara	TEST	Preserve	Test fixture/identifier	email=f"img-backfill-{uuid4().hex[:8]}@amvara.de",
