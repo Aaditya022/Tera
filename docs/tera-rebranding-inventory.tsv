@@ -278,3 +278,143 @@ CHANGELOG.md	1268	76	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Public
 CHANGELOG.md	1275	55	amvara	HISTORICAL	Preserve	Changelog/history	- **Unpaid public delivery cleanup cron:** Documented amvara9 host cron (hourly UTC) and added `scripts/cleanup-unpaid-public-delivery-on-server.sh` so abandone
 CHANGELOG.md	1276	156	amvara	HISTORICAL	Preserve	Changelog/history	- **SaaS paywall production enablement:** Ordered ops checklist in `docs/0052` (Stripe Price, webhook secret, grandfather check, flag flip, smoke) plus an amvar
 CHANGELOG.md	1280	12	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Public Satisfecho Delivery checkout:** Catalog items from the public menu now create orders successfully - line IDs resolve `TenantProduct` ΓåÆ `Product` (s
+CHANGELOG.md	1286	71	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Unpaid public delivery cleanup:** Ops can cancel abandoned unpaid Satisfecho Delivery guest checkouts past a 2h TTL (`python -m app.seeds.cleanup_unpaid_pub
+CHANGELOG.md	1296	94	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Platform operator Delivery link:** Tenant detail Public pages now include a deep-link to Satisfecho Delivery checkout (`/delivery/{tenantId}`), with i18n la
+CHANGELOG.md	1308	12	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Public Satisfecho Delivery checkout:** Guests can order delivery at `/delivery/{tenantId}` (menu ΓåÆ cart ΓåÆ address ΓåÆ pay) via `POST /public/tenants/{id
+CHANGELOG.md	1309	41	amvara	HISTORICAL	Preserve	Changelog/history	- **Daily demo data reset:** Documented amvara9 host cron (`0 4 * * *` UTC) and made `scripts/reset-demo-data-on-server.sh` executable so tenant 1 orders/reserv
+CHANGELOG.md	1314	73	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Rate limiting ops doc:** `docs/0020` now lists waiting-list, public Satisfecho Delivery create, and marketplace delivery webhook limits (shared public-menu 
+CHANGELOG.md	1337	175	pos2	HISTORICAL	Preserve	Changelog/history	- **ws-bridge build:** Pin Compose images to `pos-back` / `pos-ws-bridge` and build the bridge `FROM pos-back` via Compose `additional_contexts`, so clones name
+CHANGELOG.md	1355	11	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Staff Satisfecho Delivery UI:** On `/staff/orders`, staff can create delivery orders (address required, optional courier), filter a **Delivery** tab with ch
+CHANGELOG.md	1361	17	Gustazo	HISTORICAL	Preserve	Changelog/history	- **Marketing / Gustazo:** Stopped serving and syncing the Gustazo marketing SPA from POS - removed from **`config/marketing-sites.json`**, deleted **`front/sit
+CHANGELOG.md	1367	5	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Satisfecho Delivery orders:** Staff can create and update first-party delivery orders (channel, address, phone, optional courier) via the API; kitchen/order
+CHANGELOG.md	1383	15	amvara	HISTORICAL	Preserve	Changelog/history	- **Deploy to amvara9 (GitHub Actions):** CI now connects over SSH port **60022** (amvara9 default) instead of port 22 - `ssh-keyscan`, `ssh`, and marketing-sit
+CHANGELOG.md	1388	85	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** and deployed to amvara9 (**satisfecho.de**) - live **2.1.15** (#295).
+CHANGELOG.md	1400	85	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** and deployed to amvara9 (**satisfecho.de**) - live **2.1.14** (#293).
+CHANGELOG.md	1412	85	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** and deployed to amvara9 (**satisfecho.de**) - live **2.1.13** at **`a8bfe7f9`** via manual S
+CHANGELOG.md	1435	153	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** (including hotfix for stale demo product backfills) and confirmed green **Deploy to amvara9*
+CHANGELOG.md	1445	101	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** and confirmed green **Deploy to amvara9** on production (**satisfecho.de**) - live **2.1.9**
+CHANGELOG.md	1451	61	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Features page:** New public **`/features`** route lists Satisfecho capabilities in four groups (guest experience, operations, business, platform) - QR menu,
+CHANGELOG.md	1452	46	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Ariba D├╢ner:** Registered **satisfecho.de/ariba-doner/es/** - manifest entry for **`090_aribakebab`** (slug **`ariba-doner`** matches SPA **`ba
+CHANGELOG.md	1453	45	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Amigo Kebab:** Registered **satisfecho.de/amigo-kebab/es/** - manifest entry for **`089_amigokebab`** (slug **`amigo-kebab`** matches SPA **`bas
+CHANGELOG.md	1454	50	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / La Bella Toscana:** Registered **satisfecho.de/labellatoscana/es/** - manifest entry for **`060_labellatoscana`** (slug **`labellatoscana`** mat
+CHANGELOG.md	1455	44	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Pizza Luna:** Registered **satisfecho.de/pizzaluna/es/** - manifest entry for **`087_pizzalluna`** (slug **`pizzaluna`** matches SPA **`baseHref
+CHANGELOG.md	1456	44	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Rico Kebab:** Registered **satisfecho.de/rico-kebab/** - manifest entry for **`088_ricokebab`** (slug matches SPA **`baseHref`** `/rico-kebab/`;
+CHANGELOG.md	1464	50	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Rico Kebab:** Sync **`rico-kebab-satisfecho-deploy`** into **`front/sites/rico-kebab/es/`** (manifest **`deploySubpath`**) so **`/rico-kebab/es/
+CHANGELOG.md	1465	42	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Boss Kebab:** Restored **satisfecho.de/bosskebabypizzeria/** - `baseHref` and deploy paths now match the live slug so Angular scripts and styles
+CHANGELOG.md	1473	107	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Contact us:** **Contact us** mailto links on login, register, and provider auth pages now use **hello@satisfecho.de**, matching the landing footer and curre
+CHANGELOG.md	1476	64	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Wimpi:** Removed carta and booking CTAs from **satisfecho.de/wimpi/es/** per venue request after marketing build and amvara9 deploy (`083_wimpi`
+CHANGELOG.md	1478	59	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Wimpi:** Updated Google reviews copy on **satisfecho.de/wimpi/es/** - **4,8 / 5 ┬╖ 239 valoraciones** (was 4,7 / 102) to match the current Googl
+CHANGELOG.md	1480	17	Gustazo	HISTORICAL	Preserve	Changelog/history	- **Marketing / Gustazo:** Removed gallery image **`local-04`** from live **satisfecho.de/gustazo/** after **`gustazo-dist`** bundle sync (`040_gustazo` #1).
+CHANGELOG.md	1482	59	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Wimpi:** Mobile opening-hours layout on **satisfecho.de/wimpi/es/** - short weekday labels (LUN-DOM), wrapped rows on narrow viewports, full nam
+CHANGELOG.md	1483	79	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Agent loop:** Added **005 marketing repos reviewer** - preflight scans **`satisfecho/NNN_slug`** org repos for new sites, bundle updates, and untracked issu
+CHANGELOG.md	1484	101	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** and confirmed green **Deploy to amvara9** on production (**satisfecho.de**) - live **2.1.8**
+CHANGELOG.md	1495	101	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** and confirmed green **Deploy to amvara9** on production (**satisfecho.de**) - live **2.1.7**
+CHANGELOG.md	1516	85	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** and deployed to amvara9 (**satisfecho.de**) - live **2.1.5** (#272; includes courier portal 
+CHANGELOG.md	1550	104	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Users / support access:** Owners and admins can grant temporary Administrator access to **`support@satisfecho.de`** from **Users** via **Add Satisfecho supp
+CHANGELOG.md	1562	101	amvara	HISTORICAL	Preserve	Changelog/history	- **Release / production:** Promoted **`development` ΓåÆ `master`** and confirmed green **Deploy to amvara9** on production (**satisfecho.de**) (#253). Closes t
+CHANGELOG.md	1566	10	amvara	HISTORICAL	Preserve	Changelog/history	- **CI / amvara9 deploy:** **Deploy to amvara9** uses forced checkout and **`git clean -fd`** on the server so a dirty working tree (e.g. local edits to **`fron
+CHANGELOG.md	1655	125	amvara	HISTORICAL	Preserve	Changelog/history	- **Marketing deploy:** **`sync-all-marketing-sites.sh`** honors **`MARKETING_VERIFY_NO_PLACEHOLDERS=1`** (set in **`deploy-amvara9`** fetch step): if any **`co
+CHANGELOG.md	1659	101	Gustazo	HISTORICAL	Preserve	Changelog/history	- **Documentation:** **`config.env.example`** - PAT must cover **every** listed marketing repo, not Gustazo alone.
+CHANGELOG.md	1665	10	amvara	HISTORICAL	Preserve	Changelog/history	- **CI / amvara9:** **`deploy-amvara9`** runs on **push to `master`** only (**`workflow_dispatch`** unchanged); **removed** **`development`** from **`on.push`**
+CHANGELOG.md	1671	13	amvara	HISTORICAL	Preserve	Changelog/history	- **Deploy (amvara9) / marketing:** **rsync** of **`front/sites/`** now runs **after** **`git reset --hard`** on the server. Previously, reset restored committe
+CHANGELOG.md	1689	17	amvara	HISTORICAL	Preserve	Changelog/history	- **Production (amvara9):** Promotes the current **`development`** line, including multi-repo **marketing** static sites (**`front/sites/<slug>/`**, generated n
+CHANGELOG.md	1695	67	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing:** **`config/marketing-sites.json`** aligned with **satisfecho** GitHub org repos **`010_antillana`**, **`020_dilruba`**, **`030_flamanapolitana`*
+CHANGELOG.md	1701	479	GUSTAZO	HISTORICAL	Preserve	Changelog/history	- **Marketing SPAs** (repos named **`NNN_slug`**, three digits + underscore): **`config/marketing-sites.json`** lists **`slug`**, **`repo`**, **`branch`**, **`a
+CHANGELOG.md	1702	91	gustazo	HISTORICAL	Preserve	Changelog/history	- **`scripts/fetch-marketing-artifact.sh`** - generic artifact download; **`scripts/fetch-gustazo-artifact.sh`** remains a thin wrapper for **`front/sites/gusta
+CHANGELOG.md	1703	109	GUSTAZO	HISTORICAL	Preserve	Changelog/history	- **Local dev**: optional sync on **`pos-front` start** via **`SYNC_MARKETING_ON_START`** (fallback **`SYNC_GUSTAZO_ON_START`**). **`docker-compose.dev.yml`** c
+CHANGELOG.md	1707	13	amvara	HISTORICAL	Preserve	Changelog/history	- **Deploy (amvara9)**: workflow runs **`sync-all-marketing-sites.sh`** and **rsync**ΓÇÖs **`front/sites/`** to the server before build; **`Dockerfile.prod`** c
+config.env.example	23	66	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	# (JWT signing + Fernet seed for stored payment secrets). deploy-amvara9.sh replaces
+config.env.example	31	46	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	# you do not need to set it in config.env on amvara9.
+config.env.example	89	3	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	# amvara9 cron:    ./scripts/cleanup-unpaid-public-delivery-on-server.sh
+config.env.example	90	19	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	# Docs: docs/0053-satisfecho-delivery-order-channel.md (┬º Unpaid public checkout cleanup)
+config.env.example	91	25	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	#       docs/0001-ci-cd-amvara9.md (┬º Unpaid public Tera Delivery cleanup)
+config.env.example	134	75	satisfecho	OPERATIONAL	Flagged	Legacy email fallback; deployment must override	# If unset, the backend falls back to the legacy upstream address noreply@satisfecho.de
+config.env.example	160	26	Satisfecho	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	# the upstream project's Satisfecho org; restaurant name is set as organizationName on each pass.
+config/marketing-sites.json	3	22	gustazo	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"excludedSlugs": ["gustazo"],
+config/marketing-sites.json	4	126	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"description": "Marketing SPAs under /<slug>/ from GitHub repos named NNN_slug (three digits + underscore). Entries mirror satisfecho org repos; optional discov
+config/marketing-sites.json	8	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/010_antillana",
+config/marketing-sites.json	14	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/020_dilruba",
+config/marketing-sites.json	20	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/030_flamanapolitana",
+config/marketing-sites.json	26	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/050_hakone",
+config/marketing-sites.json	32	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/060_labellatoscana",
+config/marketing-sites.json	34	35	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "labellatoscana-satisfecho-deploy",
+config/marketing-sites.json	39	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/082_la_moca",
+config/marketing-sites.json	45	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/083_wimpi",
+config/marketing-sites.json	47	26	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "wimpi-satisfecho-deploy"
+config/marketing-sites.json	51	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/085_Bosskebabypizzeria",
+config/marketing-sites.json	53	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "boss-kebab-satisfecho-deploy"
+config/marketing-sites.json	57	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/088_ricokebab",
+config/marketing-sites.json	59	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "rico-kebab-satisfecho-deploy",
+config/marketing-sites.json	64	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/087_pizzalluna",
+config/marketing-sites.json	66	30	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "pizzaluna-satisfecho-deploy",
+config/marketing-sites.json	71	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/086_pitahouse",
+config/marketing-sites.json	73	31	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "pita-house-satisfecho-deploy",
+config/marketing-sites.json	78	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/089_amigokebab",
+config/marketing-sites.json	80	32	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "amigo-kebab-satisfecho-deploy",
+config/marketing-sites.json	85	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/090_aribakebab",
+config/marketing-sites.json	87	32	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "ariba-doner-satisfecho-deploy",
+config/marketing-sites.json	92	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/091_frenchkebab",
+config/marketing-sites.json	94	33	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "french-kebab-satisfecho-deploy",
+config/marketing-sites.json	99	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/092_kebabexpress",
+config/marketing-sites.json	101	34	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "kebab-express-satisfecho-deploy",
+config/marketing-sites.json	106	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/092_kebabfactory",
+config/marketing-sites.json	108	34	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "kebab-factory-satisfecho-deploy",
+config/marketing-sites.json	114	16	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"repo": "satisfecho/093_bar-jupiter",
+config/marketing-sites.json	116	32	satisfecho	THIRD_PARTY	Preserve	Upstream marketing/tenant content	"artifact": "bar-jupiter-satisfecho-deploy",
+docker-compose.prod.yml	1	23	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	# Production overlay (amvara9 / deploy). Use with base:
+docker-compose.yml	7	84	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	# Stable tag so ws-bridge FROM does not depend on Compose project name (pos vs pos2).
+docker-compose.yml	15	9	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	- pos2_net
+docker-compose.yml	59	9	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	- pos2_net
+docker-compose.yml	89	9	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	- pos2_net
+docker-compose.yml	110	9	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	- pos2_net
+docker-compose.yml	131	9	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	- pos2_net
+docker-compose.yml	161	9	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	- pos2_net
+docker-compose.yml	164	3	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	pos2_net:
+docker-compose.yml	165	11	pos2	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	name: pos2_net
+docs/0001-ci-cd-amvara9.md	1	20	amvara	HISTORICAL	Preserve	Historical/upstream documentation	# CI/CD: Deploy to amvara9 on push to master
+docs/0001-ci-cd-amvara9.md	7	89	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	When code is pushed to the **production branch** (**`master`**) of **https://github.com/satisfecho/pos**, GitHub Actions deploys to **amvara9** (167.235.138.59)
+docs/0001-ci-cd-amvara9.md	11	29	amvara	HISTORICAL	Preserve	Historical/upstream documentation	**Keep the agent loop up on amvara9 (once):** install the systemd unit + cron watchdog so the loop survives reboot and process death - see **`docs/agent-loop.md
+docs/0001-ci-cd-amvara9.md	20	5	amvara	HISTORICAL	Preserve	Historical/upstream documentation	- **amvara9**: SSH key pair generated at `/root/.ssh/github_deploy`; public key added to `/root/.ssh/authorized_keys`.
+docs/0001-ci-cd-amvara9.md	21	77	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	- Repo at `/path/to/pos` with **`origin`** pointing to **https://github.com/satisfecho/pos** so that `git pull origin master` pulls from satisfecho/pos. If the 
+docs/0001-ci-cd-amvara9.md	22	304	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	- `config.env` created from `config.env.example`. Use **relative URLs** so registration and API work from any host (IP or domain): `API_URL=/api`, `WS_URL=` (em
+docs/0001-ci-cd-amvara9.md	23	222	amvara	HISTORICAL	Preserve	Historical/upstream documentation	- Optional **`.secrets`** (gitignored; see **`.secrets.example`**) for values that must not live in git - e.g. **`GOOGLE_ANALYTICS_MEASUREMENT_ID`** for GA4 ([0
+docs/0001-ci-cd-amvara9.md	24	50	amvara	HISTORICAL	Preserve	Historical/upstream documentation	- Docker and Docker Compose must be installed on amvara9 for the deploy to run containers.
+docs/0001-ci-cd-amvara9.md	30	33	amvara	HISTORICAL	Preserve	Historical/upstream documentation	1. **Get the private key** from amvara9 (one-time). SSH in and run:
+docs/0001-ci-cd-amvara9.md	32	8	amvara	HISTORICAL	Preserve	Historical/upstream documentation	ssh amvara9 "cat /root/.ssh/github_deploy"
+docs/0001-ci-cd-amvara9.md	37	19	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	- Repository **satisfecho/pos** ΓåÆ **Settings** ΓåÆ **Secrets and variables** ΓåÆ **Actions**
+docs/0001-ci-cd-amvara9.md	38	49	AMVARA	HISTORICAL	Preserve	Historical/upstream documentation	- Create or update secret **`SSH_PRIVATE_KEY_AMVARA9`**
+docs/0001-ci-cd-amvara9.md	39	101	amvara	HISTORICAL	Preserve	Historical/upstream documentation	- Value: paste the full private key (raw PEM, all lines) or the **single-line base64** from `ssh amvara9 "base64 -w 0 /root/.ssh/github_deploy"` (base64 often w
+docs/0001-ci-cd-amvara9.md	44	8	amvara	HISTORICAL	Preserve	Historical/upstream documentation	ssh amvara9 "rm /root/.ssh/github_deploy"
+docs/0001-ci-cd-amvara9.md	57	54	amvara	HISTORICAL	Preserve	Historical/upstream documentation	| `DEPLOY_SSH_PORT` | `60022`          | SSH port on amvara9 (repository **Variable**; not port 22) |
+docs/0001-ci-cd-amvara9.md	58	187	GUSTAZO	HISTORICAL	Preserve	Historical/upstream documentation	| `MARKETING_ARTIFACT_TOKEN` | (required for marketing) | PAT (or fine-grained token) with **Actions: Read** on every repo listed in **`config/marketing-sites.j
+docs/0001-ci-cd-amvara9.md	62	25	amvara	HISTORICAL	Preserve	Historical/upstream documentation	Before SSH, **Deploy to amvara9** runs **`scripts/sync-all-marketing-sites.sh`** with **`MARKETING_SYNC_FORCE=1`** and **`MARKETING_VERIFY_NO_PLACEHOLDERS=1`**.
+docs/0001-ci-cd-amvara9.md	74	64	amvara	HISTORICAL	Preserve	Historical/upstream documentation	# After Builds are green, re-run Deploy (Actions ΓåÆ Deploy to amvara9 ΓåÆ Run workflow)
+docs/0001-ci-cd-amvara9.md	83	39	amvara	HISTORICAL	Preserve	Historical/upstream documentation	- **File:** `.github/workflows/deploy-amvara9.yml`
+docs/0001-ci-cd-amvara9.md	85	39	amvara	HISTORICAL	Preserve	Historical/upstream documentation	- **Concurrency:** A single **`deploy-amvara9`** group queues jobs so two pushes cannot overlap on the same server checkout.
+docs/0001-ci-cd-amvara9.md	86	63	amvara	HISTORICAL	Preserve	Historical/upstream documentation	- **Steps:** Fetch marketing artifacts (see above) ΓåÆ SSH to amvara9 (port **`DEPLOY_SSH_PORT`**, default **60022**) ΓåÆ `git fetch` ΓåÆ **`git checkout` + `re
+docs/0001-ci-cd-amvara9.md	90	53	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	- **`git remote get-url origin`** must contain **`satisfecho/pos`** unless **`SKIP_ORIGIN_CHECK=1`** (forks/mirrors).
+docs/0001-ci-cd-amvara9.md	93	197	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	- After **back** and **front** images build successfully, **`docker buildx prune -f`** runs to drop **unused** BuildKit cache and limit disk growth on the serve
+docs/0001-ci-cd-amvara9.md	94	161	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	- **Post-deploy smoke:** The workflow retries **landing**, **app-version** meta, and **`/api/health`** against **`SMOKE_TEST_BASE_URL`** (default **https://www.
+docs/0001-ci-cd-amvara9.md	98	62	amvara	HISTORICAL	Preserve	Historical/upstream documentation	1. Ensure **Docker** and **Docker Compose** are installed on amvara9.
+docs/0001-ci-cd-amvara9.md	99	38	amvara	HISTORICAL	Preserve	Historical/upstream documentation	2. Edit `/path/to/pos/config.env` on amvara9 with production values (`API_URL`, `WS_URL`, `CORS_ORIGINS=https://satisfecho.de` or your real front-end origin - n
+docs/0001-ci-cd-amvara9.md	100	25	AMVARA	HISTORICAL	Preserve	Historical/upstream documentation	3. Add `SSH_PRIVATE_KEY_AMVARA9` in GitHub as above.
+docs/0001-ci-cd-amvara9.md	105	51	amvara	HISTORICAL	Preserve	Historical/upstream documentation	If **login** or **create account** returns 500 on amvara9, the database is likely missing columns or enum values that the app expects. Deploy runs **migrations*
+docs/0001-ci-cd-amvara9.md	110	45	amvara	HISTORICAL	Preserve	Historical/upstream documentation	After a normal deploy (`git pull` + `deploy-amvara9.sh`), migrations run via `docker compose exec back python -m app.migrate`. If you previously deployed withou
+docs/0001-ci-cd-amvara9.md	112	35	amvara	HISTORICAL	Preserve	Historical/upstream documentation	## Demo login (demo@tera.test) on amvara9
+docs/0001-ci-cd-amvara9.md	116	59	amvara	HISTORICAL	Preserve	Historical/upstream documentation	If the demo account **demo@tera.test** no longer works on amvara9, it was almost certainly removed when **`remove_extra_tenants`** was run manually at some poin
+docs/0001-ci-cd-amvara9.md	129	19	amvara	HISTORICAL	Preserve	Historical/upstream documentation	Open `https://<amvara9-domain>/register` and register again with demo@tera.test (and the desired password). This creates a new tenant. Use this if you want a se
+docs/0001-ci-cd-amvara9.md	131	42	amvara	HISTORICAL	Preserve	Historical/upstream documentation	**Do not run `remove_extra_tenants`** on amvara9 unless you intentionally want a single-tenant (Cobalto-only) server and accept that all other tenants and their
+docs/0001-ci-cd-amvara9.md	135	186	Satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	Demo restaurant **tenant 1** accumulates orders, reservations, and waiting-list entries from sales demos. To keep Informes and demo flows fresh, reset and re-se
+docs/0001-ci-cd-amvara9.md	144	51	amvara	HISTORICAL	Preserve	Historical/upstream documentation	**Host cron (preferred, UTC daily at 04:00):** on amvara9, install once as root (or the user that can run docker compose):
+docs/0001-ci-cd-amvara9.md	161	18	Satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	## Unpaid public Satisfecho Delivery cleanup (all tenants)
+docs/0001-ci-cd-amvara9.md	163	29	Satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	Abandoned unpaid **public** Satisfecho Delivery checkouts can accumulate on **any** tenant (kitchen was never notified). The idempotent CLI cancels rows past th
+docs/0001-ci-cd-amvara9.md	165	32	amvara	HISTORICAL	Preserve	Historical/upstream documentation	Manual (from `/path/to/pos` on amvara9):
+docs/0001-ci-cd-amvara9.md	174	166	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	That wrapper runs `python -m app.seeds.cleanup_unpaid_public_delivery` inside the production `back` container (extra args are passed through). Details: **`docs/
+docs/0001-ci-cd-amvara9.md	176	50	amvara	HISTORICAL	Preserve	Historical/upstream documentation	**Host cron (preferred, UTC hourly at :15):** on amvara9, install once as root (or the user that can run docker compose):
+docs/0001-ci-cd-amvara9.md	216	80	amvara	HISTORICAL	Preserve	Historical/upstream documentation	Platform signup monetization (`SAAS_PAYWALL_ENABLED`) defaults to **false** on amvara9. Do **not** enable it in `config.env` until Stripe Price ID, platform `ST
+docs/0001-ci-cd-amvara9.md	220	169	amvara	HISTORICAL	Preserve	Historical/upstream documentation	Once the GitHub Actions deploy job has finished, run smoke tests from a machine that can reach the production URL (e.g. your laptop, or a runner with network ac
+docs/0001-ci-cd-amvara9.md	226	44	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	# Or when DNS/SSL is set: BASE_URL=https://satisfecho.de HEADLESS=1 npm run test:landing-version
+docs/0001-ci-cd-amvara9.md	232	66	amvara	HISTORICAL	Preserve	Historical/upstream documentation	BASE_URL=http://167.235.138.59 HEADLESS=1 LOGIN_EMAIL=your-owner@amvara.de LOGIN_PASSWORD=yourpassword npm run test:reports
+docs/0001-ci-cd-amvara9.md	233	23	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	# Or BASE_URL=https://satisfecho.de when DNS is set
+docs/0001-ci-cd-amvara9.md	239	33	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	STAFF_TEST=1 BASE_URLS="https://satisfecho.de" HEADLESS=1 ./scripts/run-reservation-tests.sh
+docs/0001-ci-cd-amvara9.md	243	30	satisfecho	HISTORICAL	Preserve	Historical/upstream documentation	If the production URL is not satisfecho.de, set `BASE_URL` (or `BASE_URLS`) to the actual app URL. See [AGENTS.md](../AGENTS.md) (Smoke tests required) and [tes
