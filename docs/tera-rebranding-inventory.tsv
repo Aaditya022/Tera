@@ -138,3 +138,143 @@ back/tests/test_guest_birthday.py	54	31	amvara	TEST	Preserve	Test fixture/identi
 back/tests/test_guest_feedback.py	244	42	amvara	TEST	Preserve	Test fixture/identifier	contact_email="guest@amvara.de" if rating == 5 else None,
 back/tests/test_link_demo_products_to_catalog.py	78	52	amvara	TEST	Preserve	Test fixture/identifier	email=f"pos-link-catalog-{uuid4().hex}@amvara.de",
 back/tests/test_list_products_image_backfill.py	43	52	amvara	TEST	Preserve	Test fixture/identifier	email=f"img-backfill-{uuid4().hex[:8]}@amvara.de",
+back/tests/test_loyalty_wallet.py	39	60	Satisfecho	TEST	Preserve	Test fixture/identifier	x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Satisfecho Test"),
+back/tests/test_loyalty_wallet.py	82	46	amvara	TEST	Preserve	Test fixture/identifier	"client_email": "wallet-test@amvara.de",
+back/tests/test_loyalty_wallet.py	102	33	amvara	TEST	Preserve	Test fixture/identifier	email="wallet-admin@amvara.de",
+back/tests/test_loyalty_wallet.py	129	57	satisfecho	TEST	Preserve	Test fixture/identifier	settings.loyalty_apple_pass_type_id = "pass.com.satisfecho.loyalty.test"
+back/tests/test_loyalty_wallet.py	136	49	satisfecho	TEST	Preserve	Test fixture/identifier	settings.public_app_base_url = "https://satisfecho.test"
+back/tests/test_loyalty_wallet.py	168	63	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Ada", "email": "ada.wallet@amvara.de"},
+back/tests/test_loyalty_wallet.py	191	67	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Bob", "email": "bob.wallet@amvara.de"},
+back/tests/test_loyalty_wallet.py	205	73	satisfecho	TEST	Preserve	Test fixture/identifier	self.assertEqual(pass_json["passTypeIdentifier"], "pass.com.satisfecho.loyalty.test")
+back/tests/test_loyalty_wallet.py	227	69	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Cara", "email": "cara.wallet@amvara.de"},
+back/tests/test_loyalty_wallet.py	246	67	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Dan", "email": "dan.wallet@amvara.de"},
+back/tests/test_loyalty_wallet.py	264	24	satisfecho	TEST	Preserve	Test fixture/identifier	f"pass.com.satisfecho.loyalty.test/{serial}",
+back/tests/test_loyalty_wallet.py	271	72	satisfecho	TEST	Preserve	Test fixture/identifier	"/public/passkit/v1/devices/devlib1/registrations/pass.com.satisfecho.loyalty.test"
+back/tests/test_loyalty_wallet.py	286	50	satisfecho	TEST	Preserve	Test fixture/identifier	f"/public/passkit/v1/passes/pass.com.satisfecho.loyalty.test/{serial}",
+back/tests/test_loyalty_wallet.py	299	67	amvara	TEST	Preserve	Test fixture/identifier	json={"display_name": "Eve", "email": "eve.wallet@amvara.de"},
+back/tests/test_menu_order_history_scoping.py	49	33	amvara	TEST	Preserve	Test fixture/identifier	email="menu-history@amvara.de",
+back/tests/test_menu_stock_alert.py	14	41	amvara	TEST	Preserve	Test fixture/identifier	email="pos-menu-stock-alert@amvara.de",
+back/tests/test_newsletter.py	81	32	amvara	TEST	Preserve	Test fixture/identifier	email="guest-a@amvara.de",
+back/tests/test_newsletter.py	88	32	amvara	TEST	Preserve	Test fixture/identifier	email="guest-b@amvara.de",
+back/tests/test_newsletter.py	155	42	amvara	TEST	Preserve	Test fixture/identifier	"to_email": "ralf.roeber@amvara.de",
+back/tests/test_overbooking_0025.py	65	47	amvara	TEST	Preserve	Test fixture/identifier	email=f"overbooking-0025-{suffix}@amvara.de",
+back/tests/test_owner_signup_resend_slowapi_subprocess.py	41	51	amvara	TEST	Preserve	Test fixture/identifier	json={"email": "nobody-resend-slowapi@amvara.de"},
+back/tests/test_owner_signup_verify.py	23	90	amvara	TEST	Preserve	Test fixture/identifier	@patch("app.owner_signup.platform_operator_notify_email", return_value="platform-ops@amvara.de")
+back/tests/test_owner_signup_verify.py	31	40	amvara	TEST	Preserve	Test fixture/identifier	email = f"owner-verify-{stamp}@amvara.de"
+back/tests/test_owner_signup_verify.py	91	40	amvara	TEST	Preserve	Test fixture/identifier	email = f"owner-resend-{stamp}@amvara.de"
+back/tests/test_owner_signup_verify.py	116	48	amvara	TEST	Preserve	Test fixture/identifier	email=f"inactive-house-{tenant.id}@amvara.de",
+back/tests/test_password_reset.py	27	34	amvara	TEST	Preserve	Test fixture/identifier	email="pwreset-staff@amvara.de",
+back/tests/test_password_reset.py	50	43	amvara	TEST	Preserve	Test fixture/identifier	json={"email": "pwreset-staff@amvara.de", "tenant_id": self.tenant.id},
+back/tests/test_password_reset.py	56	50	amvara	TEST	Preserve	Test fixture/identifier	self.assertEqual(args[0], "pwreset-staff@amvara.de")
+back/tests/test_password_reset.py	69	43	amvara	TEST	Preserve	Test fixture/identifier	json={"email": "pwreset-staff@amvara.de", "tenant_id": self.tenant.id},
+back/tests/test_password_reset.py	81	45	amvara	TEST	Preserve	Test fixture/identifier	json={"email": "nobody-here-xyz@amvara.de", "tenant_id": self.tenant.id},
+back/tests/test_password_reset.py	91	40	amvara	TEST	Preserve	Test fixture/identifier	for email in ("nobody-here-xyz@amvara.de", "pwreset-staff@amvara.de"):
+back/tests/test_password_reset.py	109	43	amvara	TEST	Preserve	Test fixture/identifier	json={"email": "pwreset-staff@amvara.de", "tenant_id": self.tenant.id},
+back/tests/test_price_promotions.py	39	32	amvara	TEST	Preserve	Test fixture/identifier	email="promo-admin@amvara.de",
+back/tests/test_price_promotions.py	46	32	amvara	TEST	Preserve	Test fixture/identifier	email="promo-other@amvara.de",
+back/tests/test_price_promotions.py	136	22	satisfecho	TEST	Preserve	Test fixture/identifier	channel="satisfecho_delivery",
+back/tests/test_print_jobs.py	37	34	amvara	TEST	Preserve	Test fixture/identifier	email="print-owner-a@amvara.de",
+back/tests/test_print_jobs.py	44	34	amvara	TEST	Preserve	Test fixture/identifier	email="print-owner-b@amvara.de",
+back/tests/test_public_satisfecho_delivery.py	1	11	Satisfecho	TEST	Preserve	Test fixture/identifier	"""Public Satisfecho Delivery checkout ΓÇö create + pay without table_token."""
+back/tests/test_public_satisfecho_delivery.py	12	17	Satisfecho	TEST	Preserve	Test fixture/identifier	class TestPublicSatisfechoDelivery(PgClientTestCase):
+back/tests/test_public_satisfecho_delivery.py	45	48	satisfecho	TEST	Preserve	Test fixture/identifier	f"/public/tenants/{self.tenant.id}/satisfecho-delivery",
+back/tests/test_public_satisfecho_delivery.py	52	48	satisfecho	TEST	Preserve	Test fixture/identifier	f"/public/tenants/{self.tenant.id}/satisfecho-delivery",
+back/tests/test_public_satisfecho_delivery.py	62	48	satisfecho	TEST	Preserve	Test fixture/identifier	f"/public/tenants/{self.tenant.id}/satisfecho-delivery",
+back/tests/test_public_satisfecho_delivery.py	74	50	satisfecho	TEST	Preserve	Test fixture/identifier	self.assertEqual(body["order_channel"], "satisfecho_delivery")
+back/tests/test_public_satisfecho_delivery.py	89	52	satisfecho	TEST	Preserve	Test fixture/identifier	self.assertEqual(order.session_id, "public_satisfecho_delivery")
+back/tests/test_public_satisfecho_delivery.py	145	48	satisfecho	TEST	Preserve	Test fixture/identifier	f"/public/tenants/{self.tenant.id}/satisfecho-delivery-config"
+back/tests/test_public_satisfecho_delivery.py	174	37	satisfecho	TEST	Preserve	Test fixture/identifier	"/public/tenants/999999/satisfecho-delivery",
+back/tests/test_public_satisfecho_delivery.py	196	48	satisfecho	TEST	Preserve	Test fixture/identifier	f"/public/tenants/{self.tenant.id}/satisfecho-delivery",
+back/tests/test_public_satisfecho_delivery.py	363	64	satisfecho	TEST	Preserve	Test fixture/identifier	self.assertEqual(kwargs["metadata"]["order_channel"], "satisfecho_delivery")
+back/tests/test_public_tenant_menu.py	22	41	amvara	TEST	Preserve	Test fixture/identifier	email="pos-public-menu-test@amvara.de",
+back/tests/test_public_tenant_whatsapp.py	22	43	amvara	TEST	Preserve	Test fixture/identifier	email="pos-public-tenant-test@amvara.de",
+back/tests/test_public_tenant_whatsapp.py	38	65	amvara	TEST	Preserve	Test fixture/identifier	self.assertEqual(data["email"], "pos-public-tenant-test@amvara.de")
+back/tests/test_public_tenants_list.py	16	41	amvara	TEST	Preserve	Test fixture/identifier	email="pos-public-list-test@amvara.de",
+back/tests/test_public_tenants_list.py	32	64	amvara	TEST	Preserve	Test fixture/identifier	self.assertEqual(match["email"], "pos-public-list-test@amvara.de")
+back/tests/test_satisfecho_delivery_orders.py	1	4	Satisfecho	TEST	Preserve	Test fixture/identifier	"""Satisfecho Delivery order channel ΓÇö create/read/update + courier visibility."""
+back/tests/test_satisfecho_delivery_orders.py	23	11	Satisfecho	TEST	Preserve	Test fixture/identifier	class TestSatisfechoDeliveryOrders(PgClientTestCase):
+back/tests/test_satisfecho_delivery_orders.py	61	30	satisfecho	TEST	Preserve	Test fixture/identifier	def test_create_and_list_satisfecho_delivery_order(self) -> None:
+back/tests/test_satisfecho_delivery_orders.py	64	22	satisfecho	TEST	Preserve	Test fixture/identifier	"/orders/satisfecho-delivery",
+back/tests/test_satisfecho_delivery_orders.py	77	53	satisfecho	TEST	Preserve	Test fixture/identifier	self.assertEqual(created["order_channel"], "satisfecho_delivery")
+back/tests/test_satisfecho_delivery_orders.py	90	51	satisfecho	TEST	Preserve	Test fixture/identifier	self.assertEqual(match["order_channel"], "satisfecho_delivery")
+back/tests/test_satisfecho_delivery_orders.py	98	22	satisfecho	TEST	Preserve	Test fixture/identifier	"/orders/satisfecho-delivery",
+back/tests/test_satisfecho_delivery_orders.py	126	27	satisfecho	TEST	Preserve	Test fixture/identifier	def test_courier_sees_satisfecho_delivery_with_address(self) -> None:
+back/tests/test_satisfecho_delivery_orders.py	133	47	satisfecho	TEST	Preserve	Test fixture/identifier	order_channel=models.OrderChannel.satisfecho_delivery,
+back/tests/test_satisfecho_delivery_orders.py	165	50	satisfecho	TEST	Preserve	Test fixture/identifier	self.assertEqual(data["order_channel"], "satisfecho_delivery")
+back/tests/test_satisfecho_delivery_orders.py	170	22	satisfecho	TEST	Preserve	Test fixture/identifier	"/orders/satisfecho-delivery",
+back/tests/test_secret_key_production.py	63	39	satisfecho	TEST	Preserve	Test fixture/identifier	os.environ["CORS_ORIGINS"] = "https://satisfecho.de"
+back/tests/test_secret_key_production.py	88	39	satisfecho	TEST	Preserve	Test fixture/identifier	os.environ["CORS_ORIGINS"] = "https://satisfecho.de"
+back/tests/test_secret_key_production.py	130	39	satisfecho	TEST	Preserve	Test fixture/identifier	os.environ["CORS_ORIGINS"] = "https://satisfecho.de"
+back/tests/test_settings_defaults.py	8	32	satisfecho	TEST	Preserve	Test fixture/identifier	assert default == "noreply@satisfecho.de"
+back/tests/test_split_bill.py	36	32	amvara	TEST	Preserve	Test fixture/identifier	email="split-admin@amvara.de",
+back/tests/test_split_bill.py	43	32	amvara	TEST	Preserve	Test fixture/identifier	email="split-other@amvara.de",
+back/tests/test_tables_with_status_operational.py	35	54	amvara	TEST	Preserve	Test fixture/identifier	email=f"opstatus-owner-{uuid4().hex[:8]}@amvara.de",
+back/tests/test_tenant_public_slug.py	22	56	gustazo	TEST	Preserve	Test fixture/identifier	self.assertEqual(slugify_segment("Gustaz├│"), "gustazo")
+back/tests/test_tenant_public_slug.py	26	48	Gustazo	TEST	Preserve	Test fixture/identifier	self.assertEqual(build_name_city_base("Gustazo", "Barcelona"), "gustazo-barcelona")
+back/tests/test_tenant_public_slug.py	30	49	Gustazo	TEST	Preserve	Test fixture/identifier	self.assertEqual(normalize_public_slug("Gustazo_Barcelona"), "gustazo-barcelona")
+back/tests/test_tenant_public_slug.py	40	34	amvara	TEST	Preserve	Test fixture/identifier	email="pos-slug-test@amvara.de",
+certbot/README.md	14	30	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	## Create/renew certificate (amvara9)
+certbot/README.md	18	59	satisfecho	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	certbot certonly --webroot -w /path/to/pos/certbot/www -d satisfecho.de -d www.satisfecho.de
+certbot/README.md	21	27	satisfecho	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	cat /etc/letsencrypt/live/satisfecho.de/fullchain.pem \
+certbot/README.md	22	27	satisfecho	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	/etc/letsencrypt/live/satisfecho.de/privkey.pem \
+certbot/README.md	23	42	satisfecho	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	> /path/to/pos/certbot/haproxy-certs/satisfecho.de.pem
+certbot/README.md	31	111	satisfecho	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	Deploy runs `mkdir -p certbot/www certbot/haproxy-certs` and mounts `certbot/haproxy-certs` into HAProxy. If `satisfecho.de.pem` already exists on the host (e.g
+certbot/README.md	33	29	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	See **docs/0026-haproxy-ssl-amvara9.md** for full context and restore steps.
+certs/README.md	3	6	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	**On amvara9 the production path is `certbot/haproxy-certs/`, not `certs/`.** The compose file mounts `./certbot/haproxy-certs` into HAProxy. Use **certbot/READ
+certs/README.md	5	159	amvara	OPERATIONAL	Preserve	Operational/historical documentation, config, or upstream tooling	If you prefer to use this `certs/` directory instead, you would need to change docker-compose.prod.yml to mount `./certs` and put your combined PEM here. For am
+CHANGELOG.md	81	102	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Guest Pay with crypto / stablecoins via Stripe (#439):** Tenant Settings toggle; public menu and Satisfecho Delivery offer Stripe Crypto (`method=crypto` Pa
+CHANGELOG.md	103	208	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Upstream monitor (#432):** The agent loop now checks public activity on URY, FloCafe, NodeDR OrderRestro, and TastyIgniter about once a week. When something
+CHANGELOG.md	153	43	amvara	HISTORICAL	Preserve	Changelog/history	- **Deploy CORS rewrite (#424):** `deploy-amvara9.sh` replaces empty or `*` `CORS_ORIGINS` in server `config.env` with `https://satisfecho.de,https://www.satisf
+CHANGELOG.md	157	47	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Kebab Factory:** Registered **satisfecho.de/kebab-factory/es/** - manifest entry for **`092_kebabfactory`** (slug **`kebab-factory`**; artifact 
+CHANGELOG.md	169	223	amvara	HISTORICAL	Preserve	Changelog/history	- **Reject placeholder secrets in production (#423):** When `PRODUCTION=true`, the backend refuses to start if `SECRET_KEY` or `REFRESH_SECRET_KEY` still starts
+CHANGELOG.md	171	176	amvara	HISTORICAL	Preserve	Changelog/history	- **Production `PRODUCTION=true` (#420):** `docker-compose.prod.yml` sets `PRODUCTION=true` on the **back** service so Secure auth cookies and production rate l
+CHANGELOG.md	183	84	satisfecho	HISTORICAL	Preserve	Changelog/history	- **README Getting Started:** The section now points readers to the hosted demo at satisfecho.de and says tenant data can be exported and imported on a self-hos
+CHANGELOG.md	201	32	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Demo tenant 1 waitlist and Satisfecho Delivery samples:** Local reset re-seeds waiting-list and Delivery orders. `seed_demo_orders` now adds Delivery sample
+CHANGELOG.md	281	149	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Settings Payment / Delivery regroup (#396):** Payment Settings keeps currency, gateways, fiscal, and tips. **Delivery** is its own nav section (Satisfecho D
+CHANGELOG.md	305	111	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Staff sidebar Logout (#402):** After logout, the sidebar sends staff to `/login` instead of `/` (embedded Satisfecho marketing landing). Provider / courier 
+CHANGELOG.md	323	147	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Bare `/loyalty` landing (#373):** `/loyalty` and `/loyalty/` show a short ΓÇ£need a restaurant linkΓÇ¥ page instead of falling through to the Satisfecho mar
+CHANGELOG.md	331	42	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Floating order total + CTA (#360):** Satisfecho Delivery shows a fixed bottom bar (item count, total, next-step button) on menu, cart, and address. QR menu 
+CHANGELOG.md	332	47	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Marketing / Kebab Express:** Registered **satisfecho.de/kebab-express/es/** - manifest entry for **`092_kebabexpress`** (slug **`kebab-express`** matches SP
+CHANGELOG.md	354	49	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Customer stock alerts (#356):** QR menu and Satisfecho Delivery show **Only X left** when a productΓÇÖs sellable stock is at or below its alert level. From 
+CHANGELOG.md	422	125	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Feature landing pages (#347):** 31 public detail pages at `/features/{slug}` (e.g. `/features/reservations`, `/features/satisfecho-delivery`) with hero, ben
+CHANGELOG.md	440	167	amvara	HISTORICAL	Preserve	Changelog/history	- **Agent loop daily promote:** Step **009** runs **`scripts/promote-development-to-master.sh`** after the committer so **`development` ΓåÆ `master`** (and Depl
+CHANGELOG.md	460	119	amvara	HISTORICAL	Preserve	Changelog/history	- **Secrets env overlay:** Optional gitignored `.secrets` (template `.secrets.example`) loaded by `./run.sh`, `deploy-amvara9.sh`, and `scripts/compose-env-file
+CHANGELOG.md	481	70	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Public About us (#338):** Marketing `/about` page (no login) for Satisfecho / Amvara Consulting S.L., linked from landing/features/pricing nav and footer Su
+CHANGELOG.md	495	154	amvara	HISTORICAL	Preserve	Changelog/history	- **Production promote (#330):** Archived the verified agents2 ops task after PASS checks (GitHub release v2.1.138, `master` merge `f39127d7`, Deploy to amvara9
+CHANGELOG.md	590	132	amvara	HISTORICAL	Preserve	Changelog/history	- **Ops (#311):** Closed the verified production promote task for release **2.1.92** (merge to `master`, GitHub release, Deploy to amvara9, and production smoke
+CHANGELOG.md	642	31	amvara	HISTORICAL	Preserve	Changelog/history	- **Docs (0057):** Marked the amvara9 deploy/CSS stale-build guide as **shipped** (`deploy-amvara9.sh` `--no-cache` front + SPA `index.html` no-cache headers) a
+CHANGELOG.md	678	39	amvara	HISTORICAL	Preserve	Changelog/history	- **Ops docs (0027):** Clarified that amvara9 upload routes are already shipped; JSON `Image not found` means a missing file or orphan DB ref (not a StaticFiles
+CHANGELOG.md	684	54	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Docs (0032 / #52 roadmap):** Noted first-party **Satisfecho Delivery** as **Partial / shipped core** (with link to 0053), and clarified that **Uber Eats** r
+CHANGELOG.md	744	45	amvara	HISTORICAL	Preserve	Changelog/history	- **Docs index (Deployment):** Listed `0027-amvara9-menu-images-troubleshooting.md` under Deployment & operations in `docs/README.md`, with short see-also links
+CHANGELOG.md	750	31	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Docs Quick links:** Added Satisfecho Delivery (`0053`), SaaS signup paywall (`0052`, keep-off until runbook), and platform operator (`0059`) so operators fi
+CHANGELOG.md	775	208	amvara	HISTORICAL	Preserve	Changelog/history	- **Docs renumber (unique prefixes):** Kept VeriFactu as `0018`, WhatsApp as `0024`, and overbooking detection as `0025`; moved Gmail setup ΓåÆ `0056-gmail-setu
+CHANGELOG.md	800	73	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Root ROADMAP:** Listed shipped Jul areas under Completed Features - Satisfecho Delivery, waiting list, restaurant groups, SaaS signup paywall, platform oper
+CHANGELOG.md	812	5	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Satisfecho Delivery product images:** Public `/delivery/{tenantId}` now loads product photos through `/api/uploads/...` (HAProxy ΓåÆ backend) instead of bar
+CHANGELOG.md	858	47	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Kitchen display docs (0015):** Documented Satisfecho Delivery cards (table label ΓÇ£Satisfecho DeliveryΓÇ¥), the five active kitchen/bar statuses including 
+CHANGELOG.md	864	177	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Postgres ad-hoc SQL docs (0033):** Documented the waiting-list table as `waiting_list_entry` (with tenant/status filters and an example active-queue query),
+CHANGELOG.md	882	61	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Deployment ops docs:** Indexed the hourly unpaid public Satisfecho Delivery cleanup cron (all tenants) in `docs/README.md` (0001 Deployment blurb) and `docs
+CHANGELOG.md	894	64	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **AGENTS.md Key URLs:** Listed public booking, waiting list, Satisfecho Delivery, marketing features, courier portal, and platform operator entry points so ag
+CHANGELOG.md	918	248	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Provider portal docs:** Clarified that `/provider` is the supplier catalog portal, not the courier delivery portal (`/courier`), with a callout in `docs/001
+CHANGELOG.md	930	118	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Root README Documentation index:** Added links to the July feature guides for SaaS signup paywall (`docs/0052`), Satisfecho Delivery (`docs/0053`), and rest
+CHANGELOG.md	954	23	amvara	HISTORICAL	Preserve	Changelog/history	- **HAProxy SSL docs (amvara9):** `docs/0026-haproxy-ssl-amvara9.md` now points the production `bind *:443` SSL config at `haproxy.prod.cfg` (not the HTTP-only 
+CHANGELOG.md	972	106	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Root README (Delivery / courier / SaaS):** Features, Multi-tenant roles, and Access Points now cover Satisfecho Delivery, the courier portal, SaaS signup pa
+CHANGELOG.md	1015	5	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Satisfecho Delivery docs (product IDs):** `docs/0053-satisfecho-delivery-order-channel.md` now states that staff and public create accept tenant-scoped `Ten
+CHANGELOG.md	1016	112	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Config example (unpaid delivery cleanup):** `config.env.example` now points operators to the unpaid public Satisfecho Delivery TTL cleanup CLI, amvara9 cron
+CHANGELOG.md	1034	98	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Security review (public delivery IDs):** `docs/SECURITY-REVIEW.md` now documents that public Satisfecho Delivery create accepts tenant-scoped `TenantProduct
+CHANGELOG.md	1052	73	amvara	HISTORICAL	Preserve	Changelog/history	- **Puppeteer smoke aliases:** `test:api-docs`, `test:websocket`, `test:amvara9-smoke`, `test:menu-logo`, `test:settings-contact-tax`, and `test:staff-menu-link
+CHANGELOG.md	1060	83	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Docs index (0053 Feature guides):** `docs/README.md` Feature guides blurb for Satisfecho Delivery now covers public checkout, fee/zone/radius, guest `/track
+CHANGELOG.md	1062	50	amvara	HISTORICAL	Preserve	Changelog/history	- **Daily demo reset ops doc:** `docs/0001-ci-cd-amvara9.md` now states that tenant-1 daily reset clears/reseeds orders (including Satisfecho Delivery samples),
+CHANGELOG.md	1063	85	satisfecho	HISTORICAL	Preserve	Changelog/history	- **Rate-limit ops doc:** `docs/0020-rate-limiting-production.md` now lists public `satisfecho-delivery-config` and `delivery-status` GETs under the shared publ
+CHANGELOG.md	1075	78	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Security review (delivery track):** `docs/SECURITY-REVIEW.md` now covers Satisfecho Delivery zone/fee validation, public config and delivery-status endpoint
+CHANGELOG.md	1109	11	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Staff Satisfecho Delivery Puppeteer smoke:** `npm run test:staff-delivery` covers staff `/staff/orders` create + edit delivery metadata (channel badge, addr
+CHANGELOG.md	1177	36	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Features page Delivery card:** Satisfecho Delivery marketing copy now mentions zone-based fees and customer order tracking across all shipped locales, match
+CHANGELOG.md	1189	111	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Demo delivery orders check:** `python -m app.seeds.check_demo_delivery_orders` fails when tenant 1 has no Satisfecho Delivery sample orders (soft-warns only
+CHANGELOG.md	1195	162	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Demo courier user:** Tenant 1 seed / `reset_demo_data` / bootstrap now create a courier-role user when missing (defaults match courier Puppeteer smokes), so
+CHANGELOG.md	1201	90	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Demo delivery fee/zone settings:** Tenant 1 seed / `reset_demo_data` now sets a demo Satisfecho Delivery fee (250┬ó) and Madrid postal codes when unset, so 
+CHANGELOG.md	1226	228	amvara	HISTORICAL	Preserve	Changelog/history	- **Deploy marketing fetch:** Artifact download skips expired Actions artifacts, scans recent successful runs, and reports clear HTTP/expiry errors; sync verify
+CHANGELOG.md	1238	5	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Satisfecho Delivery zones, fees, and live tracking:** Restaurants can set a delivery fee, radius, and/or allowed postal codes; public checkout validates the
+CHANGELOG.md	1254	10	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Demo Satisfecho Delivery orders:** Tenant 1 seed / `reset_demo_data` now creates a small mix of paid and active Satisfecho Delivery samples (address/phone, 
+CHANGELOG.md	1268	76	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Public `/features` page:** Added July capability cards - waiting list, Satisfecho Delivery, order comments, restaurant groups, guided signup, SaaS trial/pay
+CHANGELOG.md	1275	55	amvara	HISTORICAL	Preserve	Changelog/history	- **Unpaid public delivery cleanup cron:** Documented amvara9 host cron (hourly UTC) and added `scripts/cleanup-unpaid-public-delivery-on-server.sh` so abandone
+CHANGELOG.md	1276	156	amvara	HISTORICAL	Preserve	Changelog/history	- **SaaS paywall production enablement:** Ordered ops checklist in `docs/0052` (Stripe Price, webhook secret, grandfather check, flag flip, smoke) plus an amvar
+CHANGELOG.md	1280	12	Satisfecho	HISTORICAL	Preserve	Changelog/history	- **Public Satisfecho Delivery checkout:** Catalog items from the public menu now create orders successfully - line IDs resolve `TenantProduct` ΓåÆ `Product` (s
