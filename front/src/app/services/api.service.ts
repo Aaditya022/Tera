@@ -728,6 +728,11 @@ export interface PublicLegalUrls {
   privacy_policy_url: string | null;
 }
 
+/** GET /public/support-contact - optional deployment support mailbox (never invented). */
+export interface PublicSupportContact {
+  support_email: string | null;
+}
+
 /** GET /reservations/book-calendar — one month of open/closed days from opening hours. */
 export interface ReservationBookCalendarDay {
   date: string;
