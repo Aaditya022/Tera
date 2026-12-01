@@ -19,3 +19,17 @@ must be supplied by the operator.
 | Support contact | Tera support channel | Decide whether to keep the legacy in-app support account (see compatibility doc) |
 | Loyalty | Optional: Google/Apple Wallet issuer/keys | Wallet logo now derives from `PUBLIC_APP_BASE_URL/favicon.ico` |
 | SaaS/marketing flags | Only enable what is actually operated by Tera | Upstream marketing automation is off-limits |
+
+## 2. Repository links and public metadata
+
+- [ ] Set the GitHub repository remote to `https://github.com/Aaditya022/Tera.git`.
+- [ ] Enable Issues and Discussions on the Tera repository (About, Dashboard,
+      Pricing, provider auth, footer, and login link there).
+- [ ] Replace `https://your-domain.tld` in `front/public/robots.txt` and
+      `front/public/sitemap.xml` with the production origin; keep the
+      `satisfecho-delivery` feature slug unless redirects are added.
+- [ ] Supply a real `front/public/og-image.png` (or rely on
+      `PUBLIC_APP_BASE_URL/og-image.png` via the runtime SEO service).
+- [ ] Confirm TLS/host configuration in `haproxy/`, `certbot/`, and compose
+      overlays still point at Tera hosts. The `certbot/README.md` host names are
+      upstream examples only.
