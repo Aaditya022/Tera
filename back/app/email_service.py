@@ -557,6 +557,14 @@ async def test_smtp_connection(tenant: Optional["Tenant"] = None) -> dict:
             "success": False,
             "message": "SMTP credentials not configured (configure in Settings → Email or in config.env)",
         }
+    if settings.is_production and not is_deployment_mailbox(cfg["from_email"]):
+        return {
+            "success": False,
+            "message": (
+                "Email is not configured with a Tera-owned sender. Set EMAIL_FROM "
+                "(and the tenant From address, if used) to a mailbox you control."
+            ),
+        }
 
     try:
         test_message = MIMEText("SMTP connection test")
