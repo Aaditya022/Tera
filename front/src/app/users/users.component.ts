@@ -642,7 +642,10 @@ export class UsersComponent implements OnInit {
   showDeleteConfirm = signal(false);
   userToDelete = signal<User | null>(null);
 
-  /** True when edit modal was opened via "Add Satisfecho support" for an existing support user. */
+  /** Configured deployment support mailbox; null hides the owner/admin support-access workflow. */
+  supportEmail = signal<string | null>(null);
+
+  /** True when edit modal was opened via "Add support access" for the configured support user. */
   supportAccessFromShortcut = signal(false);
 
   // Available roles based on current user's permissions
@@ -652,6 +655,21 @@ export class UsersComponent implements OnInit {
     this.currentUser.set(this.api.getCurrentUser());
     this.loadUsers();
     this.updateAvailableRoles();
+    this.loadSupportConfig();
+  }
+
+  private loadSupportConfig() {
+    this.api.getPublicSupportContact().subscribe({
+      next: (config) => {
+        const email = (config.support_email || '').trim();
+        this.supportEmail.set(email || null);
+      },
+      error: () => this.supportEmail.set(null),
+    });
+  }
+
+  private normalizedSupportEmail(): string {
+    return (this.supportEmail() || '').trim().toLowerCase();
   }
 
   loadUsers() {
