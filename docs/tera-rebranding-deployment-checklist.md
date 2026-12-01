@@ -46,3 +46,16 @@ must be supplied by the operator.
 - [ ] Check support access if enabled, knowing it uses
       `support@satisfecho.de` by default.
 - [ ] Check wallet pass generation uses the configured public origin.
+
+## 4. Frontend build and validation
+
+- [ ] `cd front && npm ci --ignore-scripts && npm run build` succeeds with the
+      committed lockfile (Node 22 LTS recommended; Node 26 builds with a
+      deprecation warning).
+- [ ] Load the landing page, About, Pricing, docs links, and provider auth; verify
+      every GitHub link opens the Tera repository and no link points at the
+      upstream project unless intentionally historical.
+- [ ] Verify canonical/OG/Twitter metadata clearly reports the real deployment
+      origin, not `satisfecho.de`.
+- [ ] Verify locale switching and legal/support pages render in all 10 locales.
+- [ ] Verify `robots.txt` and `sitemap.xml` are served with the production origin.
