@@ -32,3 +32,25 @@ display strings, import user agents, wallet icon URL, and generic test/automatio
 defaults. Remaining matches are concentrated in legal attribution, historical
 changelogs, upstream runbooks, persisted contract identifiers, test fixtures, and
 third-party marketing content.
+
+## Classification and decisions
+
+Categories follow the task classification. Decisions: **replaced**, **preserved**,
+or **flagged** (retained in code but required to be overridden in deployment).
+
+| # | Class | Examples in this tree | Decision |
+| --- | --- | --- | --- |
+| A | User-facing branding | Landing/hero copy, page titles, sidebar, delivery labels, promo channel label, printed "Tera Delivery" label, support-access copy | Replaced where it is Tera branding; preserved where it names the actual upstream support identity |
+| B | SEO / public metadata | `front/src/index.html`, `robots.txt`, `sitemap.xml`, `seo.service.ts`, OG/Twitter tags | Replaced hardcoded `satisfecho.de` with runtime origin or documented `https://your-domain.tld` placeholder |
+| C | Operational configuration | GitHub links, docs links, import user agents, print-agent identity, test-script defaults, `EMAIL_FROM` fallback, wallet logo URL | Replaced with verified `Aaditya022/Tera` targets, local defaults, or configurable/flagged values |
+| D | Internal identifiers | `isSatisfechoDelivery`, `PublicSatisfechoDeliveryConfig`, `create_satisfecho_delivery_order`, module docstrings | Preserved; renaming adds risk without user-visible benefit. Comments renamed to "Tera Delivery" |
+| E | Functional contracts | `satisfecho_delivery` enum/DB values, `/public/tenants/{id}/satisfecho-delivery*`, `/orders/satisfecho-delivery`, session marker, translation keys, feature slug, migration names, POS2 network/volume, TSE stub token | Preserved; see [`tera-legacy-compatibility.md`](tera-legacy-compatibility.md) |
+| F | Legal / historical | `LICENSE`, copyright notices, upstream attribution, `CHANGELOG.md`, upstream runbooks, upstream issue links, historical audits | Preserved. TOS/privacy translations that name the upstream operator were not relabelled as Tera legal promises |
+
+Additional preserved classes:
+
+- **Third-party content:** `front/sites/**` and `config/marketing-sites.json`
+  contain separate upstream restaurant microsites and repository mappings. They
+  are not Tera branding and are left unchanged.
+- **Demo data:** `Gustazo` fixtures and `POS2`-named infrastructure remain data /
+  deployment identifiers.
