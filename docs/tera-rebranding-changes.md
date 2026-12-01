@@ -65,3 +65,11 @@ Upstream-only tooling is intentionally not repointed: `front/scripts/test-amvara
 `front/sites/**`, `config/marketing-sites.json`, marketing/deploy scripts, and the
 `docs/0001-*`/`0026-*`/`0027-*`/`0029-*`/`0057-*` runbooks. See
 [`tera-legacy-compatibility.md`](tera-legacy-compatibility.md).
+
+## What was not changed
+
+- Angular architecture, routes, components structure, forms, guards, signals, SSR mode.
+- FastAPI business logic, routers, schemas, models, migrations, auth, payments, taxes, WebSockets.
+- `LICENSE`, copyright notices, contributor credits, historical changelogs, upstream attributions.
+- Tenant data, demo fixtures (`Gustazo`), uploaded assets, database values.
+- Any remote repository, deployment, or production system.
