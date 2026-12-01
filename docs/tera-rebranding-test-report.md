@@ -67,3 +67,11 @@ No backend or E2E test is reported as passed in this document.
 cd front
 npm ci --ignore-scripts
 npm run build
+
+# clean baseline (separate git worktree at main)
+git worktree add <temp>/tera-baseline HEAD
+cd <temp>/tera-baseline/front
+npm ci --ignore-scripts
+npm run build
+git worktree remove --force <temp>/tera-baseline
+```
