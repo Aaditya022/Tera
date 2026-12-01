@@ -737,16 +737,19 @@ export class UsersComponent implements OnInit {
   }
 
   isSupportUser(user: User): boolean {
-    return user.email.trim().toLowerCase() === SUPPORT_USER_EMAIL;
+    const support = this.normalizedSupportEmail();
+    return !!support && user.email.trim().toLowerCase() === support;
   }
 
   isSupportEmailForm(): boolean {
-    return this.formEmail.trim().toLowerCase() === SUPPORT_USER_EMAIL;
+    const support = this.normalizedSupportEmail();
+    return !!support && this.formEmail.trim().toLowerCase() === support;
   }
 
   canManageSupportAccess(): boolean {
     const current = this.currentUser();
-    return current?.role === 'owner' || current?.role === 'admin';
+    const canManage = current?.role === 'owner' || current?.role === 'admin';
+    return !!canManage && !!this.normalizedSupportEmail();
   }
 
   canDeleteUser(user: User): boolean {
