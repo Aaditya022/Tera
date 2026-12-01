@@ -33,3 +33,16 @@ must be supplied by the operator.
 - [ ] Confirm TLS/host configuration in `haproxy/`, `certbot/`, and compose
       overlays still point at Tera hosts. The `certbot/README.md` host names are
       upstream examples only.
+
+## 3. Backend and database
+
+- [ ] Build/run the backend image (`back/Dockerfile`) and allow migrations to run
+      as documented in the deployment guide.
+- [ ] Verify `/health` and the API docs (`/docs`) load.
+- [ ] Confirm no unexpected schema changes: this pass did not modify models or
+      migrations.
+- [ ] Check delivery flows: create a guest order, staff order, and status update;
+      verify `order_channel = satisfecho_delivery` is still written and read.
+- [ ] Check support access if enabled, knowing it uses
+      `support@satisfecho.de` by default.
+- [ ] Check wallet pass generation uses the configured public origin.
