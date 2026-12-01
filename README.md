@@ -330,6 +330,7 @@ to have built it from scratch.
 - [Upstream project website](https://satisfecho.de/)
 - [Original release history](CHANGELOG.md), retained without rewriting historical entries
 - [Rebrand change log](docs/tera-rebrand.md) and [repository branding audit](docs/tera-branding-audit.md)
+- 2026-12 rebrand completion: [audit](docs/tera-rebranding-audit.md), [changes](docs/tera-rebranding-changes.md), [legacy compatibility](docs/tera-legacy-compatibility.md), [test report](docs/tera-rebranding-test-report.md), [deployment checklist](docs/tera-rebranding-deployment-checklist.md), [reference inventory](docs/tera-rebranding-inventory.tsv)
 
 Original copyright notices, contributor acknowledgements and the AGPL license
 are retained. Upstream issue links and technical identifiers remain where they
