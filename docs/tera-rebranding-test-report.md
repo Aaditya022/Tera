@@ -59,3 +59,7 @@ introduced by the rebranding edits.
 These gaps are also listed in
 [`tera-rebranding-deployment-checklist.md`](tera-rebranding-deployment-checklist.md).
 No backend or E2E test is reported as passed in this document.
+
+## Commands used
+
+```powershell
