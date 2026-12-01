@@ -87,3 +87,15 @@ Additional preserved classes:
 | SEO regression | Origin-relative canonical/OG fallbacks; runtime service still sets absolute URLs in the browser |
 | Frontend regression | Production Angular build executed after changes; no TS/Angular errors |
 | Backend regression | No business logic or schema changed; backend tests not executable in this environment (documented in the test report) |
+
+## Unresolved items
+
+- A verified Tera production domain and support/sender mailboxes do not exist yet;
+  `PUBLIC_APP_BASE_URL`, `EMAIL_FROM`, `CORS_ORIGINS`, robots/sitemap origins, and
+  legal URLs must be configured per deployment.
+- The upstream support account (`support@satisfecho.de`) still has owner-granted
+  admin access by design. Replacing it requires a Tera-owned support identity and
+  a coordinated frontend/backend change; see the legacy compatibility document.
+- Upstream-operated files (`docs/0001-ci-cd-amvara9.md`, `docs/0026-*`, deploy
+  scripts, marketing automation) remain as historical/upstream tooling and must
+  not be run against Tera infrastructure.
