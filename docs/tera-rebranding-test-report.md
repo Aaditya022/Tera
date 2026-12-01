@@ -44,3 +44,18 @@ introduced by the rebranding edits.
 - Test-script expectations updated where they assert repository/documentation URLs
   (`test-landing-provider-links.mjs`, `test-settings-loyalty-docs.mjs`,
   `test-settings-printing-docs.mjs`) so assertions match the new Tera links.
+
+## Not executed (blocked)
+
+| Area | Reason | Residual risk |
+| --- | --- | --- |
+| Backend `pytest` / API tests | No Python interpreter and no Docker on host | Low: backend business logic/schema untouched; changes are docstrings, seed copy, URL constants, UA strings, wallet logo URL, and disclaimer text |
+| Database migrations | No PostgreSQL; no schema changes in this pass | None expected |
+| Live stack smoke tests | No Docker/WSL; stack cannot run | Medium: runtime behavior not exercised here; a deployment smoke test is required |
+| Puppeteer E2E (`front/scripts/*.mjs`) | Requires a running app and Chrome; no stack available | Medium: verify on the deployment host with the checklist |
+| Email, wallet, TSE, WebSocket flows | Require configured external services | Low/medium: only display/config values changed; verify per deployment checklist |
+| Docker compose build | Docker unavailable (operator declined installation) | Verify image build during deployment |
+
+These gaps are also listed in
+[`tera-rebranding-deployment-checklist.md`](tera-rebranding-deployment-checklist.md).
+No backend or E2E test is reported as passed in this document.
