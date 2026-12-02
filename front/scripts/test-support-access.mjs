@@ -1,9 +1,14 @@
 #!/usr/bin/env node
 /**
- * Puppeteer test: /users "Add Satisfecho support" pre-fills support@satisfecho.de as admin.
+ * Puppeteer test: /users support-access workflow honors the deployment SUPPORT_EMAIL.
+ *
+ * When SUPPORT_EMAIL is set, the "Add support access" action must pre-fill that
+ * mailbox as admin. When it is unset, the action must be hidden (the workflow is
+ * intentionally unavailable so Tera never invents or reuses a support identity).
  *
  * Env:
  *   BASE_URL       App URL (default: auto-detect 4203/4202/4200)
+ *   SUPPORT_EMAIL  Deployment support mailbox from server config (optional)
  *   LOGIN_EMAIL    Admin or owner user email (required)
  *   LOGIN_PASSWORD Password
  *   HEADLESS       Default headless; set 0 for visible browser.
@@ -14,7 +19,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer-core');
 
-const SUPPORT_EMAIL = 'support@satisfecho.de';
+const SUPPORT_EMAIL = (process.env.SUPPORT_EMAIL || '').trim().toLowerCase();
 
 const CHROME_PATH =
   process.env.PUPPETEER_EXECUTABLE_PATH ||
