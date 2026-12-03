@@ -21,3 +21,7 @@ current UI surface and dependencies only. It does not change application behavio
 | Templates | 75 components with inline templates; 13 with external `templateUrl` |
 | Styles | 63 components with inline `styles`; 26 with `styleUrl`; 37 SCSS files; ~11,263 SCSS lines |
 | Tests | 3 Jasmine specs (18 specs pass); 69 `test-*.mjs` Puppeteer/Node scripts in `front/scripts` |
+
+## Route and page map
+
+All component paths below are relative to `front/src/app/`.
