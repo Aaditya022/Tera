@@ -240,3 +240,10 @@ styles: menu (2,729), reports (770), book (711), sidebar (602), products (423).
 | `staff-layout.service.ts` | Sidebar collapsed/fullscreen/nav scroll persistence |
 | `tables-area-preference.service.ts` | Tables list/canvas entry preference |
 | `api-error-message.service.ts` | Normalizes API error messages |
+
+### Realtime surfaces
+
+WebSocket usage is present in `api.service.ts`, menu, orders, kitchen/bar,
+reservations, and customer display. A redesign must preserve connection scope
+(tenant/session), reconnect behavior, and live updates; visual changes must not
+mount/unmount these subscriptions differently without testing.
