@@ -91,3 +91,24 @@ share tenant branding, language selection, and public link conventions.
 | `/customer` | `customer/customer-home.component.ts` | `customerGuard` | Customer order history |
 | `/platform` | `platform/platform-dashboard.component.ts` | `platformGuard` | Tenant list/activity |
 | `/platform/tenants/:tenantId` | `platform/platform-tenant-detail.component.ts` | `platformGuard` | Tenant detail |
+
+### Staff operations
+
+| Route | Component | Guards | Notes |
+| --- | --- | --- | --- |
+| `/dashboard` | `dashboard/dashboard.component.ts` | `authGuard` | Staff landing |
+| `/my-shift` | `my-shift/my-shift.component.ts` | `authGuard` | Clock-in/out and shift |
+| `/talk` | `talk/talk.component.ts` | `authGuard` | Voice/text navigation demo, no mutations |
+| `/staff/orders` | `orders/orders.component.ts` | `authGuard`, `orderAccessGuard` | Core POS order management, WebSocket |
+| `/tables` | `tables/tables.component.ts` | `authGuard`, `uiModuleGuard('tables')`, `tableAccessGuard` | Table list/actions |
+| `/tables/canvas` | `tables/tables-canvas.component.ts` | same + `tablesCanvasCanDeactivate` | Floor-plan canvas |
+| `/customers` | `customers/customers.component.ts` | `authGuard`, `orderAccessGuard` | Factura CRM |
+| `/kitchen` | `kitchen-display/kitchen-display.component.ts` | `authGuard`, `uiModuleGuard('kitchen_bar')`, `orderAccessGuard` | `data.view = kitchen`, WebSocket |
+| `/bar` | `kitchen-display/kitchen-display.component.ts` | same | `data.view = bar`, WebSocket |
+| `/reservations` | `reservations/reservations.component.ts` | `authGuard`, `uiModuleGuard('reservations')`, `reservationAccessGuard` | Diary, WebSocket |
+| `/guest-feedback` | `guest-feedback/guest-feedback.component.ts` | same reservation guards | Feedback review/QR printing |
+| `/catalog-inventory` | `catalog-inventory-hub/catalog-inventory-hub.component.ts` | `authGuard` | Catalog/inventory entry hub |
+| `/products` | `products/products.component.ts` | `authGuard` | Products, categories, bulk import, pricing helper |
+| `/catalog` | `catalog/catalog.component.ts` | `authGuard`, `uiModuleGuard('providers')` | Provider catalog |
+| `/working-plan` | `working-plan/working-plan.component.ts` | `authGuard`, `uiModuleGuard('working_plan')`, `scheduleGuard`, redirect guard | View redirect |
+| `/working-plan/:view` | `working-plan/working-plan.component.ts` | same minus redirect guard | Week/calendar |
