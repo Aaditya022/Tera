@@ -261,3 +261,15 @@ platform_operator, plus end-user customers. Sidebar visibility is driven by
 `PermissionService` plus per-tenant UI module flags
 (`tables`, `kitchen_bar`, `reservations`, `working_plan`, `users`, `contracts`,
 `inventory`, `providers`).
+
+## Forms, modals, and interaction patterns
+
+- Forms use Angular `FormsModule`/`ngModel` extensively, plus reactive patterns in
+  complex flows; no shared form framework.
+- Modal patterns: inline overlays plus `confirmation-modal` and
+  `changelog-modal`; `FocusFirstInputDirective` handles initial focus.
+- Validation styles and messages are centralized in `_forms.scss` and
+  `api-error-message.service.ts`; auth uses `shared/contact-validators.ts`.
+- Test hooks rely heavily on `data-testid` (sidebar, staff toolbar, guest header,
+  settings, landing, users). Preserve these during redesign unless scripts are
+  updated deliberately.
