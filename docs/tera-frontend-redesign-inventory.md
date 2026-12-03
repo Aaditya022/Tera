@@ -160,3 +160,24 @@ Aliases: `delivery-integrations` → `delivery`; `openinghours`/`opening-hours` 
 | `shared/public-guest-sales-ctas.component.ts` | Guest upsell CTAs | Menu/delivery surfaces |
 | `shared/reservation-week-slot-grid.component.ts` | Reservation availability grid | Booking and reservations |
 | `shared/focus-first-input.directive.ts` | Focus first form control in modals | Accessibility helper |
+
+## Visual system and tokens
+
+Global tokens live in `front/src/styles.scss`:
+
+| Group | Tokens |
+| --- | --- |
+| Palette | `--color-bg #FAF9F7`, `--color-surface #FFFFFF`, `--color-primary #D35233`, `--color-on-primary #ffffff`, `--color-text #1C1917`, `--color-text-muted #78716C`, `--color-border #E7E5E4`, success `#16A34A`, warning `#F59E0B`, error `#DC2626` |
+| Typography | `--font-sans: 'Inter', system-ui, -apple-system, sans-serif`; Google Fonts import |
+| Shape | Radius `6px` / `10px` / `16px`; shadows `sm` / `md` / `lg` |
+| Spacing | `4, 8, 12, 16, 24, 32, 48px` (`--space-1`…`--space-8`) |
+| Layout | `.container` max 1200px; staff sidebar 240px desktop; mobile drawer |
+| Utilities | Responsive visibility/grid/stack, table overflow, text truncation, RTL overrides |
+
+Shared SCSS modules: `_layout`, `_buttons`, `_forms`, `_cards`, `_modals`, `_tables`,
+`_utilities`, `_rtl`, `_breakpoints` under `front/src/styles/`.
+
+Public guest pages use tenant branding: `PUBLIC_PRIMARY_COLOR_DEFAULT = #2563EB`
+(blue CTA default) and WCAG-based foreground selection in
+`shared/public-brand-colors.ts`; `--color-primary` can be overridden per tenant.
+Marketing pages have their own dark landing/footer palette.
