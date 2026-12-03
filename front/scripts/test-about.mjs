@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Puppeteer smoke: public /about marketing page + footer About link.
- * Asserts shell, Amvara Consulting S.L. visible, footer link from home, no pageerrors.
+ * Asserts shell, upstream attribution visible, footer link from home, no pageerrors.
  *
  * Usage (from repo root):
  *   BASE_URL=http://127.0.0.1:4202 npm run test:about --prefix front
@@ -22,7 +22,7 @@ const CHROME_PATH =
   process.env.PUPPETEER_EXECUTABLE_PATH ||
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-const COMPANY = 'Amvara Consulting S.L.';
+const COMPANY = 'Satisfecho POS';
 
 async function resolveBaseUrl() {
   if (process.env.BASE_URL) return process.env.BASE_URL.replace(/\/$/, '');
