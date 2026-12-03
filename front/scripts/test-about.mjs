@@ -118,7 +118,7 @@ async function main() {
         body.includes('LANDING.NAV_ABOUT');
       return {
         title,
-        companyNamed: companySection.includes(company) || body.includes(company),
+        companyNamed: companySection.includes(company) && companySection.includes('Amvara Consulting S.L.'),
         companySection,
         rawKeyDump,
       };
