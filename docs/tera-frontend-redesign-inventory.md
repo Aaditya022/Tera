@@ -144,3 +144,19 @@ query/hash and deep-link aliases:
 
 Aliases: `delivery-integrations` → `delivery`; `openinghours`/`opening-hours` →
 `hours`. Public hash slugs are defined in `SETTINGS_SECTION_HASH`.
+
+## Shared shell and components
+
+| Component | Responsibility | Redesign relevance |
+| --- | --- | --- |
+| `shared/sidebar.component.ts` | Staff app shell: mobile header, desktop sidebar, four collapsible nav groups, offline banner, user footer, changelog trigger | Highest-traffic shell; inline template, 602-line SCSS, permission/module gating |
+| `shared/staff-pos-toolbar.component.ts` | Orders/Tables switcher, sidebar collapse, fullscreen controls | Used on POS-heavy pages; preserve `data-testid` hooks |
+| `shared/public-guest-header.component.ts` | Sticky tenant header: logo/name, six guest links, language picker, contrast-aware ink | Shared by public guest pages; tenant color overrides |
+| `shared/landing-site-footer.component.ts` | Marketing footer and bottom CTA | Shared by landing/features; Tera links and attribution |
+| `shared/language-picker.component.ts` | 10-language selector | Present in marketing, staff, and guest shells |
+| `shared/changelog-modal.component.ts` | Version/changelog modal | Triggered from sidebar |
+| `shared/confirmation-modal.component.ts` | Generic confirm dialog | Destructive actions |
+| `shared/legal-links.component.ts` | Terms/privacy links | Auth and public pages |
+| `shared/public-guest-sales-ctas.component.ts` | Guest upsell CTAs | Menu/delivery surfaces |
+| `shared/reservation-week-slot-grid.component.ts` | Reservation availability grid | Booking and reservations |
+| `shared/focus-first-input.directive.ts` | Focus first form control in modals | Accessibility helper |
