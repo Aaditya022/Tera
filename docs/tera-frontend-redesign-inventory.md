@@ -131,3 +131,16 @@ share tenant branding, language selection, and public link conventions.
 | `/inventory/stock` | `inventory/stock-dashboard/stock-dashboard.component.ts` | inherited | Stock |
 | `/inventory/reports` | `inventory/reports/inventory-reports.component.ts` | inherited | Inventory reports |
 | `**` | redirect to `/` | - | Fallback |
+
+### Settings sections
+
+`settings/settings.component.ts` is a 5,381-line shell with 21 sections selected by
+query/hash and deep-link aliases:
+
+`general`, `navigation`, `contact`, `hours`, `payments`, `delivery`, `email`,
+`reservations`, `taxes`, `kitchen-stations`, `loyalty`, `printing`, `promos`,
+`restaurant-group`, `social-posts`, `newsletter`, `contract-templates`,
+`providers`, `translations`, `security`, `data-privacy`.
+
+Aliases: `delivery-integrations` → `delivery`; `openinghours`/`opening-hours` →
+`hours`. Public hash slugs are defined in `SETTINGS_SECTION_HASH`.
