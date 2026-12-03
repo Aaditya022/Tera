@@ -223,3 +223,20 @@ checkout (393), loyalty public (254), feedback public (252). Largest component
 styles: menu (2,729), reports (770), book (711), sidebar (602), products (423).
 
 ## State, API, realtime, and permission dependencies
+
+### Services (`front/src/app/services/`)
+
+| Service | Role |
+| --- | --- |
+| `api.service.ts` | Central HTTP API, current user/tenant, UI modules, WebSocket lifecycle |
+| `permission.service.ts` | Mirrors backend RBAC; route and action visibility |
+| `connectivity.service.ts` | Online/degraded/offline banner state |
+| `offline-order-queue.service.ts` | Queues deferred cash/card intents; no PAN/CVV |
+| `print-bridge.service.ts` | LAN print bridge integration |
+| `audio.service.ts` | Staff alert sounds |
+| `waiter-alert.service.ts` | Waiter notifications |
+| `language.service.ts` | Locale selection, document lang/dir, storage |
+| `seo.service.ts` | Runtime canonical/OG/Twitter metadata |
+| `staff-layout.service.ts` | Sidebar collapsed/fullscreen/nav scroll persistence |
+| `tables-area-preference.service.ts` | Tables list/canvas entry preference |
+| `api-error-message.service.ts` | Normalizes API error messages |
