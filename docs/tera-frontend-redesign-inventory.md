@@ -221,3 +221,5 @@ forms, icons, and phone/tablet behavior. Arabic and Urdu are RTL.
 Largest external templates: menu (1,221), reports (596), book (417), delivery
 checkout (393), loyalty public (254), feedback public (252). Largest component
 styles: menu (2,729), reports (770), book (711), sidebar (602), products (423).
+
+## State, API, realtime, and permission dependencies
