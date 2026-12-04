@@ -273,3 +273,12 @@ platform_operator, plus end-user customers. Sidebar visibility is driven by
 - Test hooks rely heavily on `data-testid` (sidebar, staff toolbar, guest header,
   settings, landing, users). Preserve these during redesign unless scripts are
   updated deliberately.
+
+## Accessibility baseline
+
+Current code shows semantic tables/forms and targeted ARIA, including
+`aria-expanded`/`aria-controls` on sidebar groups, `role="toolbar"` and
+`aria-pressed` on the staff toolbar, labeled guest navigation, modal focus
+management, and a reduced-motion query. There is no automated accessibility test
+suite. The redesign should add keyboard, focus-visible, contrast, zoom/reflow, RTL,
+and screen-reader checks, especially for POS, kitchen, menu, booking, and checkout.
