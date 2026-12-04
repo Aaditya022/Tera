@@ -282,3 +282,16 @@ Current code shows semantic tables/forms and targeted ARIA, including
 management, and a reduced-motion query. There is no automated accessibility test
 suite. The redesign should add keyboard, focus-visible, contrast, zoom/reflow, RTL,
 and screen-reader checks, especially for POS, kitchen, menu, booking, and checkout.
+
+## Public and marketing constraints
+
+- Public guest pages are tenant-branded; do not hardcode the Tera palette over
+  tenant colors. Preserve `resolvePublicPrimaryColor`, contrast selection, and
+  dark/light ink behavior.
+- Legal copy is operator-neutral in Tera i18n; keep upstream attribution in About,
+  footer, and open-source copy.
+- The `satisfecho-delivery` feature slug, routes, persistence values, and
+  translation keys must remain stable even if labels become Tera Delivery.
+- Marketing uses deployment placeholders (`https://your-domain.tld`) in
+  robots/sitemap and runtime origin metadata. Do not introduce a fabricated Tera
+  domain.
