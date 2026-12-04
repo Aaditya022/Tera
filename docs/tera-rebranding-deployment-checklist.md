@@ -43,8 +43,13 @@ must be supplied by the operator.
       migrations.
 - [ ] Check delivery flows: create a guest order, staff order, and status update;
       verify `order_channel = satisfecho_delivery` is still written and read.
-- [ ] Check support access if enabled, knowing it uses
-      `support@satisfecho.de` by default.
+- [ ] Check the support-access workflow matches `SUPPORT_EMAIL`: configured
+      mailbox pre-fills; unset hides the action. Do not use an upstream address.
+- [ ] Review existing upstream support users in each tenant. Changing `SUPPORT_EMAIL`
+      changes the shortcut only; it does not revoke anyone's access.
+- [ ] With SMTP enabled, verify a single valid operator-controlled sender (no
+      display name or address list) in `EMAIL_FROM` and tenant SMTP overrides.
+      A blank Compose value is not a valid production sender.
 - [ ] Check wallet pass generation uses the configured public origin.
 
 ## 4. Frontend build and validation
