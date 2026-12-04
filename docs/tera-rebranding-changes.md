@@ -41,7 +41,7 @@ removed or renamed.
 | `back/app/settings.py` | Example origins/domains `satisfecho.de`; ROADMAP comment | `your-domain.tld`; `ROADMAP.md` | Deployment-neutral examples |
 | `back/app/loyalty_wallet.py` | Google Wallet logo `https://satisfecho.de/favicon.ico` | `PUBLIC_APP_BASE_URL` + `/favicon.ico`, else Tera GitHub raw favicon | No upstream asset dependency; configurable origin |
 | `back/app/tse_service.py` | "not a claim of BSI certification by Satisfecho alone" | "...by the software authors alone" | Neutral disclaimer; TSE stub token preserved |
-| `back/app/settings.py` | `EMAIL_FROM` fallback `noreply@satisfecho.de` | Unchanged, now commented and flagged as a required deployment setting | Avoid inventing a Tera mailbox; preserve email behavior |
+| `back/app/settings.py` | `EMAIL_FROM` fallback `noreply@satisfecho.de` | Unchanged in Phase 1, commented and flagged as a required deployment setting | Avoid inventing a Tera mailbox; Phase 2 adds production startup/runtime rejection |
 
 `OrderChannel.satisfecho_delivery`, API paths, session markers, the TSE stub
 token, models, migrations, auth, payments, tax, and tenant isolation are unchanged.
