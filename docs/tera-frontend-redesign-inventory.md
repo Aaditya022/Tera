@@ -313,3 +313,16 @@ and screen-reader checks, especially for POS, kitchen, menu, booking, and checko
    accessibility; then portals and marketing.
 7. Retire inline templates/styles only after visual and E2E coverage exists. Prefer
    extracting shared primitives over rewriting 5,000-line components.
+
+## Verification guardrails for the redesign
+
+- `npm run build` must remain clean (existing NG8107, menu SCSS budget, and
+  CommonJS warnings are pre-existing).
+- `npm test -- --watch=false --browsers=ChromeHeadless` currently passes 18/18;
+  keep it green.
+- Update affected Puppeteer scripts when changing `data-testid`, route labels, or
+  link targets; 69 scripts depend on the current DOM and copy.
+- Preserve route paths, guards, WebSocket subscriptions, persisted IDs, tenant
+  branding, i18n keys, and offline/print behavior.
+- Re-run visual checks at 360/390px, 768px, 1024px, and 1440px, plus RTL and
+  reduced-motion modes.
