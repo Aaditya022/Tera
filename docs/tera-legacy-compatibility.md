@@ -82,4 +82,7 @@ copy of production data. `scripts/migrate-demo-to-postgres.sh` and
 - [ ] Backend test suite (requires Python + PostgreSQL/Redis; not available in the
       audit environment).
 - [ ] End-to-end delivery, support-access, and wallet tests on a running stack.
+- [ ] Production EMAIL_FROM/support-identity guards verified. Tests exist in
+      `back/tests/test_email_from_production.py` but require an approved Python
+      environment.
 - [ ] Deployment smoke test with the Tera configuration applied.
