@@ -29,6 +29,40 @@ Output location after changes: `front/dist/front`. Initial bundle 452.74 kB raw 
 Baseline and after builds produce the same warning set, so no regression was
 introduced by the rebranding edits.
 
+## Phase 2 verification (2026-12-10)
+
+Phase 2 added configurable support identity, production mail-sender guards,
+legal/marketing copy updates, and the frontend redesign inventory. Checks run on
+the modified worktree:
+
+| Check | Result |
+| --- | --- |
+| `npm run build` | **Pass**, 29.29 s bundle generation; same pre-existing warning set |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | **Pass**, 18/18 specs (3 spec files) |
+| `git diff --check` | Clean |
+| i18n JSON parse (10 locales) | 10/10 valid |
+| `node front/scripts/test-about.mjs` / `test-support-access.mjs` | **Not run** (require a running stack) |
+| `pytest back/tests/test_email_from_production.py` | **Not run** (no Python/Docker) |
+
+The new backend test file covers production startup rejection/acceptance and the
+runtime send guard with `aiosmtplib.send` mocked. It must be executed on a
+Python-capable host before a production rollout.
+
+### Recovery verification (2026-12-11)
+
+- Production Angular browser/server build passed (44.802 s); ChromeHeadless passed
+  all 18 Jasmine specs. All 10 locale files parse and their key paths match HEAD
+  at recovery (`54eb859`).
+- Puppeteer `test:about`, `test:features`, and `test:landing-provider-links` passed
+  against the built browser bundle on loopback using `index.csr.html` and empty
+  runtime configuration. No backend was simulated. These check UI and links only.
+- `test:landing-version` displayed the version but failed its seeded restaurant
+  assertion without the backend; `test:pricing` could not read `/api/saas/config`.
+  The authenticated support test, backend pytest, Docker build and live integration
+  suites remain blocked: no local stack, usable Python interpreter or Docker CLI.
+- Recovery tightened blank/malformed sender validation and added coverage for
+  tenant SMTP overrides. No live mail was sent.
+
 ## Verification performed
 
 - Full production Angular build, twice (baseline worktree and modified tree).
