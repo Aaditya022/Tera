@@ -1230,8 +1230,7 @@ def _normalize_public_http_url(raw: str | None) -> str | None:
         return None
     if len(s) > 2048:
         s = s[:2048]
-    low = s.lower()
-    if not (low.startswith("https://") or low.startswith("http://")):
+    if not allowed_http_destination(s):
         return None
     return s
 
