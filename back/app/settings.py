@@ -30,23 +30,18 @@ def _is_placeholder_secret(value: str) -> bool:
     return (value or "").strip().upper().startswith(_PLACEHOLDER_SECRET_PREFIX)
 
 
-_LEGACY_UPSTREAM_EMAIL_DOMAIN = "satisfecho.de"
-
-
 def _is_legacy_upstream_email(value: str) -> bool:
     """True for addresses on the original upstream project's domain.
 
     Tera must not send or advertise mail as the upstream identity. The check is
     intentionally domain-based so it also catches aliases such as
-    ``noreply@satisfecho.de`` and ``support@satisfecho.de``.
+    sender and support aliases.
     """
     addr = (value or "").strip().lower()
     if "@" not in addr:
         return False
     domain = addr.rsplit("@", 1)[1].rstrip(".")
-    return domain == _LEGACY_UPSTREAM_EMAIL_DOMAIN or domain.endswith(
-        f".{_LEGACY_UPSTREAM_EMAIL_DOMAIN}"
-    )
+    return retired_host(domain)
 
 
 def is_deployment_mailbox(value: str) -> bool:
