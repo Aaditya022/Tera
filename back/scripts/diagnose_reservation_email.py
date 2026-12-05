@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Diagnose why reservation confirmation emails may not be sent or not reaching the mailbox.
-Run on amvara9 (or any deploy) inside the back container. Prints tenant SMTP status,
+Run on a deployed host inside the back container. Prints tenant SMTP status,
 global SMTP status, and recent reservations with email — no passwords printed.
 
 Usage on server (from deploy dir, e.g. /path/to/pos):
