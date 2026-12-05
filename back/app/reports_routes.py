@@ -598,7 +598,7 @@ def export_report(
     return StreamingResponse(
         iter([content]),
         media_type="text/csv",
-        headers={"Content-Disposition": f"attachment; filename=pos2-sales-{report}-{from_date}-{to_date}.csv"},
+        headers={"Content-Disposition": f"attachment; filename=tera-sales-{report}-{from_date}-{to_date}.csv"},
     )
 
 
