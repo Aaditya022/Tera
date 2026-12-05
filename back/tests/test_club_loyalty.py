@@ -374,7 +374,7 @@ class TestClubLoyalty(PgClientTestCase):
         self._enable_program()
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Wal", "email": "wal.loyalty@amvara.de"},
+            json={"display_name": "Wal", "email": "wal.loyalty@example.org"},
         ).json()
         token = join["membership"]["member_token"]
         self.assertNotIn("detail", join.get("wallet") or {})
