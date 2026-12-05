@@ -140,9 +140,9 @@ async def send_email(
     from_addr = from_email or cfg["from_email"]
     from_n = from_name or cfg["from_name"]
 
-    if settings.is_production and not is_deployment_mailbox(from_addr):
+    if not is_deployment_mailbox(from_addr) or retired_host(cfg['host']):
         logger.error(
-            "Invalid production sender; set EMAIL_FROM or the tenant From address "
+            "Invalid SMTP destination or sender; set EMAIL_FROM or the tenant From address "
             "to a mailbox you control."
         )
         return False
