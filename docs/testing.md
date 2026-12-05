@@ -629,16 +629,15 @@ npm run test:api-docs --prefix front
 
 ---
 
-### 11c. amvara9 production smoke
+### 11c. Upstream amvara9 smoke (preserved, not for Tera deployments)
 
-Landing, login page, public book page, and `/api/health` against production. **Default `BASE_URL` is `https://www.satisfecho.de`** - set an explicit local `BASE_URL` if you do not intend to hit prod.
+This script is preserved upstream tooling: **its default `BASE_URL` is `https://www.satisfecho.de`**, the original project's site. Do not use it as a Tera production check or point it at an origin you do not own. Set an explicit local `BASE_URL` only if you intentionally run it.
 
 ```bash
-npm run test:amvara9-smoke --prefix front
-# Local override: BASE_URL=http://127.0.0.1:4202 npm run test:amvara9-smoke --prefix front
+BASE_URL=http://127.0.0.1:4202 npm run test:amvara9-smoke --prefix front
 ```
 
-- **Env:** `BASE_URL` (default production), `HEADLESS`. No login credentials.
+- **Env:** `BASE_URL` (required for local Tera use), `HEADLESS`. No login credentials.
 
 ---
 
