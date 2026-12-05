@@ -558,7 +558,7 @@ async def test_smtp_connection(tenant: Optional["Tenant"] = None) -> dict:
             "success": False,
             "message": "SMTP credentials not configured (configure in Settings → Email or in config.env)",
         }
-    if settings.is_production and not is_deployment_mailbox(cfg["from_email"]):
+    if not is_deployment_mailbox(cfg["from_email"]) or retired_host(cfg['host']):
         return {
             "success": False,
             "message": (
@@ -570,7 +570,7 @@ async def test_smtp_connection(tenant: Optional["Tenant"] = None) -> dict:
     try:
         test_message = MIMEText("SMTP connection test")
         test_message["From"] = cfg["from_email"]
-        test_message["To"] = cfg["user"]
+        test_message["To"] = cfg["from_email"]
         test_message["Subject"] = "SMTP Test"
 
         port = cfg["port"]
