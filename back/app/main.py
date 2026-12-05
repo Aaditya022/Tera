@@ -43,7 +43,8 @@ from .provider_images import (
     provider_product_stored_image_path,
     repair_product_image_filename,
 )
-from .settings import settings
+from .settings import is_deployment_mailbox, settings
+from .deployment_destinations import allowed_http_destination, retired_host
 from .inventory_routes import router as inventory_router
 from .pricing_routes import router as pricing_router
 from .product_bulk_import_routes import router as product_bulk_import_router
