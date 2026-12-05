@@ -818,7 +818,7 @@ From repo root: `npm run <script> --prefix front`. From `front/`: `npm run <scri
 | `record-promo-video` | `scripts/record-promo-video.mjs` (marketing walkthrough screencast → 1080p MP4 + copyleft bed; see `docs/0075-promo-videos.md`; outputs under `tmp/promo/`) |
 | `test:features` | `scripts/test-features.mjs` (public `/features`: hero title, category sections, home/register nav; no login) |
 | `test:pricing` | `scripts/test-pricing.mjs` (public `/pricing`: QR free tier, support €50/h, live `GET /saas/config` price/trial, self-host card, billing note vs `enabled`; no login) |
-| `test:about` | `scripts/test-about.mjs` (public `/about`: footer About link, Amvara Consulting S.L. on page + footer; no login) |
+| `test:about` | `scripts/test-about.mjs` (public `/about`: footer About link, upstream Satisfecho POS attribution on page + footer; no login) |
 | Print agent (manual / API) | Backend: `pytest tests/test_print_jobs.py`; LAN dry-run: create agent in Settings → Printing, then `PRINT_AGENT_API_BASE=http://127.0.0.1:4202/api PRINT_AGENT_TOKEN=… PRINT_AGENT_DRY_RUN=1 python3 scripts/print-agent/print_agent.py` and enqueue via Orders → Print kitchen / invoice (`docs/0070-hardware-printing.md`) |
 | `test:feedback-public-i18n` | `scripts/test-feedback-public-i18n.mjs` (public `/feedback/:tenant` and `?token=`; locale picker en/de/fr/es/ca/zh-CN/hi; invalid `/feedback/0`; no raw `FEEDBACK.*` in DOM; document titles localized) |
 | `test:guest-feedback-staff` | `scripts/test-guest-feedback-staff.mjs` (staff `/guest-feedback`: login → shell + list GET; empty OK; no raw `FEEDBACK.*`; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
@@ -850,7 +850,7 @@ From repo root: `npm run <script> --prefix front`. From `front/`: `npm run <scri
 | `test:settings-otp-copy` | `scripts/test-settings-otp-copy.mjs` (Settings → Security OTP secret Copy; starts setup, checks clipboard, cancels; #377) |
 | `test:settings-otp-disable-password` | `scripts/test-settings-otp-disable-password.mjs` (Settings → Security disable OTP with account password while logged in; #401) |
 | `test:otp-recovery-codes` | `scripts/test-otp-recovery-codes.mjs` (enable OTP → save recovery codes → login with one code → reuse fails; #400) |
-| `test:support-access` | `scripts/test-support-access.mjs` (Users → Add Satisfecho support pre-fills `support@satisfecho.de`; admin/owner) |
+| `test:support-access` | `scripts/test-support-access.mjs` (Users support action honors configured `SUPPORT_EMAIL`; hidden when unset; admin/owner) |
 | `test:kitchen-timer` | `scripts/test-kitchen-timer.mjs` (Kitchen `/kitchen`: Timer settings + Waiting timer when orders exist) |
 | `test:book-whatsapp` | `scripts/test-book-whatsapp-puppeteer.mjs` (public `/book/1` WhatsApp CTA; optional `API_BASE`; no login) |
 | `test:public-book-slug` | `scripts/test-public-book-slug.mjs` (public `/{slug}/book` + numeric `/book/1` canonicalize; no login; #415) |
@@ -869,7 +869,7 @@ From repo root: `npm run <script> --prefix front`. From `front/`: `npm run <scri
 | `test:staff-delivery` | `scripts/test-staff-delivery.mjs` (staff `/staff/orders`: create Tera Delivery + edit address/phone; inherited display assertion needs updating; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
 | `test:api-docs` | `scripts/test-api-docs.mjs` (Swagger `/api/docs` + OpenAPI; no login) |
 | `test:websocket` | `scripts/test-websocket.mjs` (post-login WS on `/orders`; needs ws-bridge + `LOGIN_*` / `DEMO_LOGIN_*`) |
-| `test:amvara9-smoke` | `scripts/test-amvara9-smoke.mjs` (prod smoke: landing/login/book + `/api/health`; **default `BASE_URL=https://www.satisfecho.de`**) |
+| `test:amvara9-smoke` | `scripts/test-amvara9-smoke.mjs` (preserved upstream smoke; **default `BASE_URL=https://www.satisfecho.de`** - not a Tera deployment check, set `BASE_URL` explicitly) |
 | `test:menu-logo` | `scripts/test-menu-logo.mjs` (customer `/menu/:token` shows restaurant logo; needs `LOGIN_*` or `TABLE_TOKEN`) |
 | `test:settings-contact-tax` | `scripts/test-settings-contact-tax-dropdown.mjs` (Settings → Taxes default tax IVA options + save persistence; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
 | `test:staff-menu-link` | `scripts/test-staff-menu-link-puppeteer.mjs` (staff Open menu → place order without PIN modal; needs open order + `LOGIN_*`) |
