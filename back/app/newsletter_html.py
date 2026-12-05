@@ -5,7 +5,9 @@ from __future__ import annotations
 import html
 import re
 from typing import TYPE_CHECKING
-from urllib.parse import quote, urlparse
+from urllib.parse import quote
+
+from .deployment_destinations import allowed_http_destination
 
 if TYPE_CHECKING:
     from .models import Tenant
