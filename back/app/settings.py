@@ -146,8 +146,7 @@ class Settings(BaseSettings):
     smtp_password: str = Field(default="", validation_alias="SMTP_PASSWORD")
     smtp_use_tls: bool = Field(default=True, validation_alias="SMTP_USE_TLS")
     email_from: str = Field(
-        # Legacy upstream fallback; deployments must set EMAIL_FROM to a sender they control.
-        default="noreply@satisfecho.de",
+        default="",
         validation_alias="EMAIL_FROM",
         description="From address when tenant has none; use a domain you control (not example.com).",
     )
