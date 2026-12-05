@@ -437,7 +437,7 @@ npm run test:about --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 node front/scripts/test-about.mjs
 ```
 
-- No login. From home, asserts footer `data-testid="landing-about"` and company line with **Amvara Consulting S.L.**; opens `/about`, asserts translated hero, company section naming Amvara Consulting S.L., no pageerror.
+- No login. From home, asserts footer `data-testid="landing-about"` and the upstream attribution line (**Satisfecho POS**); opens `/about`, asserts translated hero, the attribution section, no pageerror.
 
 ---
 
