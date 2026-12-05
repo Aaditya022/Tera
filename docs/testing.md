@@ -733,16 +733,16 @@ npm run test:settings-logo --prefix front
 
 ---
 
-### 13d. Support access (Users → Add Satisfecho support)
+### 13d. Support access (Users → Add support access)
 
-Login as admin or owner, open `/users`, use **Add Satisfecho support**, and assert the form pre-fills `support@satisfecho.de` as admin.
+Supported only when the deployment sets `SUPPORT_EMAIL`. Login as admin or owner, open `/users`, and assert the support action pre-fills that configured mailbox as admin. When `SUPPORT_EMAIL` is unset, the action must be hidden - Tera never invents or reuses an upstream support address.
 
 ```bash
-npm run test:support-access --prefix front
-# Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-support-access.mjs
+SUPPORT_EMAIL=support@your-domain.tld npm run test:support-access --prefix front
+# Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 LOGIN_EMAIL=... LOGIN_PASSWORD=... SUPPORT_EMAIL=support@your-domain.tld node front/scripts/test-support-access.mjs
 ```
 
-- **Env:** `BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD` (admin or owner), `HEADLESS`.
+- **Env:** `BASE_URL`, `SUPPORT_EMAIL` (optional; unset asserts the hidden state), `LOGIN_EMAIL`, `LOGIN_PASSWORD` (admin or owner), `HEADLESS`.
 
 ---
 
