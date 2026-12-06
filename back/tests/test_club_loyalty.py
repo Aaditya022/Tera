@@ -569,7 +569,7 @@ class TestClubLoyalty(PgClientTestCase):
         )
         referrer = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Ref", "email": "ref.loyalty@amvara.de"},
+            json={"display_name": "Ref", "email": "ref.loyalty@example.org"},
         )
         self.assertEqual(referrer.status_code, 200, referrer.text)
         ref_code = referrer.json()["membership"]["referral_code"]
@@ -581,7 +581,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Ref Self",
-                "email": "ref.loyalty@amvara.de",
+                "email": "ref.loyalty@example.org",
                 "referral_code": ref_code,
             },
         )
@@ -600,7 +600,7 @@ class TestClubLoyalty(PgClientTestCase):
             json={
                 "display_name": "PhSelf",
                 "phone": "+34600111000",
-                "email": "phself.loyalty@amvara.de",
+                "email": "phself.loyalty@example.org",
                 "referral_code": phone_code,
             },
         )
@@ -613,7 +613,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Invitee",
-                "email": "invitee.loyalty@amvara.de",
+                "email": "invitee.loyalty@example.org",
                 "referral_code": ref_code,
             },
         )
