@@ -152,7 +152,7 @@ class TestCustomerAccounts(PgClientTestCase):
         self.session.commit()
         self.session.refresh(tenant)
         user = models.User(
-            email="staff-not-customer@amvara.de",
+            email="staff-not-customer@example.org",
             hashed_password=security.get_password_hash("secret"),
             tenant_id=tenant.id,
             role=models.UserRole.owner,
