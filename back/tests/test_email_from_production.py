@@ -120,9 +120,9 @@ def test_production_accepts_operator_owned_addresses() -> None:
 
 def test_production_without_smtp_keeps_dev_default_importable() -> None:
     """No SMTP yet: startup is allowed, while the send guard blocks later misuse."""
-    env = _production_env(SMTP_USER="", SMTP_PASSWORD="", EMAIL_FROM="noreply@satisfecho.de")
+    env = _production_env(SMTP_USER="", SMTP_PASSWORD="", EMAIL_FROM="")
     proc = _run_snippet(
-        "from app.settings import settings\nassert settings.email_from == 'noreply@satisfecho.de'\nprint('ok')\n",
+        "from app.settings import settings\nassert not settings.email_from\nprint('ok')\n",
         env,
     )
     assert proc.returncode == 0
