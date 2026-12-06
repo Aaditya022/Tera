@@ -15,7 +15,7 @@ _BACK_ROOT = Path(__file__).resolve().parent.parent
 
 _OK_SECRET = "unit-test-secret-key-not-a-placeholder-421"
 _OK_REFRESH = "unit-test-refresh-secret-not-a-placeholder-421"
-_OK_CORS = "https://satisfecho.de,http://localhost:4202"
+_OK_CORS = "https://tera.test,http://localhost:4202"
 
 
 def _run_snippet(snippet: str) -> subprocess.CompletedProcess[str]:
