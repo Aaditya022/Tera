@@ -133,7 +133,7 @@ class TestLoyaltyWallet(PgClientTestCase):
         settings.loyalty_apple_wwdr_cert_path = str(self.wwdr_cert)
         settings.loyalty_google_issuer_id = "3388000000000000000"
         settings.loyalty_google_service_account_json = str(self.google_sa)
-        settings.public_app_base_url = "https://satisfecho.test"
+        settings.public_app_base_url = "https://tera.test"
         settings.root_path = "/api"
 
     def tearDown(self) -> None:
