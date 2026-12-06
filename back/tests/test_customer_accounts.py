@@ -36,7 +36,7 @@ class TestCustomerAccounts(PgClientTestCase):
     @patch("app.customer_routes.email_svc.smtp_credentials_configured", return_value=True)
     def test_register_login_me_orders(self, _smtp_ok, mock_send):
         mock_send.return_value = True
-        email = "end-user-customer@amvara.de"
+        email = "end-user-customer@example.org"
         password = "secretpass1"
 
         r = self.client.post(
