@@ -77,7 +77,7 @@ class TestCustomerAccounts(PgClientTestCase):
         self.session.commit()
         self.session.refresh(tenant)
         bc = models.BillingCustomer(
-            tenant_id=tenant.id, name="Company S.L.", email="factura@amvara.de"
+            tenant_id=tenant.id, name="Company S.L.", email="factura@example.org"
         )
         self.session.add(bc)
         self.session.commit()
