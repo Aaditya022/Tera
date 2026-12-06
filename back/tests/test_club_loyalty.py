@@ -636,7 +636,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Invitee",
-                "email": "invitee.loyalty@amvara.de",
+                "email": "invitee.loyalty@example.org",
                 "referral_code": ref_code,
             },
         )
@@ -652,7 +652,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Nope",
-                "email": "nope.loyalty@amvara.de",
+                "email": "nope.loyalty@example.org",
                 "referral_code": "not-a-real-code",
             },
         )
@@ -668,7 +668,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.other.id}/loyalty/join",
             json={
                 "display_name": "Cross",
-                "email": "cross.loyalty@amvara.de",
+                "email": "cross.loyalty@example.org",
                 "referral_code": ref_code,
             },
         )
