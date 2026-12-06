@@ -74,7 +74,7 @@ class TestCustomerDisplayInvoiceEmail(PgClientTestCase):
 
     def test_set_invoice_email_on_active_order(self):
         table, order = self._make_active_order()
-        email = f"display-{uuid.uuid4().hex[:8]}@amvara.de"
+        email = f"display-{uuid.uuid4().hex[:8]}@example.org"
         try:
             res = self.client.post(
                 f"/menu/{table.token}/order/invoice-email",
