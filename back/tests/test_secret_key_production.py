@@ -85,7 +85,7 @@ import os
 os.environ["PRODUCTION"] = "true"
 os.environ["SECRET_KEY"] = {_OK_SECRET!r}
 os.environ["REFRESH_SECRET_KEY"] = {_PLACEHOLDER_REFRESH!r}
-os.environ["CORS_ORIGINS"] = "https://satisfecho.de"
+os.environ["CORS_ORIGINS"] = "https://tera.test"
 try:
     import app.settings  # noqa: F401
 except Exception as e:
