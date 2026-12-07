@@ -152,7 +152,7 @@ class TestNewsletterApi(PgClientTestCase):
             json={
                 "subject": "Test",
                 "body_html": "<p>Preview</p>",
-                "to_email": "ralf.roeber@amvara.de",
+                "to_email": "ralf.roeber@example.org",
             },
         )
         self.assertEqual(r.status_code, 200, r.text)
