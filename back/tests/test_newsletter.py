@@ -78,14 +78,14 @@ class TestNewsletterApi(PgClientTestCase):
             models.BillingCustomer(
                 tenant_id=self.tenant_id,
                 name="Guest A",
-                email="guest-a@amvara.de",
+                email="guest-a@example.org",
             )
         )
         self.session.add(
             models.BillingCustomer(
                 tenant_id=self.tenant_id,
                 name="Guest B",
-                email="guest-b@amvara.de",
+                email="guest-b@example.org",
             )
         )
         self.session.commit()
