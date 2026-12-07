@@ -113,7 +113,7 @@ class TestOwnerSignupVerify(PgClientTestCase):
         self.session.commit()
         self.session.refresh(tenant)
         owner = models.User(
-            email=f"inactive-house-{tenant.id}@amvara.de",
+            email=f"inactive-house-{tenant.id}@example.org",
             hashed_password="x",
             role=models.UserRole.owner,
             tenant_id=tenant.id,
