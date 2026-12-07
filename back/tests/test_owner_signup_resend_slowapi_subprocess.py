@@ -38,7 +38,7 @@ def main() -> int:
         client = TestClient(app)
         r = client.post(
             "/register/resend-verification",
-            json={"email": "nobody-resend-slowapi@amvara.de"},
+            json={"email": "nobody-resend-slowapi@example.org"},
         )
     if r.status_code != 200:
         print("resend failed", r.status_code, r.text)
