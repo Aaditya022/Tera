@@ -296,7 +296,7 @@ class TestLoyaltyWallet(PgClientTestCase):
         with patch("app.loyalty_wallet.ensure_google_loyalty_object", return_value=None):
             join = self.client.post(
                 f"/public/tenants/{self.tenant.id}/loyalty/join",
-                json={"display_name": "Eve", "email": "eve.wallet@amvara.de"},
+                json={"display_name": "Eve", "email": "eve.wallet@example.org"},
             )
         self.assertEqual(join.status_code, 200)
         token = join.json()["membership"]["member_token"]
