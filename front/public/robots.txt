@@ -41,5 +41,3 @@ Disallow: /guest-feedback
 Disallow: /provider/
 Disallow: /courier/
 Disallow: /platform/
-
-Sitemap: https://your-domain.tld/sitemap.xml
