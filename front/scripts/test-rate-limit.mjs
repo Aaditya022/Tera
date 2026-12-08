@@ -19,6 +19,8 @@
  *   SKIP_REGISTER_LIMIT Set to 1 to skip register rate limit test
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
+
 const LOGIN_LIMIT = 5;   // 5 attempts per 15 min
 const REGISTER_LIMIT = 3; // 3 per hour
 
