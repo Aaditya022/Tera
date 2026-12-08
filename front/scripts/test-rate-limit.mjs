@@ -75,7 +75,7 @@ async function main() {
     for (let i = 0; i < REGISTER_LIMIT + 1; i++) {
       const params = new URLSearchParams({
         tenant_name: 'Rate Limit Test Tenant',
-        email: `rate-limit-reg-${Date.now()}-${i}@amvara.de`,
+        email: requireTestEmail('TEST_EMAIL'),
         password: 'testpass123',
         full_name: 'Test',
       });
