@@ -38,7 +38,7 @@ async function main() {
   }
 
   const ts = Date.now();
-  const email = process.env.CUSTOMER_EMAIL || `customer-${ts}@amvara.de`;
+  const email = requireTestEmail('CUSTOMER_EMAIL');
   const password = process.env.CUSTOMER_PASSWORD || 'testpass123';
   const fullName = process.env.CUSTOMER_FULL_NAME || 'Test Customer';
 
