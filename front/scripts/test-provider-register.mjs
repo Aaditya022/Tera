@@ -46,7 +46,7 @@ async function main() {
 
   const ts = Date.now();
   const providerName = process.env.PROVIDER_NAME || `Test Provider ${ts}`;
-  const email = process.env.PROVIDER_EMAIL || `provider-${ts}@amvara.de`;
+  const email = requireTestEmail('PROVIDER_EMAIL');
   const password = process.env.PROVIDER_PASSWORD || 'testpass123';
   const fullName = process.env.PROVIDER_FULL_NAME || 'Test Provider User';
 
