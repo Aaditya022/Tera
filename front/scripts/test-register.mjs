@@ -46,7 +46,7 @@ async function main() {
   }
   const registerUrl = new URL('/register', baseUrl).href;
 
-  const email = process.env.REGISTER_EMAIL || `test-${Date.now()}@amvara.de`;
+  const email = requireTestEmail('REGISTER_EMAIL');
   const password = process.env.REGISTER_PASSWORD || 'testpass123';
   const fullName = process.env.REGISTER_FULL_NAME || 'Test User';
   const tenantName = process.env.REGISTER_TENANT_NAME || 'Test Restaurant';
