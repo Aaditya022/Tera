@@ -2,7 +2,7 @@ FROM node:22.23.4-alpine
 
 WORKDIR /app
 
-# git: commit hash; curl/jq/unzip/bash: scripts/sync-all-marketing-sites.sh (optional dev sync)
+# git: commit hash; curl/jq/unzip/bash: container debugging and dev tooling
 RUN apk add --no-cache bash curl git jq unzip
 
 # Copy package files and npm config (supply chain: pinned deps, no install scripts)
