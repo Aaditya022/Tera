@@ -83,7 +83,7 @@ async function main() {
     console.log('   Form visible');
 
     const testName = 'Test User ' + Date.now();
-    const testEmail = process.env.TEST_EMAIL || 'ralf.roeber@amvara.de';
+    const testEmail = requireTestEmail('TEST_EMAIL');
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     const dateStr = tomorrow.toISOString().slice(0, 10);
