@@ -131,7 +131,7 @@ Run these from the repo root or from `front/` when the app is up (e.g. on port 4
 **Staff flow (login → reservations → create → cancel):**
 
 ```bash
-cd /path/to/pos2
+cd /path/to/tera
 source .env   # optional: provides DEMO_LOGIN_EMAIL, DEMO_LOGIN_PASSWORD
 export LOGIN_EMAIL="${DEMO_LOGIN_EMAIL:-$LOGIN_EMAIL}"
 export LOGIN_PASSWORD="${DEMO_LOGIN_PASSWORD:-$LOGIN_PASSWORD}"
@@ -143,7 +143,7 @@ Or set `LOGIN_EMAIL` and `LOGIN_PASSWORD` in the environment (no password in thi
 **Public flow (no login: book page → submit → view/cancel by token):**
 
 ```bash
-cd /path/to/pos2/front
+cd /path/to/tera/front
 node scripts/debug-reservations-public.mjs
 ```
 
