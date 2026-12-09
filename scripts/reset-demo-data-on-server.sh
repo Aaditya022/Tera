@@ -2,10 +2,10 @@
 # Reset tenant 1 demo data (remove existing orders and reservations) and re-seed.
 # Safe while the stack is up; scoped to DEMO_TENANT_ID=1 only (idempotent).
 #
-# Manual (from repo root on the server, e.g. amvara9):
+# Manual (from repo root on the server):
 #   cd /path/to/pos && ./scripts/reset-demo-data-on-server.sh
 # Or via SSH:
-#   ssh amvara9 "cd /path/to/pos && ./scripts/reset-demo-data-on-server.sh"
+#   ssh your-server "cd /path/to/tera && ./scripts/reset-demo-data-on-server.sh"
 #
 # Daily cron (UTC) — see docs/0001-ci-cd-amvara9.md:
 #   0 4 * * * cd /path/to/pos && ./scripts/reset-demo-data-on-server.sh >>/var/log/pos-demo-reset.log 2>&1
