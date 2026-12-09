@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Archived upstream operator tool. Never called by Tera builds or deployments.
+[ "${ALLOW_ARCHIVED_UPSTREAM_TOOLS:-0}" = 1 ] || { echo "Archived upstream tool disabled" >&2; exit 2; }
 # Copy front/sites/<slug>/ → front/marketing-flat/<slug>/ for ng serve assets (single glob).
 set -euo pipefail
 ROOT="${POS_REPO_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
