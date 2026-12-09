@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Archived upstream operator tool. Never called by Tera builds or deployments.
+[ "${ALLOW_ARCHIVED_UPSTREAM_TOOLS:-0}" = 1 ] || { echo "Archived upstream tool disabled" >&2; exit 2; }
 # Detect expired (or missing) GitHub Actions artifacts for config/marketing-sites.json
 # and re-dispatch each site's Build workflow so Deploy to amvara9 can fetch real bundles.
 #
