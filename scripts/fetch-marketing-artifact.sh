@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Archived upstream operator tool. Never called by Tera builds or deployments.
+[ "${ALLOW_ARCHIVED_UPSTREAM_TOOLS:-0}" = 1 ] || { echo "Archived upstream tool disabled" >&2; exit 2; }
 # Download latest successful GitHub Actions artifact for a marketing repo into front/sites/<slug>/.
 # Uses curl + jq only. See config/marketing-sites.json and scripts/sync-all-marketing-sites.sh.
 #
