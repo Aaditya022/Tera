@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Archived upstream operator tool. Never called by Tera builds or deployments.
+[ "${ALLOW_ARCHIVED_UPSTREAM_TOOLS:-0}" = 1 ] || { echo "Archived upstream tool disabled" >&2; exit 2; }
 # Preflight for agent 005: scan satisfecho org repos named NNN_slug for pushes and open issues.
 # Writes digest to stdout or AGENT_005_CTX file; sets G005_* for pos-cursor-loop.sh gating.
 #
