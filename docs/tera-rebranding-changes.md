@@ -45,3 +45,23 @@ removed or renamed.
 
 `OrderChannel.satisfecho_delivery`, API paths, session markers, the TSE stub
 token, models, migrations, auth, payments, tax, and tenant isolation are unchanged.
+
+## Infrastructure, scripts, and config
+
+| File | Change | Reason |
+| --- | --- | --- |
+| `config.env.example` | Mail fallback warning, "Tera Delivery" doc note, upstream Pass Type ID attribution | Deployment clarity |
+| `scripts/link-commit-to-github-issues.sh`, `scripts/agent-feat-waiting-human-preflight.sh` | `AGENT_GH_REPO` default `satisfecho/pos` → `Aaditya022/Tera` | Automation targets this repository; env override preserved |
+| `scripts/run-reservation-tests.sh` | Production URL removed from default `BASE_URLS` | Test-local defaults only; override still supported |
+| `scripts/print-agent/print_agent.py` | "Satisfecho POS" doc, upstream URL example, `satisfecho-print-agent/1.0` UA | Tera identity |
+| `scripts/cleanup-unpaid-public-delivery-on-server.sh` | Output copy "Satisfecho Delivery" → "Tera Delivery" | Operator-facing copy |
+| `certbot/README.md` | Added upstream-deployment warning banner | Host names belong to the original project |
+| `AGENTS.md` | Remote set to `Aaditya022/Tera`, branch policy changed to `main`, upstream automation marked off-limits | Prevent pushes to the upstream repository |
+| `front/scripts/*.mjs` | Generic `BASE_URL` fallbacks `satisfecho.de` → `127.0.0.1:4202`; link assertions updated to Tera URLs; delivery smoke copy | Local defaults and matching assertions |
+| `docs/README.md`, `README.md` | Links to the new rebranding documents | Discoverability |
+
+Upstream-only tooling is intentionally not repointed: `front/scripts/test-amvara9-smoke.mjs`,
+`front/scripts/record-promo-video.mjs`, `front/scripts/test-support-access.mjs`,
+`front/sites/**`, `config/marketing-sites.json`, marketing/deploy scripts, and the
+`docs/0001-*`/`0026-*`/`0027-*`/`0029-*`/`0057-*` runbooks. See
+[`tera-legacy-compatibility.md`](tera-legacy-compatibility.md).
