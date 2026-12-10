@@ -5,6 +5,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ApiService, type SaasPlanTier, type SaasSubscription } from '../services/api.service';
 import { LanguagePickerComponent } from '../shared/language-picker.component';
 import { LandingSiteFooterComponent } from '../shared/landing-site-footer.component';
+import { TERA_BRANDING } from '../shared/branding';
 
 @Component({
   selector: 'app-pricing-page',
