@@ -159,10 +159,10 @@ Optional env: `BASE_URL` (e.g. `http://127.0.0.1:4203`), `TENANT_ID` (default `1
 STAFF_TEST=1 ./scripts/run-reservation-tests.sh
 
 # Custom URLs, headless
-BASE_URLS="http://127.0.0.1:4203 http://satisfecho.de" HEADLESS=1 ./scripts/run-reservation-tests.sh
+BASE_URLS="http://127.0.0.1:4203 http://127.0.0.1:4202" HEADLESS=1 ./scripts/run-reservation-tests.sh
 ```
 
-Production (satisfecho.de) requires the front container’s nginx to strip the `/api` prefix when proxying to the backend; see `front/nginx.conf` (`location /api` → `proxy_pass http://pos-back:8020/`).
+When testing a deployed Tera origin, the front container’s nginx must strip the `/api` prefix when proxying to the backend; see `front/nginx.conf` (`location /api` → `proxy_pass http://pos-back:8020/`).
 
 ## Demo tables (seed and test)
 
