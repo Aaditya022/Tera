@@ -104,16 +104,16 @@ node front/scripts/debug-reservations.mjs
 |--------|---------|
 | `front/scripts/debug-reservations-public.mjs` | Public booking flow; no credentials. |
 | `front/scripts/debug-reservations.mjs` | Staff reservations flow; needs `LOGIN_EMAIL` / `LOGIN_PASSWORD`. |
-| `front/scripts/test-reservation-create.mjs` | Create one public reservation **with email** (for deploy/amvara9). Use after deploy to trigger confirmation email; check backend logs for "Reservation confirmation email sent" or "skipped". |
+| `front/scripts/test-reservation-create.mjs` | Create one public reservation **with email** for deployment verification. Use after deploy to trigger confirmation email; check backend logs for "Reservation confirmation email sent" or "skipped". |
 | `scripts/run-reservation-tests.sh` | Runs public (and optionally staff) reservation tests on each URL in `BASE_URLS`. |
 
-**Create test reservation (e.g. after deploy to amvara9):**
+**Create test reservation (e.g. after a deployment):**
 
 ```bash
-node front/scripts/test-reservation-create.mjs
-# amvara9 headless (sends confirmation to ralf.roeber@amvara.de by default):
-#   BASE_URL=https://your-domain.tld HEADLESS=1 node front/scripts/test-reservation-create.mjs
-# Override email: TEST_EMAIL=you@your-domain.com node front/scripts/test-reservation-create.mjs
+TEST_EMAIL=you@your-domain.com node front/scripts/test-reservation-create.mjs
+# Headless against a deployed origin:
+#   BASE_URL=https://your-domain.tld TEST_EMAIL=you@your-domain.com HEADLESS=1 node front/scripts/test-reservation-create.mjs
+# TEST_EMAIL is required and must be a controlled inbox; there is no mailbox default.
 # Or: npm run test:reservation-create --prefix front
 ```
 
