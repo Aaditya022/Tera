@@ -79,3 +79,11 @@ must be supplied by the operator.
 - [ ] If SEO metadata was previously indexed under an upstream domain, deploy
       redirects/host canonicalization deliberately; do not point Tera at the
       upstream site.
+
+## 7. Post-deployment checks
+
+- [ ] Search rendered pages for "Satisfecho" outside approved legal/historical
+      contexts; investigate any new user-visible occurrence.
+- [ ] Monitor mail deliverability (sender must be a Tera mailbox).
+- [ ] Confirm analytics/consent, if enabled, uses Tera properties.
+- [ ] Record the deployment origin and configuration in the operator runbook.
