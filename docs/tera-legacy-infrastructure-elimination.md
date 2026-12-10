@@ -120,3 +120,19 @@ guard. Run from the repository root:
 ```bash
 python scripts/check-legacy-destinations.py
 ```
+
+## Historical support-account review (operator action)
+
+Existing databases may still contain a user row created for the upstream support
+mailbox. Nothing is deleted or locked automatically. Review first with a
+read-only query (adapt the table name if your schema differs):
+
+```sql
+SELECT id, tenant_id, email, role
+FROM "user"
+WHERE lower(email) LIKE '%@satisfecho.de' OR lower(email) LIKE '%@amvara.de';
+```
+
+Then rotate the password or disable/remove the account through normal user
+management. Configure `SUPPORT_EMAIL` only with a mailbox you control. Existing
+sessions are not revoked by configuration changes.
