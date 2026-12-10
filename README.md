@@ -150,7 +150,7 @@ preparation and the clean-database bootstrap procedure are documented in the
    ```bash
    cp config.env.example config.env
    ```
-   Local defaults are enough to start. For production or a custom domain, set `API_URL`, `WS_URL`, `CORS_ORIGINS`, `SECRET_KEY`, and a real `EMAIL_FROM` on a domain you control (the legacy fallback is rejected once production SMTP is configured). Use `https://` and `wss://` in production. See [docs/0004-deployment.md](docs/0004-deployment.md). Variable meanings are in [Configuration](#configuration).
+   Local defaults are enough to start. For production or a custom domain, set `API_URL`, `WS_URL`, `CORS_ORIGINS`, `SECRET_KEY`, and a real `EMAIL_FROM` on a domain you control; email sending stays disabled until a valid sender is configured. Use `https://` and `wss://` in production. See [docs/0004-deployment.md](docs/0004-deployment.md). Variable meanings are in [Configuration](#configuration).
 
 3. **Start all services**
    - **Local (development):** `docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file config.env up -d`
