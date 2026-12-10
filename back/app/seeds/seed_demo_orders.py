@@ -2,7 +2,7 @@
 Seed demo orders for tenant 1 on clean deployment so Reports (Informes) show meaningful data.
 
 Creates a mix of **table** orders (pending, preparing, ready, completed, paid) plus a small
-set of **Satisfecho Delivery** samples (`order_channel=satisfecho_delivery`, no table) so the
+set of **Tera Delivery** samples (`order_channel=satisfecho_delivery`, no table) so the
 staff Delivery tab, kitchen cards, and courier Mine list are non-empty after bootstrap /
 `reset_demo_data`.
 
