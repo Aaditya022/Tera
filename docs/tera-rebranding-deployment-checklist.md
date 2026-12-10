@@ -11,28 +11,29 @@ must be supplied by the operator.
 | `SECRET_KEY`, `REFRESH_SECRET_KEY` | Unique long random values | Never reuse demo keys |
 | `POSTGRES_*` | Production database credentials | Back up before upgrading |
 | `CORS_ORIGINS` | Comma-separated real frontend origin(s) | Use the Tera origin, not `satisfecho.de` |
-| `PUBLIC_APP_BASE_URL` | Public HTTPS origin, e.g. `https://pos.example.com` | Used for canonical/OG URLs, wallet logo, QR flows |
-| `EMAIL_FROM` | Tera-owned sender mailbox | Required once SMTP credentials are set: production startup rejects the legacy `noreply@satisfecho.de` sender, and sends from `satisfecho.de` are blocked at runtime |
+| `PUBLIC_APP_BASE_URL` | Public HTTPS origin, e.g. `https://pos.example.com` | Used for canonical/OG URLs, wallet logo, QR flows, and build-time sitemap/robots publication |
+| `EMAIL_FROM` | Tera-owned sender mailbox | Required whenever SMTP is configured; there is no fallback. Startup and send-time guards reject unset, malformed, display-name/list, or retired senders in every environment |
 | SMTP settings | Real transactional mail provider | Verify SPF/DKIM/DMARC for the Tera domain |
 | `API_URL`, `WS_URL` (frontend) | Public API/WebSocket origins | Must match the deployed reverse proxy |
 | Terms / privacy URLs, company name | Tera legal entity and reviewed policies | Do not present upstream-operated legal text as Tera's own |
 | Support contact | `SUPPORT_EMAIL` (optional) | Leave empty to hide the in-app support workflow; set it only to a mailbox you control. Upstream support addresses are rejected in production |
 | Loyalty | Optional: Google/Apple Wallet issuer/keys | Wallet logo now derives from `PUBLIC_APP_BASE_URL/favicon.ico` |
-| SaaS/marketing flags | Only enable what is actually operated by Tera | Upstream marketing automation is off-limits |
+| SaaS/marketing flags | Only enable what is actually operated by Tera | Upstream marketing synchronization is removed from builds; archived scripts require `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1` |
 
 ## 2. Repository links and public metadata
 
 - [ ] Set the GitHub repository remote to `https://github.com/Aaditya022/Tera.git`.
 - [ ] Enable Issues and Discussions on the Tera repository (About, Dashboard,
       Pricing, provider auth, footer, and login link there).
-- [ ] Replace `https://your-domain.tld` in `front/public/robots.txt` and
-      `front/public/sitemap.xml` with the production origin; keep the
-      `satisfecho-delivery` feature slug unless redirects are added.
+- [ ] Build with `PUBLIC_APP_BASE_URL` set to the production origin so
+      `front/scripts/publish-sitemap.mjs` writes the sitemap and robots line.
+      With it unset, no sitemap is published. Keep the `satisfecho-delivery`
+      feature slug unless redirects are added.
 - [ ] Supply a real `front/public/og-image.png` (or rely on
       `PUBLIC_APP_BASE_URL/og-image.png` via the runtime SEO service).
 - [ ] Confirm TLS/host configuration in `haproxy/`, `certbot/`, and compose
-      overlays still point at Tera hosts. The `certbot/README.md` host names are
-      upstream examples only.
+      overlays point at your host. `certbot/README.md` uses placeholder domains;
+      substitute your own.
 
 ## 3. Backend and database
 
