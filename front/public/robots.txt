@@ -42,4 +42,4 @@ Disallow: /provider/
 Disallow: /courier/
 Disallow: /platform/
 
-Sitemap: https://satisfecho.de/sitemap.xml
+Sitemap: https://your-domain.tld/sitemap.xml
