@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Puppeteer smoke: staff Satisfecho Delivery create + edit on /staff/orders.
+ * Puppeteer smoke: staff Tera Delivery create + edit on /staff/orders.
  *
  * Path: login → /staff/orders → New delivery order → address/phone + item →
  * create → Delivery tab channel badge → Edit delivery → save phone change.
