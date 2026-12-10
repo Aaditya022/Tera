@@ -24,3 +24,18 @@ automation; this pass does not do so.
 | `support@satisfecho.de` (`SUPPORT_USER_EMAIL`, backend and frontend checks) | support-access workflow | Retained upstream support identity with owner-granted admin access; see risk note |
 | `noreply@satisfecho.de` (`EMAIL_FROM` fallback) | backend settings, `config.env.example` | Safe fallback only; deployments **must** override. Not replaced because no Tera mailbox exists |
 | `satisfecho-delivery` feature demo route | Angular route/feature data | Compatibility with existing links/tests |
+
+## Legal, historical, and attribution content (preserve)
+
+- `LICENSE` and copyright notices; upstream project name and authors.
+- `CHANGELOG.md` history and release notes.
+- `README.md` upstream attribution and badges that describe the original project.
+- `docs/` historical audits, deployment reports, CI runbooks, manual operator
+  notes, and upstream issue/MR links.
+- Terms-of-service and privacy translations that identify the original operator /
+  company. These were **not** rewritten as Tera legal promises; a deployment that
+  presents them as its own terms must review and replace them with its own legal
+  entity and contact details.
+- Upstream marketing content (`front/sites/**`, `config/marketing-sites.json`) and
+  upstream-operated tools (`test-amvara9-smoke.mjs`, `record-promo-video.mjs`,
+  `test-support-access.mjs`, marketing/deploy scripts and related docs).
