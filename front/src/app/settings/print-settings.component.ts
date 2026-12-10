@@ -201,6 +201,7 @@ import { teraDocUrl } from '../shared/branding';
   ],
 })
 export class PrintSettingsComponent implements OnInit {
+  readonly printingDocsUrl = teraDocUrl('0070-hardware-printing.md');
   private readonly api = inject(ApiService);
 
   readonly loading = signal(false);
