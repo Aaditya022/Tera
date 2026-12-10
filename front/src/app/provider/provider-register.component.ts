@@ -195,7 +195,7 @@ import { TERA_BRANDING } from '../shared/branding';
           <a routerLink="/login">{{ 'PROVIDER_AUTH.BACK_STAFF_LOGIN' | translate }}</a>
           <span class="auth-foot-sep" aria-hidden="true">·</span>
           <a
-            href="https://github.com/satisfecho/pos/discussions"
+            [href]="TERA.discussionsUrl"
             target="_blank"
             rel="noopener noreferrer"
           >{{ 'LANDING.CONTACT_US' | translate }}</a>
