@@ -601,6 +601,7 @@ import { ApiService, LoyaltyMembership, LoyaltyProgram } from '../services/api.s
   ],
 })
 export class LoyaltySettingsComponent implements OnInit {
+  readonly loyaltyDocsUrl = teraDocUrl('0066-club-loyalty.md');
   private api = inject(ApiService);
   private translate = inject(TranslateService);
 
