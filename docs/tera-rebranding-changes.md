@@ -30,3 +30,18 @@ modifications in this pass; the earlier pass is recorded in
 The production Angular build was executed after these changes (see the test
 report). No translations, routes, guards, forms, bindings, or API calls were
 removed or renamed.
+
+## Backend (FastAPI)
+
+| File | Original | Replacement | Reason |
+| --- | --- | --- | --- |
+| `back/app/main.py` | "Satisfecho Delivery" in docstrings, OpenAPI descriptions, and validation detail text | "Tera Delivery" | User/operator-visible copy |
+| `back/app/delivery_order_service.py`, `cleanup_unpaid_public_delivery.py`, `models.py`, `seeds/*` | "Satisfecho Delivery" in docstrings, seed output, CLI descriptions | "Tera Delivery" | Operator-facing copy; identifiers untouched |
+| `back/app/seeds/{wine,beer,pizza}_import.py` | User-Agent URL `github.com/satisfecho/pos` | `github.com/Aaditya022/Tera` | Outbound client identity points at Tera |
+| `back/app/settings.py` | Example origins/domains `satisfecho.de`; ROADMAP comment | `your-domain.tld`; `ROADMAP.md` | Deployment-neutral examples |
+| `back/app/loyalty_wallet.py` | Google Wallet logo `https://satisfecho.de/favicon.ico` | `PUBLIC_APP_BASE_URL` + `/favicon.ico`, else Tera GitHub raw favicon | No upstream asset dependency; configurable origin |
+| `back/app/tse_service.py` | "not a claim of BSI certification by Satisfecho alone" | "...by the software authors alone" | Neutral disclaimer; TSE stub token preserved |
+| `back/app/settings.py` | `EMAIL_FROM` fallback `noreply@satisfecho.de` | Unchanged, now commented and flagged as a required deployment setting | Avoid inventing a Tera mailbox; preserve email behavior |
+
+`OrderChannel.satisfecho_delivery`, API paths, session markers, the TSE stub
+token, models, migrations, auth, payments, tax, and tenant isolation are unchanged.
