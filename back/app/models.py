@@ -60,7 +60,7 @@ class OrderChannel(str, Enum):
     """How the order was placed / fulfilled (kitchen + courier distinguish channels)."""
 
     table = "table"  # dine-in (default)
-    satisfecho_delivery = "satisfecho_delivery"  # first-party Satisfecho Delivery
+    satisfecho_delivery = "satisfecho_delivery"  # first-party Tera Delivery
     marketplace = "marketplace"  # third-party (Glovo/Uber); usually paired with delivery_integration_id
 
 
