@@ -35,7 +35,7 @@ async function detectBaseUrl() {
       if (res.ok || res.status < 500) return `http://127.0.0.1:${port}`;
     } catch (_) {}
   }
-  return 'http://satisfecho.de';
+  return 'http://127.0.0.1:4202';
 }
 
 async function main() {
