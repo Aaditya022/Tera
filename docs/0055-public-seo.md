@@ -30,10 +30,10 @@ After deploy (or locally with the front container):
 
 ```bash
 curl -sI http://127.0.0.1:4202/robots.txt   # text/plain, not text/html
-curl -sI http://127.0.0.1:4202/sitemap.xml  # application/xml or text/xml
+curl -sI http://127.0.0.1:4202/sitemap.xml  # 200 only when a public origin was configured at build time
 curl -s http://127.0.0.1:4202/ | head -n 40 # title + meta description present
 ```
 
-Run Chrome DevTools → Lighthouse → SEO (or PageSpeed Insights) on your deployed Tera origin and `/features`. Check the canonical and share-image URLs as well as the meta-description and robots.txt audits; the legacy absolute URLs above are still pending correction.
+Run Chrome DevTools → Lighthouse → SEO (or PageSpeed Insights) on your deployed Tera origin and `/features`. Check the canonical and share-image URLs as well as the meta-description and robots.txt audits. With `PUBLIC_APP_BASE_URL` unset, the build intentionally publishes no sitemap.
 
 Related issue: [#307](https://github.com/satisfecho/pos/issues/307).
