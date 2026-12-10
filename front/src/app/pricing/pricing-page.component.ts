@@ -502,6 +502,7 @@ import { TERA_BRANDING } from '../shared/branding';
   ],
 })
 export class PricingPageComponent implements OnInit {
+  protected readonly TERA = TERA_BRANDING;
   private api = inject(ApiService);
 
   loading = signal(true);
