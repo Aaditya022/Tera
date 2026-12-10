@@ -39,3 +39,18 @@ automation; this pass does not do so.
 - Upstream marketing content (`front/sites/**`, `config/marketing-sites.json`) and
   upstream-operated tools (`test-amvara9-smoke.mjs`, `record-promo-video.mjs`,
   `test-support-access.mjs`, marketing/deploy scripts and related docs).
+
+## Risk note: the upstream support account
+
+`support@satisfecho.de` is a real upstream-operated identity with owner access to
+support-enabled tenants by design. Retaining it preserves the documented support
+workflow, but it is an operational dependency on a third party. A future Tera
+release should:
+
+1. Introduce a Tera-owned support identity and make it configurable
+   (`SUPPORT_USER_EMAIL` already exists).
+2. Update the support-access checks and translations in the same change.
+3. Rotate/disable the upstream account after migrating tenants that rely on it.
+4. Document the change in the changelog and deployment checklist.
+
+This pass intentionally does not alter authentication or authorization logic.
