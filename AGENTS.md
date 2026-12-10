@@ -149,7 +149,7 @@ node scripts/debug-reservations-public.mjs
 
 Optional env: `BASE_URL` (e.g. `http://127.0.0.1:4203`), `TENANT_ID` (default `1`). No credentials needed for the public test.
 
-**Run reservation tests on both localhost and production (satisfecho.de):**
+**Run reservation tests locally (do not target the upstream production site):**
 
 ```bash
 # From repo root: public tests only (default)
