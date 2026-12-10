@@ -206,9 +206,13 @@ export class SeoService {
 
   private absoluteUrl(origin: string, path: string): string {
     if (!path || path === '/') {
-      return `${origin}/`;
+      return origin ? `${origin}/` : '/';
     }
     return `${origin}${path.startsWith('/') ? path : `/${path}`}`;
+  }
+
+  private runtimeOrigin(): string {
+    return typeof window !== 'undefined' ? window.location.origin : '';
   }
 
   private normalizePath(rawUrl: string): string {
