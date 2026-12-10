@@ -15,7 +15,9 @@ safe display changes. The machine-readable ledger for the Phase 1 tree is
 [`tera-rebranding-inventory.tsv`](tera-rebranding-inventory.tsv). Phase 2 deltas
 (support identity, mail-sender guards, legal copy) are recorded in
 [`tera-rebranding-changes.md`](tera-rebranding-changes.md); the ledger itself is a
-Phase 1 snapshot and was not regenerated line-by-line.
+Phase 1 snapshot and was not regenerated line-by-line. Phase 3 removes the
+remaining active upstream destinations and is recorded in
+[`tera-legacy-infrastructure-elimination.md`](tera-legacy-infrastructure-elimination.md).
 
 ## Reference counts (Phase 1 snapshot)
 
