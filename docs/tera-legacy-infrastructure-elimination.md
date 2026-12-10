@@ -95,3 +95,16 @@ These scripts now exit with status 2 unless `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1`:
 The deployment smoke script was renamed from `test-amvara9-smoke` to
 `test:deployment-smoke` / `front/scripts/test-deployment-smoke.mjs` and defaults
 to loopback, never an upstream site.
+
+## Deliberately retained (not active destinations)
+
+| Item | Reason |
+| --- | --- |
+| `satisfecho_delivery` DB/API value, `/orders/satisfecho-delivery`, public delivery routes, session marker, translation keys, feature slug | Persisted contracts; renaming needs a migration and redirect window |
+| `SatisfechoDeliveryOrderCreate`, `isSatisfechoDelivery`, related internal names | API/client compatibility; comments use Tera wording |
+| `POS2` network/volume/container names | Existing deployment identifiers and volumes |
+| `SatisfechoTSEStub1` | Fiscal stub token written into transaction payloads; changing it alters persisted fiscal data |
+| Applied migrations and their comments | Immutable database history |
+| `LICENSE`, copyright notices, upstream attribution links, `CHANGELOG.md`, historical runbooks (`docs/0001-*`, `docs/0026-*`, `docs/0027-*`, `docs/0057-*`) | Required attribution and historical record |
+| `front/sites/**` and `config/marketing-sites.json` | Inert upstream marketing assets; not built, copied, or served |
+| `Gustazo` demo data and the wine importer's third-party endpoints | Data and independent third-party integrations, not upstream infrastructure |
