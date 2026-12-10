@@ -121,7 +121,7 @@ def _seed_demo_delivery_orders(
     tenant_id: int,
     products_for_orders: list[Product],
 ) -> int:
-    """Create Satisfecho Delivery demo orders (no table). Returns count created."""
+    """Create Tera Delivery demo orders (no table). Returns count created."""
     courier_user_id = _existing_courier_user_id(session, tenant_id)
     created = 0
 
