@@ -59,3 +59,13 @@ must be supplied by the operator.
       origin, not `satisfecho.de`.
 - [ ] Verify locale switching and legal/support pages render in all 10 locales.
 - [ ] Verify `robots.txt` and `sitemap.xml` are served with the production origin.
+
+## 5. Smoke tests
+
+- [ ] Staff login, tenant switch, order creation (dine-in/takeaway/delivery).
+- [ ] Guest public menu, booking, delivery checkout and tracking.
+- [ ] Table QR flow and print-agent connectivity (`scripts/print-agent`).
+- [ ] Reports, reservations, loyalty, promo settings.
+- [ ] WebSocket updates reach the UI (`ws-bridge`).
+- [ ] The automated Puppeteer scripts under `front/scripts/` run against the
+      deployed origin where applicable; upstream-only scripts are not run.
