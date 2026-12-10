@@ -136,3 +136,22 @@ WHERE lower(email) LIKE '%@satisfecho.de' OR lower(email) LIKE '%@amvara.de';
 Then rotate the password or disable/remove the account through normal user
 management. Configure `SUPPORT_EMAIL` only with a mailbox you control. Existing
 sessions are not revoked by configuration changes.
+
+## Verification (2026-12-11)
+
+| Check | Result |
+| --- | --- |
+| `python scripts/check-legacy-destinations.py` | Pass - checked 555 runtime, deployment and smoke-test files |
+| `npm run build -- --configuration production-static` | Pass in 37.6 s; pre-existing warnings only |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | Pass - 21/21 specs |
+| `tsc -p tsconfig.app.json --noEmit` / `tsconfig.spec.json` | Clean |
+| `python -m compileall back/app back/tests back/scripts` | Clean |
+| `python -m unittest back/tests/test_deployment_destinations.py` | Pass - 3 tests |
+| Sitemap publisher with valid origin | 38 same-origin URLs; robots.txt advertises the sitemap |
+| Sitemap publisher with `satisfecho.de` | Rejected with non-zero exit |
+| Sitemap publisher with unset origin | No sitemap emitted; robots.txt has no sitemap line |
+| Puppeteer about / features / provider links | Pass against the built bundle on loopback |
+
+Blocked in this environment: backend `pytest` (host interpreter lacks FastAPI,
+pydantic-settings, email-validator, pytest), Docker builds, and full-stack E2E
+(no running stack). See the test report for residual risk.
