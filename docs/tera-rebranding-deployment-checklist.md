@@ -101,6 +101,8 @@ must be supplied by the operator.
 
 - [ ] Search rendered pages for "Satisfecho" outside approved legal/historical
       contexts; investigate any new user-visible occurrence.
+- [ ] Run `python scripts/check-legacy-destinations.py` and confirm the build
+      logs show no upstream marketing fetch.
 - [ ] Monitor mail deliverability (sender must be a Tera mailbox).
 - [ ] Confirm analytics/consent, if enabled, uses Tera properties.
 - [ ] Record the deployment origin and configuration in the operator runbook.
