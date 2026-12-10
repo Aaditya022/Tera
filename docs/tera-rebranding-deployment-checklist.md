@@ -69,3 +69,13 @@ must be supplied by the operator.
 - [ ] WebSocket updates reach the UI (`ws-bridge`).
 - [ ] The automated Puppeteer scripts under `front/scripts/` run against the
       deployed origin where applicable; upstream-only scripts are not run.
+
+## 6. Rollback plan
+
+- [ ] Back up the database and uploads volume before deploying.
+- [ ] Keep the previous application images tagged and available.
+- [ ] Rollback = redeploy previous images; no database migration reversal is
+      required for this rebranding pass because the schema is unchanged.
+- [ ] If SEO metadata was previously indexed under an upstream domain, deploy
+      redirects/host canonicalization deliberately; do not point Tera at the
+      upstream site.
