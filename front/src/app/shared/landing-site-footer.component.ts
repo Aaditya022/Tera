@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { environment } from '../../environments/environment';
+import { TERA_BRANDING } from './branding';
 
 /** Dark marketing footer shared by landing and features pages. */
 @Component({
