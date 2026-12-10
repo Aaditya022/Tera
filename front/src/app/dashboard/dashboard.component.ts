@@ -394,6 +394,7 @@ import {
   `]
 })
 export class DashboardComponent implements OnInit, OnDestroy {
+  protected readonly TERA = TERA_BRANDING;
   private permissions = inject(PermissionService);
   private api = inject(ApiService);
   private sidebar = viewChild.required(SidebarComponent);
