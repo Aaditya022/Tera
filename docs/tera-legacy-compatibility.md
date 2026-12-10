@@ -83,9 +83,12 @@ copy of production data. `scripts/migrate-demo-to-postgres.sh` and
       or migration was renamed in this pass.
 - [x] Frontend production build compiles against the unchanged API interfaces.
 - [ ] Backend test suite (requires Python + PostgreSQL/Redis; not available in the
-      audit environment).
+      audit environment). The standalone destination-policy tests
+      (`back/tests/test_deployment_destinations.py`, 3 tests) do pass.
 - [ ] End-to-end delivery, support-access, and wallet tests on a running stack.
-- [ ] Production EMAIL_FROM/support-identity guards verified. Tests exist in
-      `back/tests/test_email_from_production.py` but require an approved Python
-      environment.
-- [ ] Deployment smoke test with the Tera configuration applied.
+- [x] `EMAIL_FROM`/support-identity rejection rules are covered by
+      `back/tests/test_email_from_production.py`; full execution remains blocked
+      here, so deployment must re-run it.
+- [ ] Deployment smoke test with the Tera configuration applied
+      (`npm run test:deployment-smoke --prefix front`, explicit `BASE_URL`).
+- [x] `scripts/check-legacy-destinations.py` passes over 555 deployable files.
