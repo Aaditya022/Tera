@@ -63,11 +63,49 @@ Python-capable host before a production rollout.
 - Recovery tightened blank/malformed sender validation and added coverage for
   tenant SMTP overrides. No live mail was sent.
 
+## Phase 3 verification (2026-12-11)
+
+Phase 3 removed the remaining active upstream mail fallback, marketing
+synchronization, redirect targets, and hardcoded sitemap origin, and added a
+regression scanner plus destination-policy tests. Environment: same Windows host;
+no Docker; `uv` Python 3.12.13 was used for standalone Python checks (it lacks the
+backend service dependencies).
+
+| Check | Result |
+| --- | --- |
+| `python scripts/check-legacy-destinations.py` | **Pass**, checked 555 runtime, deployment and smoke-test files |
+| `npm run build -- --configuration production-static` | **Pass**, bundle generation 37.6 s; same pre-existing warnings |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | **Pass**, 21/21 specs |
+| `tsc -p tsconfig.app.json --noEmit` / `tsconfig.spec.json` | **Clean** |
+| `python -m compileall back/app back/tests back/scripts` | **Clean** |
+| `python -m unittest ... test_deployment_destinations.py` | **Pass**, 3 tests |
+| Sitemap publisher, valid origin | 38 URLs, all same-origin; robots sitemap line present |
+| Sitemap publisher, retired origin | Rejected, non-zero exit |
+| Sitemap publisher, unset origin | No sitemap; robots has no sitemap line |
+| `node --check` on new/renamed scripts | **Clean** |
+| Puppeteer about / features / landing-provider-links | **Pass** against the built bundle on loopback |
+| `git diff --check` | **Clean** |
+
+New coverage:
+
+- `back/tests/test_deployment_destinations.py` exercises the retired-host and
+  allowed-destination rules without service dependencies.
+- `back/tests/test_email_from_production.py` now covers the empty default, the
+  all-environment send guard, and tenant override rejection.
+- `front/src/app/users/support-access.spec.ts` covers the hidden action when the
+  mailbox is unset, pre-fill when configured, and generated `mailto:` link.
+- `front/scripts/publish-sitemap.mjs` behavior was verified for valid, retired,
+  and unset origins.
+
+Still blocked: backend `pytest` (missing FastAPI, pydantic-settings,
+email-validator, pytest in the host interpreter), Docker image builds, and
+full-stack E2E/live mail. See the Phase 3 document for the operator checklist.
+
 ## Verification performed
 
 - Full production Angular build, twice (baseline worktree and modified tree).
 - JSON validity for all 10 locales in `front/public/i18n/`.
-- XML validity for `front/public/sitemap.xml`.
+- XML validity for the sitemap template (the Phase 1 snapshot used `front/public/sitemap.xml`).
 - `git diff --check` (no whitespace/conflict markers).
 - Source review confirming no API route, enum value, session marker, translation
   key, migration, auth, payment, or tax code was renamed. See
