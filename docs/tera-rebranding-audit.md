@@ -54,3 +54,24 @@ Additional preserved classes:
   are not Tera branding and are left unchanged.
 - **Demo data:** `Gustazo` fixtures and `POS2`-named infrastructure remain data /
   deployment identifiers.
+
+## Gaps closed in this pass
+
+1. **Static SEO shell** no longer advertises `satisfecho.de` as canonical:
+   `index.html` uses origin-relative fallbacks, `seo.service.ts` derives canonical
+   and OG URLs from `window.location.origin`, and `robots.txt` / `sitemap.xml`
+   carry an explicit `https://your-domain.tld` deployment placeholder.
+2. **Operational links** in About, Dashboard, Pricing, provider auth, footer,
+   Settings docs, invoice OSS notice, and staff login now target
+   `https://github.com/Aaditya022/Tera` (docs use `blob/main`, not upstream
+   `blob/master`).
+3. **Central branding module** `front/src/app/shared/branding.ts` now owns product
+   name, repository, issues, discussions, and documentation URLs.
+4. **Backend display strings:** "Satisfecho Delivery" became "Tera Delivery" in
+   API summaries, validation messages, seed output, and print labels; the enum and
+   routes were not touched.
+5. **Operational identity:** import/seed `User-Agent` URLs, print-agent identity,
+   mail-wallet logo, SMTP/CORS example domains, and generic Puppeteer base URLs no
+   longer point at the original project's infrastructure.
+6. **Agent instructions:** `AGENTS.md` now names the Tera remote and `main` branch
+   policy so future automation does not push to the upstream repository.
