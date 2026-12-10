@@ -1071,7 +1071,7 @@ ModuleRegistry.registerModules([
           </div>
         }
 
-        <!-- Create Satisfecho Delivery Order Modal -->
+        <!-- Create Tera Delivery Order Modal -->
         @if (createDeliveryOpen()) {
           <div class="modal-overlay">
             <div class="modal modal-order-edit" (click)="$event.stopPropagation()" appFocusFirstInput>
