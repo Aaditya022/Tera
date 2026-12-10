@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ApiService, PrintAgent, PrintBridgeStatus } from '../services/api.service';
+import { teraDocUrl } from '../shared/branding';
 
 @Component({
   selector: 'app-print-settings',
