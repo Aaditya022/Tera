@@ -73,3 +73,13 @@ If a future release needs the public `satisfecho_delivery` value renamed:
 Do not perform this rename without a database backup and an integration test on a
 copy of production data. `scripts/migrate-demo-to-postgres.sh` and
 `back/app/schemas.py` reference these contracts as well.
+
+## Compatibility verification checklist
+
+- [x] `grep` confirms no API route, enum value, session marker, translation key,
+      or migration was renamed in this pass.
+- [x] Frontend production build compiles against the unchanged API interfaces.
+- [ ] Backend test suite (requires Python + PostgreSQL/Redis; not available in the
+      audit environment).
+- [ ] End-to-end delivery, support-access, and wallet tests on a running stack.
+- [ ] Deployment smoke test with the Tera configuration applied.
