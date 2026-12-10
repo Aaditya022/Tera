@@ -120,6 +120,7 @@ class Settings(BaseSettings):
     smtp_password: str = Field(default="", validation_alias="SMTP_PASSWORD")
     smtp_use_tls: bool = Field(default=True, validation_alias="SMTP_USE_TLS")
     email_from: str = Field(
+        # Legacy upstream fallback; deployments must set EMAIL_FROM to a sender they control.
         default="noreply@satisfecho.de",
         validation_alias="EMAIL_FROM",
         description="From address when tenant has none; use a domain you control (not example.com).",
@@ -144,7 +145,7 @@ class Settings(BaseSettings):
     public_app_base_url: str = Field(
         default="",
         validation_alias="PUBLIC_APP_BASE_URL",
-        description="e.g. https://satisfecho.de or http://127.0.0.1:4202 — required for password-reset and reservation email links; if empty, POST /password-reset/request returns 503",
+        description="e.g. https://your-domain.tld or http://127.0.0.1:4202 — required for password-reset and reservation email links; if empty, POST /password-reset/request returns 503",
     )
 
     # Product-wide legal URLs when a tenant has not set its own (landing, auth pages).
@@ -210,7 +211,7 @@ class Settings(BaseSettings):
     # OpenAPI docs and spec URLs are correct (e.g. /api/docs, /api/openapi.json).
     root_path: str = Field(default="", validation_alias="ROOT_PATH")
 
-    # Rate limiting (see ROADMAP.md / satisfecho/pos ROADMAP)
+    # Rate limiting (see ROADMAP.md)
     rate_limit_enabled: bool = Field(default=True, validation_alias="RATE_LIMIT_ENABLED")
     rate_limit_redis_url: str = Field(
         default="", validation_alias="RATE_LIMIT_REDIS_URL"
@@ -398,13 +399,13 @@ class Settings(BaseSettings):
         if not parts:
             raise ValueError(
                 "Production requires CORS_ORIGINS to list at least one exact front-end "
-                "origin (e.g. https://satisfecho.de). See docs/0004-deployment.md."
+                "origin (e.g. https://your-domain.tld). See docs/0004-deployment.md."
             )
         if "*" in parts:
             raise ValueError(
                 "Production refuses CORS_ORIGINS containing '*'. Set an explicit "
                 "allowlist of front-end origin(s) (protocol + host + port), e.g. "
-                "https://satisfecho.de. Same-origin public menus do not need a wildcard. "
+                "https://your-domain.tld. Same-origin public menus do not need a wildcard. "
                 "See docs/0004-deployment.md."
             )
         return self

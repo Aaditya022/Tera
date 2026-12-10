@@ -374,7 +374,11 @@ def _ensure_google_class(
         "programName": (program.program_name or "Loyalty")[:60],
         "programLogo": {
             "sourceUri": {
-                "uri": "https://satisfecho.de/favicon.ico",
+                "uri": (
+                    f"{settings.public_app_base_url.rstrip('/')}/favicon.ico"
+                    if settings.public_app_base_url
+                    else "https://raw.githubusercontent.com/Aaditya022/Tera/main/front/public/favicon.ico"
+                ),
             },
             "contentDescription": {
                 "defaultValue": {"language": "en-US", "value": "Logo"},

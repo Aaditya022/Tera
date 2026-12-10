@@ -975,12 +975,12 @@ def _verify_staff_menu_token(table_token: str, token: str) -> bool:
         return False
 
 
-# Public Satisfecho Delivery checkout + track: signed token covers pay and track (24h)
+# Public Tera Delivery checkout + track: signed token covers pay and track (24h)
 PUBLIC_DELIVERY_ORDER_TOKEN_EXPIRY = 86400  # 24 hours
 
 
 def _sign_public_delivery_order_token(order_id: int, tenant_id: int) -> str:
-    """Signed token proving guest ownership of a public Satisfecho Delivery order for pay/track."""
+    """Signed token proving guest ownership of a public Tera Delivery order for pay/track."""
     expiry = int(_time.time()) + PUBLIC_DELIVERY_ORDER_TOKEN_EXPIRY
     payload = f"sd:{order_id}:{tenant_id}:{expiry}"
     sig = hmac.new(
@@ -1074,7 +1074,7 @@ def _resolve_guest_payment_order(
 
 
 def _guest_order_payable_total_cents(session: Session, order: models.Order) -> int:
-    """Line items + delivery fee for Satisfecho Delivery guest checkout totals."""
+    """Line items + delivery fee for Tera Delivery guest checkout totals."""
     items = session.exec(
         select(models.OrderItem).where(models.OrderItem.order_id == order.id)
     ).all()
@@ -1463,7 +1463,7 @@ def create_public_satisfecho_delivery_order(
     session: Session = Depends(get_session),
 ) -> dict:
     """
-    Unauthenticated: create a Satisfecho Delivery order (no table) for guest checkout.
+    Unauthenticated: create a Tera Delivery order (no table) for guest checkout.
     Kitchen is notified only after successful payment (via public_order_token pay endpoints).
     """
     tenant = session.get(models.Tenant, tenant_id)
@@ -3985,7 +3985,7 @@ def list_courier_users(
     current_user: Annotated[models.User, Depends(require_permission(Permission.ORDER_READ))],
     session: Session = Depends(get_session),
 ) -> list[models.UserResponse]:
-    """List courier-role users in the tenant (for Satisfecho Delivery assign)."""
+    """List courier-role users in the tenant (for Tera Delivery assign)."""
     users = session.exec(
         select(models.User).where(
             models.User.tenant_id == current_user.tenant_id,
@@ -4850,7 +4850,7 @@ def update_tenant_settings(
         else:
             tenant.guest_birthday_consent_text = None
 
-    # Satisfecho Delivery fee + coverage
+    # Tera Delivery fee + coverage
     if tenant_update.delivery_fee_cents is not None:
         fee = int(tenant_update.delivery_fee_cents)
         if fee < 0:
@@ -7415,7 +7415,7 @@ def _courier_pickup_context(session: Session, tenant_id: int) -> tuple[str | Non
 
 
 def _courier_order_base_query(tenant_id: int):
-    """Marketplace (integration) or first-party Satisfecho Delivery orders."""
+    """Marketplace (integration) or first-party Tera Delivery orders."""
     return (
         select(models.Order)
         .where(
@@ -14514,7 +14514,7 @@ def create_satisfecho_delivery_order_endpoint(
     current_user: Annotated[models.User, Depends(require_permission(Permission.ORDER_UPDATE_STATUS))],
     session: Session = Depends(get_session),
 ) -> dict:
-    """Staff: create a first-party Satisfecho Delivery order (no table / marketplace)."""
+    """Staff: create a first-party Tera Delivery order (no table / marketplace)."""
     if not body.items:
         raise HTTPException(status_code=400, detail="Order must have at least one item")
     address = (body.delivery_address or "").strip()
@@ -14577,7 +14577,7 @@ def update_order_delivery(
     current_user: Annotated[models.User, Depends(require_permission(Permission.ORDER_UPDATE_STATUS))],
     session: Session = Depends(get_session),
 ) -> dict:
-    """Staff: update delivery metadata on a Satisfecho Delivery order."""
+    """Staff: update delivery metadata on a Tera Delivery order."""
     order = session.exec(
         select(models.Order).where(
             models.Order.id == order_id,
@@ -14589,7 +14589,7 @@ def update_order_delivery(
     if _order_channel_value(order) != models.OrderChannel.satisfecho_delivery.value:
         raise HTTPException(
             status_code=400,
-            detail="Only Satisfecho Delivery orders can update delivery fields via this endpoint",
+            detail="Only Tera Delivery orders can update delivery fields via this endpoint",
         )
 
     updates = body.model_dump(exclude_unset=True)

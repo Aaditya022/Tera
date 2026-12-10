@@ -60,7 +60,7 @@ class OrderChannel(str, Enum):
     """How the order was placed / fulfilled (kitchen + courier distinguish channels)."""
 
     table = "table"  # dine-in (default)
-    satisfecho_delivery = "satisfecho_delivery"  # first-party Satisfecho Delivery
+    satisfecho_delivery = "satisfecho_delivery"  # first-party Tera Delivery
     marketplace = "marketplace"  # third-party (Glovo/Uber); usually paired with delivery_integration_id
 
 
@@ -199,7 +199,7 @@ class Tenant(SQLModel, table=True):
     guest_birthday_marketing_enabled: bool = Field(default=False)
     guest_birthday_consent_text: str | None = Field(default=None)  # GDPR copy when marketing enabled
 
-    # Satisfecho Delivery: flat fee + coverage (postal list and/or radius from lat/lng)
+    # Tera Delivery: flat fee + coverage (postal list and/or radius from lat/lng)
     delivery_fee_cents: int = Field(default=0)
     delivery_radius_meters: int | None = Field(default=None)
     delivery_postal_codes: str | None = Field(
@@ -1274,7 +1274,7 @@ class Order(TenantMixin, table=True):
     )
     external_order_ref: str | None = Field(default=None, max_length=256, index=True)
 
-    # First-party Satisfecho Delivery (no delivery_integration_id); table_id stays null
+    # First-party Tera Delivery (no delivery_integration_id); table_id stays null
     order_channel: OrderChannel = Field(default=OrderChannel.table, max_length=32, index=True)
     delivery_address: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
     customer_phone: str | None = Field(default=None, max_length=40)
@@ -1743,7 +1743,7 @@ class OrderCreate(SQLModel):
 
 
 class SatisfechoDeliveryOrderCreate(SQLModel):
-    """Staff create first-party Satisfecho Delivery order (no table, no marketplace integration)."""
+    """Staff create first-party Tera Delivery order (no table, no marketplace integration)."""
 
     items: list[OrderItemCreate]
     delivery_address: str
@@ -1754,7 +1754,7 @@ class SatisfechoDeliveryOrderCreate(SQLModel):
 
 
 class PublicSatisfechoDeliveryOrderCreate(SQLModel):
-    """Public guest create for Satisfecho Delivery (address + phone required; no courier assign)."""
+    """Public guest create for Tera Delivery (address + phone required; no courier assign)."""
 
     items: list[OrderItemCreate]
     delivery_address: str
@@ -1767,7 +1767,7 @@ class PublicSatisfechoDeliveryOrderCreate(SQLModel):
 
 
 class OrderDeliveryUpdate(SQLModel):
-    """Update delivery metadata on a Satisfecho Delivery order."""
+    """Update delivery metadata on a Tera Delivery order."""
 
     delivery_address: str | None = None
     customer_phone: str | None = None
@@ -1979,7 +1979,7 @@ class TenantUpdate(SQLModel):
     guest_birthday_marketing_enabled: bool | None = None
     guest_birthday_consent_text: str | None = None
 
-    # Satisfecho Delivery fee + coverage
+    # Tera Delivery fee + coverage
     delivery_fee_cents: int | None = None
     delivery_radius_meters: int | None = None
     delivery_postal_codes: str | None = None  # JSON array string or empty to clear
