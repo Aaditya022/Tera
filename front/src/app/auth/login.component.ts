@@ -363,6 +363,7 @@ import { TERA_BRANDING } from '../shared/branding';
   `]
 })
 export class LoginComponent implements OnInit {
+  readonly contactUrl = TERA_BRANDING.issuesUrl;
   private fb = inject(FormBuilder);
   private api = inject(ApiService);
   private router = inject(Router);
