@@ -279,7 +279,7 @@ def run() -> None:
 
         if existing_any is not None:
             if existing_delivery is not None:
-                print("Tenant 1 already has orders (including Satisfecho Delivery). Skipping demo orders seed.")
+                print("Tenant 1 already has orders (including Tera Delivery). Skipping demo orders seed.")
                 return
             products = session.exec(
                 select(Product).where(Product.tenant_id == DEMO_TENANT_ID)
@@ -295,7 +295,7 @@ def run() -> None:
             if n:
                 session.commit()
                 print(
-                    f"Tenant {DEMO_TENANT_ID}: created {n} Satisfecho Delivery demo orders "
+                    f"Tenant {DEMO_TENANT_ID}: created {n} Tera Delivery demo orders "
                     "(table orders already present)."
                 )
             return
@@ -305,7 +305,7 @@ def run() -> None:
             session.commit()
             print(
                 f"Tenant {DEMO_TENANT_ID}: created {n} demo orders "
-                f"(table + Satisfecho Delivery paid/active) for Reports, Orders, and Delivery."
+                f"(table + Tera Delivery paid/active) for Reports, Orders, and Delivery."
             )
         else:
             print("Tenant 1: no tables or products found. Run seed_demo_tables and seed_demo_products first.")
