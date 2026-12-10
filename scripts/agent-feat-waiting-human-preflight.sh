@@ -3,7 +3,7 @@
 # decisions after a single waiting notice was posted on the linked GitHub issue.
 #
 # Usage: agent-feat-waiting-human-preflight.sh [digest_file]
-# Env: POS_REPO_ROOT, AGENT_GH_REPO (default satisfecho/pos)
+# Env: POS_REPO_ROOT, AGENT_GH_REPO (default Aaditya022/Tera)
 #
 # Exit 0 always (non-fatal). Writes G006_* summary lines to digest or stdout.
 
@@ -11,7 +11,7 @@ set -euo pipefail
 
 ROOT="${POS_REPO_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 TASKDIR="${ROOT}/agents2/tasks"
-GH_REPO="${AGENT_GH_REPO:-satisfecho/pos}"
+GH_REPO="${AGENT_GH_REPO:-Aaditya022/Tera}"
 CTX="${1:-}"
 
 G006_FEAT_OK=1

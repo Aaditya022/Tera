@@ -2,8 +2,8 @@
 
 These instructions apply to all work in this repository:
 
-- **Commits**: Do not add `Co-authored-by:`, `Signed-off-by:`, or any Cursor/agent/IDE attribution to commit messages. Do not advertise the agent or tool in commits. To enforce this locally, run `./scripts/install-git-hooks.sh` once (installs a prepare-commit-msg hook that strips such lines). **Always commit completed work**: when you finish a change, feature, or fix that the user asked for, stage and commit the changes so they are not lost. Do not leave the user to ask "was this committed?" - commit as part of doing the needed. **Use SSH for git remote**: keep origin as `git@github.com:satisfecho/pos.git` (not HTTPS) so fetch/push work without prompting. Do not name or copy private key files into tasks or commits.
-- **Branches and production (`development` vs `master`) - essential:** Do routine work on **`development`**, not **`master`**. **Before changing files** (including task markdown under **`agents2/tasks/`**; see **`agents2/TASKS-README.md`**), sync with remote: run **`./scripts/git-sync-development.sh`** or **`git fetch origin`**, ensure you are on **`development`**, then **`git pull --rebase --autostash origin development`** - see **`.cursor/rules/git-development-branch-workflow.mdc`** (*Sync before you change anything*). After committing, **`git pull --rebase`** again on **`development`**, then **`git push origin development`**. Merge **`development` → `master`** and push **`master`** **only** when: (1) the **daily** promote window (agent loop step **009** / **`scripts/promote-development-to-master.sh`**, default ≥24h), (2) a **big production-impacting** change (security, payments, critical bugs, blocking migrations, etc.), or (3) the **GitHub issue** or **user** explicitly requests **urgent / hotfix / production** (label **`production-urgent`** when used). Otherwise **do not** merge to **`master`**. **When the user says to push** (or “you push it”) without asking for production: push **`development`**. Details: **`.cursor/rules/git-development-branch-workflow.mdc`** and **`docs/agent-loop.md`**. Do the full follow-through on sync without asking, within these branch rules.
+- **Commits**: Do not add `Co-authored-by:`, `Signed-off-by:`, or any Cursor/agent/IDE attribution to commit messages. Do not advertise the agent or tool in commits. To enforce this locally, run `./scripts/install-git-hooks.sh` once (installs a prepare-commit-msg hook that strips such lines). **Always commit completed work**: when you finish a change, feature, or fix that the user asked for, stage and commit the changes so they are not lost. Do not leave the user to ask "was this committed?" - commit as part of doing the needed. **Use SSH for git remote**: keep origin as `git@github.com:Aaditya022/Tera.git` (not HTTPS) so fetch/push work without prompting. Do not name or copy private key files into tasks or commits.
+- **Branches:** The Tera repository default branch is **main**. Do routine work on **main**; sync with `git fetch origin main` before changing files. Do not push, merge, or modify remotes unless the user explicitly asks. Upstream (`satisfecho/pos`) automation notes elsewhere in this file belong to the original project; never run them against Tera.
 
 - Do not install anything on the host system. Use containers for any installs.
 - **Tools**: prefer shell commands, do not use Execute_typescript
@@ -93,9 +93,9 @@ See **Reservation tests (Puppeteer)** and **Demo tables** below for more test sc
 
 ## Docker: status, port, and logs
 
-**Compose files:** Local dev = `docker compose -f docker-compose.yml -f docker-compose.dev.yml`. Production (amvara9) = `docker compose -f docker-compose.yml -f docker-compose.prod.yml`. Use the same `-f` list for `ps`, `logs`, `exec`, etc.
+**Compose files:** Local dev = `docker compose -f docker-compose.yml -f docker-compose.dev.yml`. Upstream production (amvara9) = `docker compose -f docker-compose.yml -f docker-compose.prod.yml`. Use the same `-f` list for `ps`, `logs`, `exec`, etc.
 
-**Deploy (amvara9) - migrations:** `scripts/deploy-amvara9.sh` starts only db+redis, runs `python -m app.migrate` then `python -m app.migrate --sync-idempotent` (repair when schema_version was wrong), then starts all services. So the app never serves traffic before migrations. Host access stays in operator docs. Do not copy host names, paths, or SSH steps into task files.
+**Upstream deploy (amvara9) - migrations:** `scripts/deploy-amvara9.sh` starts only db+redis, runs `python -m app.migrate` then `python -m app.migrate --sync-idempotent` (repair when schema_version was wrong), then starts all services. So the app never serves traffic before migrations. Host access stays in operator docs. Do not copy host names, paths, or SSH steps into task files.
 
 When debugging the running app (e.g. frontend not loading a route, API issues):
 
@@ -149,7 +149,7 @@ node scripts/debug-reservations-public.mjs
 
 Optional env: `BASE_URL` (e.g. `http://127.0.0.1:4203`), `TENANT_ID` (default `1`). No credentials needed for the public test.
 
-**Run reservation tests on both localhost and production (satisfecho.de):**
+**Run reservation tests locally (do not target the upstream production site):**
 
 ```bash
 # From repo root: public tests only (default)
@@ -159,10 +159,10 @@ Optional env: `BASE_URL` (e.g. `http://127.0.0.1:4203`), `TENANT_ID` (default `1
 STAFF_TEST=1 ./scripts/run-reservation-tests.sh
 
 # Custom URLs, headless
-BASE_URLS="http://127.0.0.1:4203 http://satisfecho.de" HEADLESS=1 ./scripts/run-reservation-tests.sh
+BASE_URLS="http://127.0.0.1:4203 http://127.0.0.1:4202" HEADLESS=1 ./scripts/run-reservation-tests.sh
 ```
 
-Production (satisfecho.de) requires the front container’s nginx to strip the `/api` prefix when proxying to the backend; see `front/nginx.conf` (`location /api` → `proxy_pass http://pos-back:8020/`).
+When testing a deployed Tera origin, the front container’s nginx must strip the `/api` prefix when proxying to the backend; see `front/nginx.conf` (`location /api` → `proxy_pass http://pos-back:8020/`).
 
 ## Demo tables (seed and test)
 
@@ -188,11 +188,11 @@ Exit 0 means tenant 1 has T01-T10 with the correct seat counts; exit 1 reports m
 
 **Demo products (tenant 1):** Deploy also runs `app.seeds.seed_demo_products`, which seeds a default menu (main courses, beverages) for every tenant missing any of those names - including partial catalogs. Idempotent; does not delete existing products; no images. To run manually: `docker compose exec back python -m app.seeds.seed_demo_products`. **Check:** `docker compose exec back python -m app.seeds.check_demo_products` (exit 0 = tenant 1 has all demo product names).
 
-**Demo orders/reservations/waiting-list reset (tenant 1 only):** Clears orders, reservations, and waiting-list entries for tenant 1, then re-seeds (including a demo courier user when missing, Satisfecho Delivery samples, a small waitlist queue, and demo delivery fee/postal settings when unset). Safe while the stack is up. Local: `docker compose exec back python -m app.seeds.reset_demo_data`. Production wrapper: `./scripts/reset-demo-data-on-server.sh`. Daily host cron on amvara9 is documented in **`docs/0001-ci-cd-amvara9.md`** (section *Daily demo data reset*). **Delivery orders check:** `docker compose exec back python -m app.seeds.check_demo_delivery_orders` (exit 0 = tenant 1 has ≥1 `order_channel=satisfecho_delivery` row). **Delivery settings check:** `docker compose exec back python -m app.seeds.check_demo_delivery_settings` (exit 0 = tenant 1 has fee and/or zone). **Waiting list check:** `docker compose exec back python -m app.seeds.check_demo_waiting_list` (exit 0 = tenant 1 has ≥1 `waiting` and ≥1 `notified` row). **Demo courier:** `docker compose exec back python -m app.seeds.seed_demo_courier_user` (uses `COURIER_EMAIL` / `COURIER_PASSWORD` from the environment; see `config.env.example`). Do not paste those values into task files.
+**Demo orders/reservations/waiting-list reset (tenant 1 only):** Clears orders, reservations, and waiting-list entries for tenant 1, then re-seeds (including a demo courier user when missing, Tera Delivery samples, a small waitlist queue, and demo delivery fee/postal settings when unset). Safe while the stack is up. Local: `docker compose exec back python -m app.seeds.reset_demo_data`. Production wrapper: `./scripts/reset-demo-data-on-server.sh`. Daily host cron on amvara9 is documented in **`docs/0001-ci-cd-amvara9.md`** (section *Daily demo data reset*). **Delivery orders check:** `docker compose exec back python -m app.seeds.check_demo_delivery_orders` (exit 0 = tenant 1 has ≥1 `order_channel=satisfecho_delivery` row). **Delivery settings check:** `docker compose exec back python -m app.seeds.check_demo_delivery_settings` (exit 0 = tenant 1 has fee and/or zone). **Waiting list check:** `docker compose exec back python -m app.seeds.check_demo_waiting_list` (exit 0 = tenant 1 has ≥1 `waiting` and ≥1 `notified` row). **Demo courier:** `docker compose exec back python -m app.seeds.seed_demo_courier_user` (uses `COURIER_EMAIL` / `COURIER_PASSWORD` from the environment; see `config.env.example`). Do not paste those values into task files.
 
-**Puppeteer test (demo data):** Verifies tenant 1 has ≥10 tables and ≥10 products and /book/1 loads. Run with tenant 1 credentials: `BASE_URL=http://satisfecho.de LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-demo-data.mjs` (or `npm run test:demo-data` from front/). Runs headless by default; use `HEADLESS=0` to show the browser.
+**Puppeteer test (demo data):** Verifies tenant 1 has ≥10 tables and ≥10 products and /book/1 loads. Run with tenant 1 credentials: `BASE_URL=http://127.0.0.1:4202 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-demo-data.mjs` (or `npm run test:demo-data` from front/). Runs headless by default; use `HEADLESS=0` to show the browser.
 
-**Puppeteer test (catalog + images):** `front/scripts/test-catalog.mjs` logs in, opens /catalog, and reports total cards, how many have loaded images vs placeholders. Compare dev vs amvara9: `BASE_URL=http://127.0.0.1:4202 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-catalog.mjs` and same with `BASE_URL=http://satisfecho.de`. Catalog data (ProductCatalog, ProviderProduct, images) comes from wine/beer/pizza import seeds, not from deploy; amvara9 has no catalog unless those imports are run on the server.
+**Puppeteer test (catalog + images):** `front/scripts/test-catalog.mjs` logs in, opens /catalog, and reports total cards, how many have loaded images vs placeholders. Compare local and deployed Tera environments: `BASE_URL=http://127.0.0.1:4202 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-catalog.mjs` (use your Tera origin for the deployed environment). Catalog data (ProductCatalog, ProviderProduct, images) comes from wine/beer/pizza import seeds, not from deploy; amvara9 has no catalog unless those imports are run on the server.
 
 ## Development conventions
 
@@ -209,7 +209,7 @@ Exit 0 means tenant 1 has T01-T10 with the correct seat counts; exit 1 reports m
 - **Health check:** http://localhost:8020/health
 - **Public booking:** http://localhost:4202/{public_slug}/book (or `/book/{tenantId}`, e.g. `/book/1`)
 - **Public waiting list:** http://localhost:4202/waitlist/{tenantId}
-- **Public Satisfecho Delivery:** http://localhost:4202/delivery/{tenantId}
+- **Public Tera Delivery:** http://localhost:4202/delivery/{tenantId}
 - **Public features (marketing):** http://localhost:4202/features - no login
 - **Courier portal:** http://localhost:4202/courier (login `/courier/login`; seed env `COURIER_EMAIL` / `COURIER_PASSWORD`, see Courier portal above)
 - **End-user customer portal:** http://localhost:4202/customer (register `/customer/register`, login `/customer/login`, verify `/customer/verify-email`) - separate from staff `/customers` Factura CRM
