@@ -117,7 +117,7 @@ import { TERA_BRANDING } from '../shared/branding';
               </div>
               <p class="pricing-card__trial">{{ 'PRICING_PAGE.SELFHOST_LICENSE' | translate }}</p>
               <a
-                href="https://github.com/satisfecho/pos/"
+                [href]="TERA.repoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="pricing-btn pricing-btn--ghost"
@@ -139,7 +139,7 @@ import { TERA_BRANDING } from '../shared/branding';
               <p class="pricing-support__note">{{ 'PRICING_PAGE.SUPPORT_NOTE' | translate }}</p>
             </div>
             <a
-              href="https://github.com/satisfecho/pos/discussions"
+              [href]="TERA.discussionsUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="pricing-btn pricing-btn--ghost pricing-support__cta"
