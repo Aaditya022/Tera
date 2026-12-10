@@ -423,7 +423,7 @@ def create_satisfecho_delivery_order(
     delivery_fee_cents: int | None = None,
 ) -> tuple[models.Order | None, dict]:
     """
-    Create a first-party Satisfecho Delivery order (no marketplace integration, no table).
+    Create a first-party Tera Delivery order (no marketplace integration, no table).
     lines: [{"product_id": int, "quantity": int, "notes": str|None}].
 
     When notify_kitchen is False (public checkout before pay), skip WS publish and
