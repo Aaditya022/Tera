@@ -132,19 +132,23 @@ for the full matrix, retained identifiers, and operator remediation steps.
 | Breaking persisted delivery orders by renaming the enum | Enum, routes, session marker, and migration history untouched |
 | Breaking tenant login or support access | Support access is now configuration-driven (`SUPPORT_EMAIL`); production rejects upstream support identities and hides the action when unset |
 | Misrepresenting authorship or legal promises | Attribution, LICENSE, and history preserved; legal translations rewritten as operator-neutral Tera copy |
-| Fabricated production URLs | No Tera domain invented; placeholder documented in robots/sitemap and deployment checklist |
-| SEO regression | Origin-relative canonical/OG fallbacks; runtime service still sets absolute URLs in the browser |
-| Frontend regression | Production Angular build and 18/18 Jasmine specs pass after Phase 2 |
+| Fabricated production URLs | No Tera domain invented; sitemap/robots publish only from a validated non-retired origin |
+| SEO regression | Origin-relative canonical/OG fallbacks; runtime service sets absolute URLs; sitemap routes preserved by template |
+| Retired destination reintroduced | `scripts/check-legacy-destinations.py` scans 555 deployable files; archived tools must carry the guard |
+| Frontend regression | Production Angular build and 21/21 Jasmine specs pass after Phase 3 |
 | Backend regression | No business logic or schema changed; backend tests not executable in this environment (documented in the test report) |
 
 ## Unresolved items
 
 - A verified Tera production domain and sender mailbox do not exist yet;
-  `PUBLIC_APP_BASE_URL`, `EMAIL_FROM`, `SUPPORT_EMAIL`, `CORS_ORIGINS`,
-  robots/sitemap origins, and legal URLs must be configured per deployment.
+  `PUBLIC_APP_BASE_URL`, `EMAIL_FROM`, `SUPPORT_EMAIL`, `CORS_ORIGINS`, and legal
+  URLs must be configured per deployment. Unset mail and sitemap settings disable
+  those outputs rather than falling back upstream.
 - Existing historical database users for an upstream support mailbox are not
-  removed automatically. Operators should review or rotate them after configuring
-  their own `SUPPORT_EMAIL`; the frontend no longer treats them specially.
+  removed automatically. Operators should review, rotate, or disable them after
+  configuring their own `SUPPORT_EMAIL`; the frontend no longer treats them
+  specially. A read-only review query is in the Phase 3 document.
 - Upstream-operated files (`docs/0001-ci-cd-amvara9.md`, `docs/0026-*`, deploy
-  scripts, marketing automation) remain as historical/upstream tooling and must
-  not be run against Tera infrastructure.
+  scripts, marketing automation) remain as historical/upstream tooling, are
+  archived behind `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1`, and must not be run against
+  Tera infrastructure. `front/sites/**` is inert and no longer served.
