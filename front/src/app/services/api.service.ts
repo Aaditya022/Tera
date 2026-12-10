@@ -1643,7 +1643,7 @@ export interface Order {
   can_request_hub_fulfillment?: boolean;
 }
 
-/** Staff create first-party Satisfecho Delivery order (no table). */
+/** Staff create first-party Tera Delivery order (no table). */
 export interface SatisfechoDeliveryOrderCreate {
   items: OrderItemCreate[];
   delivery_address: string;
