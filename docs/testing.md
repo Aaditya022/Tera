@@ -282,7 +282,7 @@ Smoke test for the dashboard "What's new" tile, the staff sidebar version contro
 
 ```bash
 npm run test:changelog --prefix front
-# Or: LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-changelog.mjs
+# Or: LOGIN_EMAIL=owner@your-domain.tld LOGIN_PASSWORD=secret node front/scripts/test-changelog.mjs
 # Headless: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 npm run test:changelog --prefix front
 ```
 
