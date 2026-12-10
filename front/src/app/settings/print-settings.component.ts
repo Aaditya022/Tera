@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ApiService, PrintAgent, PrintBridgeStatus } from '../services/api.service';
+import { teraDocUrl } from '../shared/branding';
 
 @Component({
   selector: 'app-print-settings',
@@ -108,7 +109,7 @@ import { ApiService, PrintAgent, PrintBridgeStatus } from '../services/api.servi
       <p class="hint docs">
         <a
           class="docs-link"
-          href="https://github.com/satisfecho/pos/blob/master/docs/0070-hardware-printing.md"
+          [href]="printingDocsUrl"
           target="_blank"
           rel="noopener noreferrer"
           data-testid="settings-printing-docs-link"
@@ -200,6 +201,7 @@ import { ApiService, PrintAgent, PrintBridgeStatus } from '../services/api.servi
   ],
 })
 export class PrintSettingsComponent implements OnInit {
+  readonly printingDocsUrl = teraDocUrl('0070-hardware-printing.md');
   private readonly api = inject(ApiService);
 
   readonly loading = signal(false);

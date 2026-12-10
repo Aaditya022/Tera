@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { teraDocUrl } from '../shared/branding';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -18,7 +19,7 @@ import { ApiService, LoyaltyMembership, LoyaltyProgram } from '../services/api.s
       <p class="hint docs">
         <a
           class="docs-link"
-          href="https://github.com/satisfecho/pos/blob/master/docs/0066-club-loyalty.md"
+          [href]="loyaltyDocsUrl"
           target="_blank"
           rel="noopener noreferrer"
           data-testid="settings-loyalty-docs-link"
@@ -600,6 +601,7 @@ import { ApiService, LoyaltyMembership, LoyaltyProgram } from '../services/api.s
   ],
 })
 export class LoyaltySettingsComponent implements OnInit {
+  readonly loyaltyDocsUrl = teraDocUrl('0066-club-loyalty.md');
   private api = inject(ApiService);
   private translate = inject(TranslateService);
 

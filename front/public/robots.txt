@@ -1,4 +1,5 @@
-# Satisfecho public site — https://satisfecho.de
+# Tera public site
+# Replace https://your-domain.tld below with the deployment origin (PUBLIC_APP_BASE_URL).
 User-agent: *
 Allow: /
 Allow: /features
@@ -41,4 +42,4 @@ Disallow: /provider/
 Disallow: /courier/
 Disallow: /platform/
 
-Sitemap: https://satisfecho.de/sitemap.xml
+Sitemap: https://your-domain.tld/sitemap.xml

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SidebarComponent } from '../shared/sidebar.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { TERA_BRANDING } from '../shared/branding';
 import { PermissionService } from '../services/permission.service';
 import {
   ApiService,
@@ -218,10 +219,10 @@ import {
           <p class="help-desc">{{ 'DASHBOARD.HELP_DESC' | translate }}</p>
           <p class="help-invite">{{ 'DASHBOARD.HELP_INVITE' | translate }}</p>
           <div class="help-links">
-            <a href="https://github.com/satisfecho/pos/issues" target="_blank" rel="noopener noreferrer" class="help-link">
+            <a [href]="TERA.issuesUrl" target="_blank" rel="noopener noreferrer" class="help-link">
               {{ 'DASHBOARD.HELP_ISSUES' | translate }}
             </a>
-            <a href="https://github.com/satisfecho/pos/discussions" target="_blank" rel="noopener noreferrer" class="help-link">
+            <a [href]="TERA.discussionsUrl" target="_blank" rel="noopener noreferrer" class="help-link">
               {{ 'DASHBOARD.HELP_DISCUSSIONS' | translate }}
             </a>
           </div>
@@ -393,6 +394,7 @@ import {
   `]
 })
 export class DashboardComponent implements OnInit, OnDestroy {
+  protected readonly TERA = TERA_BRANDING;
   private permissions = inject(PermissionService);
   private api = inject(ApiService);
   private sidebar = viewChild.required(SidebarComponent);

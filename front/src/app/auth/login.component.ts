@@ -7,6 +7,7 @@ import { ApiService, type TenantSummary } from '../services/api.service';
 import { ApiErrorMessageService } from '../services/api-error-message.service';
 import { LanguagePickerComponent } from '../shared/language-picker.component';
 import { LegalLinksComponent } from '../shared/legal-links.component';
+import { TERA_BRANDING } from '../shared/branding';
 
 @Component({
   selector: 'app-login',
@@ -127,7 +128,7 @@ import { LegalLinksComponent } from '../shared/legal-links.component';
           <span class="auth-foot-sep" aria-hidden="true">·</span>
           <a routerLink="/provider/register" data-testid="login-provider-register">{{ 'LANDING.REGISTER_AS_PROVIDER' | translate }}</a>
           <span class="auth-foot-sep" aria-hidden="true">·</span>
-          <a href="mailto:support@satisfecho.de" data-testid="login-contact-us">{{ 'LANDING.CONTACT_US' | translate }}</a>
+          <a [href]="contactUrl" target="_blank" rel="noopener noreferrer" data-testid="login-contact-us">{{ 'LANDING.CONTACT_US' | translate }}</a>
           @if (legalTermsUrl() || legalPrivacyUrl()) {
             <span class="auth-foot-sep" aria-hidden="true">·</span>
             <app-legal-links [inline]="true" [termsUrl]="legalTermsUrl()" [privacyUrl]="legalPrivacyUrl()" />
@@ -362,6 +363,7 @@ import { LegalLinksComponent } from '../shared/legal-links.component';
   `]
 })
 export class LoginComponent implements OnInit {
+  readonly contactUrl = TERA_BRANDING.issuesUrl;
   private fb = inject(FormBuilder);
   private api = inject(ApiService);
   private router = inject(Router);

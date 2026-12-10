@@ -43,7 +43,7 @@ const CHROME_PATH =
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const EXPECTED_HREF =
-  'https://github.com/satisfecho/pos/blob/master/docs/0070-hardware-printing.md';
+  'https://github.com/Aaditya022/Tera/blob/main/docs/0070-hardware-printing.md';
 
 async function main() {
   let baseUrl = process.env.BASE_URL;

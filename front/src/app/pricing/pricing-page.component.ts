@@ -5,6 +5,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ApiService, type SaasPlanTier, type SaasSubscription } from '../services/api.service';
 import { LanguagePickerComponent } from '../shared/language-picker.component';
 import { LandingSiteFooterComponent } from '../shared/landing-site-footer.component';
+import { TERA_BRANDING } from '../shared/branding';
 
 @Component({
   selector: 'app-pricing-page',
@@ -116,7 +117,7 @@ import { LandingSiteFooterComponent } from '../shared/landing-site-footer.compon
               </div>
               <p class="pricing-card__trial">{{ 'PRICING_PAGE.SELFHOST_LICENSE' | translate }}</p>
               <a
-                href="https://github.com/satisfecho/pos/"
+                [href]="TERA.repoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="pricing-btn pricing-btn--ghost"
@@ -138,7 +139,7 @@ import { LandingSiteFooterComponent } from '../shared/landing-site-footer.compon
               <p class="pricing-support__note">{{ 'PRICING_PAGE.SUPPORT_NOTE' | translate }}</p>
             </div>
             <a
-              href="https://github.com/satisfecho/pos/discussions"
+              [href]="TERA.discussionsUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="pricing-btn pricing-btn--ghost pricing-support__cta"
@@ -501,6 +502,7 @@ import { LandingSiteFooterComponent } from '../shared/landing-site-footer.compon
   ],
 })
 export class PricingPageComponent implements OnInit {
+  protected readonly TERA = TERA_BRANDING;
   private api = inject(ApiService);
 
   loading = signal(true);

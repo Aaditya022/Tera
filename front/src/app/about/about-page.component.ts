@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { LanguagePickerComponent } from '../shared/language-picker.component';
 import { LandingSiteFooterComponent } from '../shared/landing-site-footer.component';
+import { TERA_BRANDING } from '../shared/branding';
 
 @Component({
   selector: 'app-about-page',
@@ -70,7 +71,7 @@ import { LandingSiteFooterComponent } from '../shared/landing-site-footer.compon
           <p class="about-section__body">
             {{ 'ABOUT_PAGE.CONTACT_BODY' | translate }}
             <a
-              href="https://github.com/satisfecho/pos/discussions"
+              [href]="TERA.discussionsUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="about-section__link"
@@ -275,4 +276,6 @@ import { LandingSiteFooterComponent } from '../shared/landing-site-footer.compon
     `,
   ],
 })
-export class AboutPageComponent {}
+export class AboutPageComponent {
+  protected readonly TERA = TERA_BRANDING;
+}

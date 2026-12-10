@@ -2,6 +2,7 @@ import { Component, inject, signal, computed, OnInit, OnDestroy } from '@angular
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { environment } from '../../environments/environment';
+import { TERA_BRANDING } from '../shared/branding';
 import {
   ApiService,
   Order,
@@ -1070,7 +1071,7 @@ ModuleRegistry.registerModules([
           </div>
         }
 
-        <!-- Create Satisfecho Delivery Order Modal -->
+        <!-- Create Tera Delivery Order Modal -->
         @if (createDeliveryOpen()) {
           <div class="modal-overlay">
             <div class="modal modal-order-edit" (click)="$event.stopPropagation()" appFocusFirstInput>
@@ -1141,7 +1142,7 @@ ModuleRegistry.registerModules([
           </div>
         }
 
-        <!-- Edit Satisfecho Delivery metadata Modal -->
+        <!-- Edit Tera Delivery metadata Modal -->
         @if (editDeliveryOrder(); as dOrder) {
           <div class="modal-overlay">
             <div class="modal modal-order-edit" (click)="$event.stopPropagation()" appFocusFirstInput>
@@ -2656,7 +2657,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
   showRemovedItems = false;
   viewMode = signal<'active' | 'not_paid' | 'history' | 'delivery'>('active');
 
-  /** Satisfecho Delivery create / edit forms */
+  /** Tera Delivery create / edit forms */
   createDeliveryOpen = signal(false);
   editDeliveryOrder = signal<Order | null>(null);
   creatingDelivery = signal(false);
@@ -2795,7 +2796,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
     if (tid != null) list = list.filter(o => o.table_id === tid);
     return list;
   });
-  /** Satisfecho Delivery + marketplace delivery orders (Delivery tab). */
+  /** Tera Delivery + marketplace delivery orders (Delivery tab). */
   deliveryOrders = computed(() => {
     return this.orders().filter(o => this.isDeliveryChannel(o));
   });
@@ -4254,7 +4255,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
 
   private getInvoiceOssLine(): string {
     const prefix = this.translate.instant('ORDERS.INVOICE_OSS_PREFIX');
-    const repoUrl = 'https://github.com/satisfecho/pos';
+    const repoUrl = TERA_BRANDING.repoUrl;
     const version = environment.version || '0.0.0';
     const commit = environment.commitHash || '';
     return `${this.escapeHtml(prefix)} · ${this.escapeHtml(repoUrl)} · v${this.escapeHtml(version)}${commit ? ` (${this.escapeHtml(commit)})` : ''}`;

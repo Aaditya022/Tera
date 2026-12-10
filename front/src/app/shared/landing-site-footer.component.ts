@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { environment } from '../../environments/environment';
+import { TERA_BRANDING } from './branding';
 
 /** Dark marketing footer shared by landing and features pages. */
 @Component({
@@ -40,7 +41,7 @@ import { environment } from '../../environments/environment';
             <a routerLink="/about" data-testid="landing-about">{{ 'LANDING.NAV_ABOUT' | translate }}</a>
             <a routerLink="/manual-usuario" data-testid="landing-user-manual">{{ 'LANDING.USER_MANUAL' | translate }}</a>
             <a
-              href="https://github.com/satisfecho/pos/discussions"
+              [href]="TERA.discussionsUrl"
               target="_blank"
               rel="noopener noreferrer"
               data-testid="landing-contact-us"
@@ -57,7 +58,7 @@ import { environment } from '../../environments/environment';
             >{{ version || '0.0.0' }} <span class="landing-commit">{{ commitHash || '' }}</span></span
           >
           <a
-            href="https://github.com/satisfecho/pos/"
+            [href]="TERA.repoUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="landing-version-github"
@@ -271,6 +272,7 @@ import { environment } from '../../environments/environment';
   `],
 })
 export class LandingSiteFooterComponent {
+  protected readonly TERA = TERA_BRANDING;
   readonly version = environment.version;
   readonly commitHash = environment.commitHash;
 }

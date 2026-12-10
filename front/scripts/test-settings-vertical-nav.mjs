@@ -165,7 +165,7 @@ try {
   });
   console.log('delivery', deliveryOk);
   if (!deliveryOk.hasSection || !deliveryOk.hasFee || !deliveryOk.hasIntegrations) {
-    console.error('FAIL: Delivery section missing Satisfecho fields or marketplace block');
+    console.error('FAIL: Delivery section missing Tera Delivery fields or marketplace block');
     failed = true;
   }
 

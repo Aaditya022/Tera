@@ -5,6 +5,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ApiService } from '../services/api.service';
 import { ApiErrorMessageService } from '../services/api-error-message.service';
 import { LegalLinksComponent } from '../shared/legal-links.component';
+import { TERA_BRANDING } from '../shared/branding';
 
 @Component({
   selector: 'app-provider-login',
@@ -67,7 +68,7 @@ import { LegalLinksComponent } from '../shared/legal-links.component';
           <a routerLink="/login">{{ 'PROVIDER_AUTH.BACK_STAFF_LOGIN' | translate }}</a>
           <span class="auth-foot-sep" aria-hidden="true">·</span>
           <a
-            href="https://github.com/satisfecho/pos/discussions"
+            [href]="TERA.discussionsUrl"
             target="_blank"
             rel="noopener noreferrer"
           >{{ 'LANDING.CONTACT_US' | translate }}</a>
@@ -162,6 +163,7 @@ import { LegalLinksComponent } from '../shared/legal-links.component';
   `]
 })
 export class ProviderLoginComponent implements OnInit {
+  protected readonly TERA = TERA_BRANDING;
   private fb = inject(FormBuilder);
   private api = inject(ApiService);
   private router = inject(Router);

@@ -7,7 +7,7 @@
  *   BASE_URL=http://127.0.0.1:4202 node front/scripts/test-landing-provider-links.mjs
  *
  * Env:
- *   BASE_URL   App URL (default: auto-detect port 4203, 4202, 4200 or http://satisfecho.de)
+ *   BASE_URL   App URL (default: auto-detect port 4203, 4202, 4200 or set BASE_URL)
  *   HEADLESS       Default headless; set 0, false, or no for a visible browser.
  */
 
@@ -35,7 +35,7 @@ async function main() {
         }
       } catch (_) {}
     }
-    baseUrl = baseUrl || 'http://satisfecho.de';
+    baseUrl = baseUrl || 'http://127.0.0.1:4202';
   }
 
   const headless = isHeadless();
@@ -112,7 +112,7 @@ async function main() {
       const el = document.querySelector('[data-testid="landing-contact-us"]');
       return el ? el.getAttribute('href') || '' : '';
     });
-    const expectedDiscussions = 'https://github.com/satisfecho/pos/discussions';
+    const expectedDiscussions = 'https://github.com/Aaditya022/Tera/discussions';
     if (contactHref !== expectedDiscussions) {
       console.log('   FAIL: Contact link href expected', expectedDiscussions, 'got:', contactHref);
       await browser.close();

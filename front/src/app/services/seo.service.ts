@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
+import { TERA_BRANDING } from '../shared/branding';
 
 export interface SeoPageConfig {
   title: string;
@@ -12,7 +13,7 @@ export interface SeoPageConfig {
   noindex?: boolean;
 }
 
-const BRAND = 'Tera';
+const BRAND = TERA_BRANDING.productName;
 const DEFAULT_DESCRIPTION =
   'Open-source restaurant platform — QR menus, ordering, reservations, payments, kitchen & bar displays, shifts, inventory, and reports.';
 const OG_IMAGE_PATH = '/og-image.png';
@@ -120,13 +121,12 @@ export class SeoService {
 
   /** Public /features/:slug detail pages (fixed English meta for crawlers). */
   applyFeatureDetail(path: string, title: string, description: string): void {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://satisfecho.de';
-    this.applyTags({ title, description, path }, origin);
+    this.applyTags({ title, description, path }, this.runtimeOrigin());
   }
 
   applyForUrl(rawUrl: string): void {
     const path = this.normalizePath(rawUrl);
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://satisfecho.de';
+    const origin = this.runtimeOrigin();
 
     if (this.isNoindexPath(path)) {
       this.applyTags({
@@ -180,10 +180,7 @@ export class SeoService {
   }
 
   private setOgBasics(opts: { title: string; description: string; url: string }): void {
-    const image = this.absoluteUrl(
-      typeof window !== 'undefined' ? window.location.origin : 'https://satisfecho.de',
-      OG_IMAGE_PATH,
-    );
+    const image = this.absoluteUrl(this.runtimeOrigin(), OG_IMAGE_PATH);
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: BRAND });
     this.meta.updateTag({ property: 'og:title', content: opts.title });
@@ -209,9 +206,13 @@ export class SeoService {
 
   private absoluteUrl(origin: string, path: string): string {
     if (!path || path === '/') {
-      return `${origin}/`;
+      return origin ? `${origin}/` : '/';
     }
     return `${origin}${path.startsWith('/') ? path : `/${path}`}`;
+  }
+
+  private runtimeOrigin(): string {
+    return typeof window !== 'undefined' ? window.location.origin : '';
   }
 
   private normalizePath(rawUrl: string): string {
