@@ -399,13 +399,13 @@ class Settings(BaseSettings):
         if not parts:
             raise ValueError(
                 "Production requires CORS_ORIGINS to list at least one exact front-end "
-                "origin (e.g. https://satisfecho.de). See docs/0004-deployment.md."
+                "origin (e.g. https://your-domain.tld). See docs/0004-deployment.md."
             )
         if "*" in parts:
             raise ValueError(
                 "Production refuses CORS_ORIGINS containing '*'. Set an explicit "
                 "allowlist of front-end origin(s) (protocol + host + port), e.g. "
-                "https://satisfecho.de. Same-origin public menus do not need a wildcard. "
+                "https://your-domain.tld. Same-origin public menus do not need a wildcard. "
                 "See docs/0004-deployment.md."
             )
         return self
