@@ -1674,7 +1674,7 @@ export interface SatisfechoDeliveryOrderResponse {
   created_at?: string | null;
 }
 
-/** Public guest Satisfecho Delivery create (no auth). */
+/** Public guest Tera Delivery create (no auth). */
 export interface PublicSatisfechoDeliveryOrderCreate {
   items: OrderItemCreate[];
   delivery_address: string;
