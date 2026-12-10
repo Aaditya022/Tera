@@ -64,3 +64,16 @@ flow was removed from:
 archived behind `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1`, are documented as
 upstream-only, and are excluded from normal builds. The development-only host
 port 80 mapping for marketing slugs was removed as well.
+
+## SEO sitemap generated from configuration
+
+- `front/public/sitemap.xml` was removed from the tracked public assets.
+- `front/scripts/sitemap.template.xml` holds the route list with a
+  `https://your-domain.tld` placeholder.
+- `front/scripts/publish-sitemap.mjs` validates `PUBLIC_APP_BASE_URL` and writes
+  `sitemap.xml` plus the `Sitemap:` line in the built `robots.txt` only when a
+  valid, non-retired origin is configured. Without the variable, no sitemap is
+  published and robots.txt advertises none.
+- The production Docker build (`front/Dockerfile.prod`) and Zerops build invoke
+  the publisher after `ng build`. Operators can run
+  `npm run sitemap:publish --prefix front`.
