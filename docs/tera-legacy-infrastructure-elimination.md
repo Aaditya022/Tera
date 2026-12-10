@@ -155,3 +155,11 @@ sessions are not revoked by configuration changes.
 Blocked in this environment: backend `pytest` (host interpreter lacks FastAPI,
 pydantic-settings, email-validator, pytest), Docker builds, and full-stack E2E
 (no running stack). See the test report for residual risk.
+
+## Rollback
+
+The changes are configuration and code only; no schema migration was introduced.
+Rollback is a redeploy of the previous images plus the previous environment file.
+The archived scripts remain disabled by default, so a rollback does not restart
+upstream synchronization by itself. Re-enabling any archived tool requires
+`ALLOW_ARCHIVED_UPSTREAM_TOOLS=1` and operator review.
