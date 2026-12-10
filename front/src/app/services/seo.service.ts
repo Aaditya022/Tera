@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
+import { TERA_BRANDING } from '../shared/branding';
 
 export interface SeoPageConfig {
   title: string;
@@ -12,7 +13,7 @@ export interface SeoPageConfig {
   noindex?: boolean;
 }
 
-const BRAND = 'Tera';
+const BRAND = TERA_BRANDING.productName;
 const DEFAULT_DESCRIPTION =
   'Open-source restaurant platform — QR menus, ordering, reservations, payments, kitchen & bar displays, shifts, inventory, and reports.';
 const OG_IMAGE_PATH = '/og-image.png';
