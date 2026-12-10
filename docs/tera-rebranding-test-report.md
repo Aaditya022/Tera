@@ -28,3 +28,19 @@ Output location after changes: `front/dist/front`. Initial bundle 452.74 kB raw 
 
 Baseline and after builds produce the same warning set, so no regression was
 introduced by the rebranding edits.
+
+## Verification performed
+
+- Full production Angular build, twice (baseline worktree and modified tree).
+- JSON validity for all 10 locales in `front/public/i18n/`.
+- XML validity for `front/public/sitemap.xml`.
+- `git diff --check` (no whitespace/conflict markers).
+- Source review confirming no API route, enum value, session marker, translation
+  key, migration, auth, payment, or tax code was renamed. See
+  [`tera-legacy-compatibility.md`](tera-legacy-compatibility.md).
+- Repository-wide case-insensitive scan for legacy terms, recorded in
+  [`tera-rebranding-inventory.tsv`](tera-rebranding-inventory.tsv) (1,110
+  reference rows, all classified; 2 flagged for deployment configuration).
+- Test-script expectations updated where they assert repository/documentation URLs
+  (`test-landing-provider-links.mjs`, `test-settings-loyalty-docs.mjs`,
+  `test-settings-printing-docs.mjs`) so assertions match the new Tera links.
