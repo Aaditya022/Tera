@@ -869,7 +869,7 @@ From repo root: `npm run <script> --prefix front`. From `front/`: `npm run <scri
 | `test:staff-delivery` | `scripts/test-staff-delivery.mjs` (staff `/staff/orders`: create Tera Delivery + edit address/phone; inherited display assertion needs updating; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
 | `test:api-docs` | `scripts/test-api-docs.mjs` (Swagger `/api/docs` + OpenAPI; no login) |
 | `test:websocket` | `scripts/test-websocket.mjs` (post-login WS on `/orders`; needs ws-bridge + `LOGIN_*` / `DEMO_LOGIN_*`) |
-| `test:amvara9-smoke` | `scripts/test-amvara9-smoke.mjs` (preserved upstream smoke; **default `BASE_URL=https://www.satisfecho.de`** - not a Tera deployment check, set `BASE_URL` explicitly) |
+| `test:deployment-smoke` | `scripts/test-deployment-smoke.mjs` (loopback default; API health + landing + login + book; set `BASE_URL` to an origin you operate) |
 | `test:menu-logo` | `scripts/test-menu-logo.mjs` (customer `/menu/:token` shows restaurant logo; needs `LOGIN_*` or `TABLE_TOKEN`) |
 | `test:settings-contact-tax` | `scripts/test-settings-contact-tax-dropdown.mjs` (Settings → Taxes default tax IVA options + save persistence; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
 | `test:staff-menu-link` | `scripts/test-staff-menu-link-puppeteer.mjs` (staff Open menu → place order without PIN modal; needs open order + `LOGIN_*`) |
