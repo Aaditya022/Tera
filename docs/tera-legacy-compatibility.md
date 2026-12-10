@@ -22,7 +22,7 @@ automation; this pass does not do so.
 | `POS2` network/volume/container names | compose files, deploy scripts, docs | Infrastructure addresses; changing them breaks existing deployments and volumes |
 | `Gustazo` demo fixtures | i18n/demo content/seeds | Demo tenant content is data, not product branding |
 | `SUPPORT_EMAIL` (optional deployment setting) | support-access workflow | Replaced the hardcoded upstream identity in Phase 2. Unset hides the owner/admin support action; existing DB users are untouched |
-| `noreply@satisfecho.de` (`EMAIL_FROM` fallback) | backend settings, `config.env.example`, tests | Retained only for local dev/tests. Production rejects it at startup when SMTP is configured and blocks it at send time |
+| `noreply@satisfecho.de` (retired sender) | rejection denylist and security tests only | No longer a default or fallback. `EMAIL_FROM` defaults to empty; startup and send-time guards reject this address in every environment |
 | `satisfecho-delivery` feature demo route | Angular route/feature data | Compatibility with existing links/tests |
 
 ## Legal, historical, and attribution content (preserve)
