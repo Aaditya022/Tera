@@ -1,7 +1,11 @@
 # Tera Documentation
 
 Tera is based on Satisfecho POS. See [the rebrand change log](tera-rebrand.md)
-for verification and preserved upstream, legal, and compatibility references.
+and the 2026-12 completion set: [audit](tera-rebranding-audit.md),
+[changes](tera-rebranding-changes.md), [legacy compatibility](tera-legacy-compatibility.md),
+[test report](tera-rebranding-test-report.md), and
+[deployment checklist](tera-rebranding-deployment-checklist.md). The machine-readable
+ledger is [tera-rebranding-inventory.tsv](tera-rebranding-inventory.tsv).
 
 This folder contains deployment guides, feature documentation, implementation plans, and reference notes. The main [README.md](../README.md) and [ROADMAP.md](../ROADMAP.md) in the repo root link to specific docs below.
 
@@ -16,6 +20,7 @@ This folder contains deployment guides, feature documentation, implementation pl
 | Try Tera and record the demo | [tera-demo.md](tera-demo.md) |
 | Review the Tera release and bootstrap procedure | [tera-release.md](tera-release.md) |
 | Review branding corrections and preserved identifiers | [tera-branding-audit.md](tera-branding-audit.md) |
+| Review the 2026-12 rebrand completion, compatibility, tests, and deploy steps | [tera-rebranding-audit.md](tera-rebranding-audit.md), [tera-rebranding-changes.md](tera-rebranding-changes.md), [tera-legacy-compatibility.md](tera-legacy-compatibility.md), [tera-rebranding-test-report.md](tera-rebranding-test-report.md), [tera-rebranding-deployment-checklist.md](tera-rebranding-deployment-checklist.md) |
 | Set up Revolut (sandbox, redirects, certificates) | [REVOLUT.md](REVOLUT.md) |
 | Run Puppeteer/UI tests | [testing.md](testing.md) |
 | Multi-agent task loop + GitHub Issues handoff | [agent-loop.md](agent-loop.md) |

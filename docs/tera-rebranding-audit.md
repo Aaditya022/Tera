@@ -1,0 +1,101 @@
+# Tera rebranding audit (2026-12)
+
+Scope: every tracked file in this repository (1,304 files at audit time), with a
+case-insensitive search for `Satisfecho`, `satisfactho`, `satisfacto`, `satisfecho.de`,
+`satisfecho/pos`, `support@satisfecho.de`, `noreply@satisfecho.de`, `Amvara`,
+`amvara9`, `POS2`, `Gustazo`, `satisfecho_delivery`,
+`public_satisfecho_delivery`, `PUBLIC_SATISFECHO_DELIVERY_SESSION_ID`, and
+`SatisfechoTSEStub1`, including underscore, hyphen, camelCase, PascalCase, and
+uppercase-constant variants.
+
+This audit supersedes the "deferred" section of the earlier
+[`tera-branding-audit.md`](tera-branding-audit.md) (2026-11-24), which was
+produced while a live demo stack was running and intentionally limited itself to
+safe display changes. The machine-readable ledger for the current tree is
+[`tera-rebranding-inventory.tsv`](tera-rebranding-inventory.tsv).
+
+## Reference counts
+
+Occurrence counts exclude the two inventory ledgers themselves (they are metadata
+about matches, not product references) and use the tracked working tree.
+
+| Family | Before this pass | After this pass | Files before | Files after |
+| --- | --- | --- | --- | --- |
+| `satisfecho` (case-insensitive) | 837 | 652 | 137 | 83 |
+| `amvara` (case-insensitive) | 155 | 155 | 64 | 64 |
+| `pos2` (standalone token) | 28 | 28 | 14 | 14 |
+| `gustazo` (case-insensitive) | 23 | 23 | 4 | 4 |
+
+The `satisfecho` reduction comes from closing the display-layer gaps that the
+earlier pass deferred: static SEO shell, GitHub/support/docs links, delivery
+display strings, import user agents, wallet icon URL, and generic test/automation
+defaults. Remaining matches are concentrated in legal attribution, historical
+changelogs, upstream runbooks, persisted contract identifiers, test fixtures, and
+third-party marketing content.
+
+## Classification and decisions
+
+Categories follow the task classification. Decisions: **replaced**, **preserved**,
+or **flagged** (retained in code but required to be overridden in deployment).
+
+| # | Class | Examples in this tree | Decision |
+| --- | --- | --- | --- |
+| A | User-facing branding | Landing/hero copy, page titles, sidebar, delivery labels, promo channel label, printed "Tera Delivery" label, support-access copy | Replaced where it is Tera branding; preserved where it names the actual upstream support identity |
+| B | SEO / public metadata | `front/src/index.html`, `robots.txt`, `sitemap.xml`, `seo.service.ts`, OG/Twitter tags | Replaced hardcoded `satisfecho.de` with runtime origin or documented `https://your-domain.tld` placeholder |
+| C | Operational configuration | GitHub links, docs links, import user agents, print-agent identity, test-script defaults, `EMAIL_FROM` fallback, wallet logo URL | Replaced with verified `Aaditya022/Tera` targets, local defaults, or configurable/flagged values |
+| D | Internal identifiers | `isSatisfechoDelivery`, `PublicSatisfechoDeliveryConfig`, `create_satisfecho_delivery_order`, module docstrings | Preserved; renaming adds risk without user-visible benefit. Comments renamed to "Tera Delivery" |
+| E | Functional contracts | `satisfecho_delivery` enum/DB values, `/public/tenants/{id}/satisfecho-delivery*`, `/orders/satisfecho-delivery`, session marker, translation keys, feature slug, migration names, POS2 network/volume, TSE stub token | Preserved; see [`tera-legacy-compatibility.md`](tera-legacy-compatibility.md) |
+| F | Legal / historical | `LICENSE`, copyright notices, upstream attribution, `CHANGELOG.md`, upstream runbooks, upstream issue links, historical audits | Preserved. TOS/privacy translations that name the upstream operator were not relabelled as Tera legal promises |
+
+Additional preserved classes:
+
+- **Third-party content:** `front/sites/**` and `config/marketing-sites.json`
+  contain separate upstream restaurant microsites and repository mappings. They
+  are not Tera branding and are left unchanged.
+- **Demo data:** `Gustazo` fixtures and `POS2`-named infrastructure remain data /
+  deployment identifiers.
+
+## Gaps closed in this pass
+
+1. **Static SEO shell** no longer advertises `satisfecho.de` as canonical:
+   `index.html` uses origin-relative fallbacks, `seo.service.ts` derives canonical
+   and OG URLs from `window.location.origin`, and `robots.txt` / `sitemap.xml`
+   carry an explicit `https://your-domain.tld` deployment placeholder.
+2. **Operational links** in About, Dashboard, Pricing, provider auth, footer,
+   Settings docs, invoice OSS notice, and staff login now target
+   `https://github.com/Aaditya022/Tera` (docs use `blob/main`, not upstream
+   `blob/master`).
+3. **Central branding module** `front/src/app/shared/branding.ts` now owns product
+   name, repository, issues, discussions, and documentation URLs.
+4. **Backend display strings:** "Satisfecho Delivery" became "Tera Delivery" in
+   API summaries, validation messages, seed output, and print labels; the enum and
+   routes were not touched.
+5. **Operational identity:** import/seed `User-Agent` URLs, print-agent identity,
+   mail-wallet logo, SMTP/CORS example domains, and generic Puppeteer base URLs no
+   longer point at the original project's infrastructure.
+6. **Agent instructions:** `AGENTS.md` now names the Tera remote and `main` branch
+   policy so future automation does not push to the upstream repository.
+
+## Risks and controls
+
+| Risk | Control |
+| --- | --- |
+| Breaking persisted delivery orders by renaming the enum | Enum, routes, session marker, and migration history untouched |
+| Breaking tenant login or support access | `support@satisfecho.de` and its workflow preserved; flagged for operator decision |
+| Misrepresenting authorship or legal promises | Attribution, LICENSE, company/legal translations preserved |
+| Fabricated production URLs | No Tera domain invented; placeholder documented in robots/sitemap and deployment checklist |
+| SEO regression | Origin-relative canonical/OG fallbacks; runtime service still sets absolute URLs in the browser |
+| Frontend regression | Production Angular build executed after changes; no TS/Angular errors |
+| Backend regression | No business logic or schema changed; backend tests not executable in this environment (documented in the test report) |
+
+## Unresolved items
+
+- A verified Tera production domain and support/sender mailboxes do not exist yet;
+  `PUBLIC_APP_BASE_URL`, `EMAIL_FROM`, `CORS_ORIGINS`, robots/sitemap origins, and
+  legal URLs must be configured per deployment.
+- The upstream support account (`support@satisfecho.de`) still has owner-granted
+  admin access by design. Replacing it requires a Tera-owned support identity and
+  a coordinated frontend/backend change; see the legacy compatibility document.
+- Upstream-operated files (`docs/0001-ci-cd-amvara9.md`, `docs/0026-*`, deploy
+  scripts, marketing automation) remain as historical/upstream tooling and must
+  not be run against Tera infrastructure.
