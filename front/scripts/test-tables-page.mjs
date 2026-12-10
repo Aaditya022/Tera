@@ -9,7 +9,7 @@
  * Uses tenant=1 for login URL unless TENANT_ID is set.
  *
  * Env (or .env):
- *   BASE_URL       App URL (default: auto-detect 4203/4202/4200 or satisfecho.de)
+ *   BASE_URL       App URL (default: auto-detect 4203/4202/4200 (or set BASE_URL))
  *   LOGIN_EMAIL    Staff user email (or DEMO_LOGIN_EMAIL)
  *   LOGIN_PASSWORD Password (or DEMO_LOGIN_PASSWORD)
  *   TENANT_ID      Tenant for login, e.g. 1 (default: 1)
