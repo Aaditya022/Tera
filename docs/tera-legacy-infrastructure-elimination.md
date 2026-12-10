@@ -108,3 +108,15 @@ to loopback, never an upstream site.
 | `LICENSE`, copyright notices, upstream attribution links, `CHANGELOG.md`, historical runbooks (`docs/0001-*`, `docs/0026-*`, `docs/0027-*`, `docs/0057-*`) | Required attribution and historical record |
 | `front/sites/**` and `config/marketing-sites.json` | Inert upstream marketing assets; not built, copied, or served |
 | `Gustazo` demo data and the wine importer's third-party endpoints | Data and independent third-party integrations, not upstream infrastructure |
+
+## Regression gate
+
+`scripts/check-legacy-destinations.py` scans tracked and untracked runtime,
+deployment, frontend, root-script, and smoke-test files (excluding Markdown and
+the ledgers) for retired destinations. It decodes URL/base64 obfuscation, allows
+the exact denylist definitions, and skips only files carrying the archived-tool
+guard. Run from the repository root:
+
+```bash
+python scripts/check-legacy-destinations.py
+```
