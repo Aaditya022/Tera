@@ -303,6 +303,7 @@ import { TERA_BRANDING } from '../shared/branding';
   `]
 })
 export class ProviderRegisterComponent implements OnInit {
+  protected readonly TERA = TERA_BRANDING;
   private fb = inject(FormBuilder);
   private api = inject(ApiService);
   private router = inject(Router);
