@@ -28,7 +28,7 @@ def cleanup_unpaid_public_delivery_orders(
     now: datetime | None = None,
 ) -> dict:
     """
-    Soft-cancel public Satisfecho Delivery orders that stayed unpaid past TTL.
+    Soft-cancel public Tera Delivery orders that stayed unpaid past TTL.
 
     Criteria (all required):
     - order_channel = satisfecho_delivery
