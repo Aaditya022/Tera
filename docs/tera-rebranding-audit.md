@@ -75,3 +75,15 @@ Additional preserved classes:
    longer point at the original project's infrastructure.
 6. **Agent instructions:** `AGENTS.md` now names the Tera remote and `main` branch
    policy so future automation does not push to the upstream repository.
+
+## Risks and controls
+
+| Risk | Control |
+| --- | --- |
+| Breaking persisted delivery orders by renaming the enum | Enum, routes, session marker, and migration history untouched |
+| Breaking tenant login or support access | `support@satisfecho.de` and its workflow preserved; flagged for operator decision |
+| Misrepresenting authorship or legal promises | Attribution, LICENSE, company/legal translations preserved |
+| Fabricated production URLs | No Tera domain invented; placeholder documented in robots/sitemap and deployment checklist |
+| SEO regression | Origin-relative canonical/OG fallbacks; runtime service still sets absolute URLs in the browser |
+| Frontend regression | Production Angular build executed after changes; no TS/Angular errors |
+| Backend regression | No business logic or schema changed; backend tests not executable in this environment (documented in the test report) |
