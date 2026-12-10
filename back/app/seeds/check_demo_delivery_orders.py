@@ -1,5 +1,5 @@
 """
-Check that tenant 1 has Satisfecho Delivery demo orders.
+Check that tenant 1 has Tera Delivery demo orders.
 
 Exits 0 when tenant 1 has at least MIN_DELIVERY_ORDERS rows with
 order_channel=satisfecho_delivery; exits 1 otherwise. Soft-warns (non-fail)
