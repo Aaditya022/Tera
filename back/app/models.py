@@ -1274,7 +1274,7 @@ class Order(TenantMixin, table=True):
     )
     external_order_ref: str | None = Field(default=None, max_length=256, index=True)
 
-    # First-party Satisfecho Delivery (no delivery_integration_id); table_id stays null
+    # First-party Tera Delivery (no delivery_integration_id); table_id stays null
     order_channel: OrderChannel = Field(default=OrderChannel.table, max_length=32, index=True)
     delivery_address: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
     customer_phone: str | None = Field(default=None, max_length=40)
