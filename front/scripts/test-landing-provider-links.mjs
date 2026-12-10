@@ -112,7 +112,7 @@ async function main() {
       const el = document.querySelector('[data-testid="landing-contact-us"]');
       return el ? el.getAttribute('href') || '' : '';
     });
-    const expectedDiscussions = 'https://github.com/satisfecho/pos/discussions';
+    const expectedDiscussions = 'https://github.com/Aaditya022/Tera/discussions';
     if (contactHref !== expectedDiscussions) {
       console.log('   FAIL: Contact link href expected', expectedDiscussions, 'got:', contactHref);
       await browser.close();
