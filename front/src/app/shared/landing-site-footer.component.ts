@@ -272,6 +272,7 @@ import { TERA_BRANDING } from './branding';
   `],
 })
 export class LandingSiteFooterComponent {
+  protected readonly TERA = TERA_BRANDING;
   readonly version = environment.version;
   readonly commitHash = environment.commitHash;
 }
