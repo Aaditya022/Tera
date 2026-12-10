@@ -1,5 +1,9 @@
 # Certbot and HAProxy SSL (production)
 
+> **Upstream deployment example.** The host names and paths below belong to the
+> original project's server and are not a Tera deployment. Substitute your own
+> domain and paths.
+
 This directory is used for Let's Encrypt (certbot) and the combined PEM that HAProxy loads. It is **not** fully in git (`certbot/www/` and `certbot/haproxy-certs/*.pem` are ignored), so it **survives deploy** and is not overwritten by `git reset` or rebuilds.
 
 ## Layout
