@@ -53,3 +53,9 @@ Current production checks passed:
 1. **Email/support configuration:** `SUPPORT_EMAIL`, `EMAIL_FROM`, SMTP settings, and terms/privacy URLs remain unset, so support/contact features are intentionally inactive.
 2. **Optional integrations:** Stripe, Revolut, Meta, loyalty, fiscal, and similar optional integrations are not configured in the current production environment.
 3. **Full backend test suite:** Some backend tests still have pre-existing fixture/environment failures; use targeted checks for releases.
+
+## Pending development tasks
+
+- Complete the planned frontend UI/UX redesign while preserving all existing functionality.
+- Configure the remaining email/support environment variables when those features are needed.
+- Integrate the archived web stability probe scripts into a repeatable test workflow if desired.
