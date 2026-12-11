@@ -24,3 +24,17 @@ Current production checks passed:
 - `refactor/tera-complete-rebranding`
 - `backup/main-pre-rebrand-20261211`
 - `archive/web-stability-probes`
+
+## Completed development phases
+
+- Tera rebrand and legacy infrastructure elimination.
+- Incident report and 502 recovery.
+- Stabilization work:
+  - Dynamic nginx DNS resolution using runtime resolver discovery.
+  - Runtime configuration file generation for `/runtime-config.js`.
+  - Sitemap template cleanup.
+  - Manual deployment and rollback runbook.
+- Successful Zerops web deployment:
+  - Active web version: `zZQ8K62gQXaRb9F5zQvvJg`, sequence 10.
+  - Rollback web version: `XVGoO6KdQkudxqdaytEXsg`, sequence 6, remains available.
+  - API version `NSZ58j3tRgubqAZFn3XoPA`, sequence 14, remains active.
