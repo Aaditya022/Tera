@@ -247,7 +247,7 @@ Smoke test for the Working plan (shift schedule) page. Logs in as a user with sc
 
 ```bash
 npm run test:working-plan --prefix front
-# Or: LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-working-plan.mjs
+# Or: LOGIN_EMAIL=owner@your-domain.tld LOGIN_PASSWORD=secret node front/scripts/test-working-plan.mjs
 # Headless: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-working-plan.mjs
 ```
 
