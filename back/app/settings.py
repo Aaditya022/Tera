@@ -29,6 +29,34 @@ def _is_placeholder_secret(value: str) -> bool:
     return (value or "").strip().upper().startswith(_PLACEHOLDER_SECRET_PREFIX)
 
 
+_LEGACY_UPSTREAM_EMAIL_DOMAIN = "satisfecho.de"
+
+
+def _is_legacy_upstream_email(value: str) -> bool:
+    """True for addresses on the original upstream project's domain.
+
+    Tera must not send or advertise mail as the upstream identity. The check is
+    intentionally domain-based so it also catches aliases such as
+    ``noreply@satisfecho.de`` and ``support@satisfecho.de``.
+    """
+    addr = (value or "").strip().lower()
+    if "@" not in addr:
+        return False
+    domain = addr.rsplit("@", 1)[1].rstrip(".")
+    return domain == _LEGACY_UPSTREAM_EMAIL_DOMAIN or domain.endswith(
+        f".{_LEGACY_UPSTREAM_EMAIL_DOMAIN}"
+    )
+
+
+def is_deployment_mailbox(value: str) -> bool:
+    """Check a single mailbox, not a display name, list or deliverability claim."""
+    try:
+        mailbox = validate_email(value, check_deliverability=False)
+    except EmailNotValidError:
+        return False
+    return not _is_legacy_upstream_email(mailbox.normalized)
+
+
 class Settings(BaseSettings):
     """
     App configuration.
@@ -40,6 +68,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=_ENV_FILE_PATHS if _ENV_FILE_PATHS else None,
         env_file_encoding="utf-8",
+        hide_input_in_errors=True,  # Startup validation errors must not log credentials.
         extra="ignore",
     )
 
