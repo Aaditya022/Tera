@@ -20,7 +20,7 @@ A clean worktree of `main` @ `c8239ce` was built before comparing results:
 | CommonJS warnings (`dijkstrajs`, `pngjs` via `qrcode`) | 2 | 2 | Pre-existing, unchanged |
 | Node 26 `module.register()` deprecation | Yes | Yes | Tooling warning, not from this change |
 | `front/public/i18n/*.json` parse (10 locales) | Not run | 10/10 valid | **Pass** |
-| `front/public/sitemap.xml` XML parse | Not run | Valid | **Pass** |
+| Sitemap XML parse (then `front/public/sitemap.xml`) | Not run | Valid | **Pass**; Phase 3 replaced it with a build-time template |
 | `git diff --check` | n/a | Clean | **Pass** |
 
 Output location after changes: `front/dist/front`. Initial bundle 452.74 kB raw /
