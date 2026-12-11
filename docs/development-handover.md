@@ -106,3 +106,49 @@ Backend dependency highlights:
 - psycopg 3.
 - Pydantic Settings.
 - bcrypt, python-jose, redis, slowapi, stripe, Pillow, requests, aiosmtplib, email-validator, phonenumbers, reportlab, openpyxl.
+
+## Environment variable names and configuration requirements
+
+Required or core variables:
+
+- `POSTGRES_DB`
+- `POSTGRES_USER`
+- `POSTGRES_PASSWORD`
+- `DB_HOST`
+- `DB_PORT`
+- `DB_USER`
+- `DB_PASSWORD`
+- `DB_NAME`
+- `SECRET_KEY`
+- `REFRESH_SECRET_KEY`
+- `PRODUCTION`
+- `CORS_ORIGINS`
+- `API_URL`
+- `WS_URL`
+
+Optional variables:
+
+- `ENABLE_API_DOCS`
+- `ACCESS_TOKEN_EXPIRE_MINUTES`
+- `REFRESH_TOKEN_EXPIRE_DAYS`
+- `GOOGLE_ANALYTICS_MEASUREMENT_ID`
+- `SAAS_PAYWALL_ENABLED`
+- `SAAS_TRIAL_DAYS`
+- `SAAS_PLAN_PRICE_CENTS`
+- `SAAS_PLAN_CURRENCY`
+- `PUBLIC_APP_BASE_URL`
+- `SUPPORT_EMAIL`
+- `EMAIL_FROM`
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASSWORD`
+- `STRIPE_SECRET_KEY`
+- `STRIPE_PUBLISHABLE_KEY`
+- `REVOLUT_MERCHANT_SECRET`
+- `META_APP_ID`
+- `META_APP_SECRET`
+- `META_GRAPH_VERSION`
+- `META_OAUTH_REDIRECT_URI`
+
+Do not commit secret values.
