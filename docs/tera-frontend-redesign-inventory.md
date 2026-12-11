@@ -25,3 +25,16 @@ current UI surface and dependencies only. It does not change application behavio
 ## Route and page map
 
 All component paths below are relative to `front/src/app/`.
+
+### Public marketing and legal
+
+| Route | Component | Access | Notes |
+| --- | --- | --- | --- |
+| `/` | `landing/landing.component.ts` | Public | Tera marketing, demo tenant block, QR demo, language picker |
+| `/features` | `features/features.component.ts` | Public | Feature index |
+| `/features/:slug` | `features/feature-detail.component.ts` | Public | Includes preserved `satisfecho-delivery` slug backed by Tera Delivery copy |
+| `/pricing` | `pricing/pricing-page.component.ts` | Public | Plans and CTAs |
+| `/about` | `about/about-page.component.ts` | Public | Attribution and open-source copy |
+| `/manual-usuario` | `user-manual/user-manual-page.component.ts` | Public | Long-form manual |
+| `/terms` | `legal/legal-document.component.ts` | Public | `data.legalDoc = terms` |
+| `/privacy` | `legal/legal-document.component.ts` | Public | `data.legalDoc = privacy` |
