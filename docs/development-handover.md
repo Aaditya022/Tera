@@ -16,3 +16,11 @@ Current production checks passed:
 ## Latest main commit
 
 `bba33ec248c8da3f6f00d7dd9135aa22a95f696a`
+
+## Active development branches
+
+- `main`
+- `fix/production-stability`
+- `refactor/tera-complete-rebranding`
+- `backup/main-pre-rebrand-20261211`
+- `archive/web-stability-probes`
