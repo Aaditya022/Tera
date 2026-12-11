@@ -151,8 +151,9 @@ git worktree remove --force <temp>/tera-baseline
 
 ## Verdict
 
-Frontend compilation, unit specs, and static asset validation **pass**, with only
-the pre-existing warnings listed above. Backend and end-to-end verification remain
-**blocked by the environment** and must be completed on a Docker/Python-capable
-host before production rollout. No regression was observed in the checks that
-could be executed.
+Frontend compilation, unit specs, destination-policy tests, sitemap publication
+cases, and the legacy-destination scanner **pass**, with only the pre-existing
+warnings listed above. Backend service tests, Docker builds, and end-to-end
+verification remain **blocked by the environment** and must be completed on a
+Docker/Python-capable host before production rollout. No regression was observed
+in the checks that could be executed.
