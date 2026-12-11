@@ -83,7 +83,7 @@ Python-capable host before a production rollout.
 
 | Area | Reason | Residual risk |
 | --- | --- | --- |
-| Backend `pytest` / API tests | No Python interpreter and no Docker on host | Low: backend business logic/schema untouched; changes are docstrings, seed copy, URL constants, UA strings, wallet logo URL, and disclaimer text |
+| Backend `pytest` / API tests | No Python interpreter and no Docker on host | Low: backend business logic/schema untouched; Phase 2 adds support-email settings, one public endpoint, and mail-sender guards, covered by `test_email_from_production.py` but not executed here |
 | Database migrations | No PostgreSQL; no schema changes in this pass | None expected |
 | Live stack smoke tests | No Docker/WSL; stack cannot run | Medium: runtime behavior not exercised here; a deployment smoke test is required |
 | Puppeteer E2E (`front/scripts/*.mjs`) | Requires a running app and Chrome; no stack available | Medium: verify on the deployment host with the checklist |
@@ -92,7 +92,7 @@ Python-capable host before a production rollout.
 
 These gaps are also listed in
 [`tera-rebranding-deployment-checklist.md`](tera-rebranding-deployment-checklist.md).
-No backend or E2E test is reported as passed in this document.
+No backend or full-stack E2E test is reported as passed in this document.
 
 ## Commands used
 
