@@ -211,6 +211,17 @@ class Settings(BaseSettings):
         default="",
         validation_alias="PLATFORM_OPERATOR_EMAIL",
     )
+    # Optional support mailbox for owner/admin-granted temporary support access.
+    # No default: Tera has not invented a support address. When empty, the staff
+    # Users page hides the "Add support access" workflow.
+    support_email: str = Field(
+        default="",
+        validation_alias="SUPPORT_EMAIL",
+        description=(
+            "Optional support mailbox used to pre-fill owner/admin-granted support "
+            "access. Leave empty to hide the in-app support workflow."
+        ),
+    )
 
     # Meta (Facebook / Instagram marketing OAuth + Graph API)
     meta_app_id: str = Field(default="", validation_alias="META_APP_ID")
