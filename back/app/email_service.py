@@ -20,6 +20,7 @@ from .reservation_email_template import (
     wrap_html_email,
 )
 from .settings import is_deployment_mailbox, settings
+from .deployment_destinations import retired_host
 
 if TYPE_CHECKING:
     from .models import Tenant
