@@ -152,3 +152,36 @@ Optional variables:
 - `META_OAUTH_REDIRECT_URI`
 
 Do not commit secret values.
+
+## Frontend and backend startup commands
+
+Local development stack:
+
+```bash
+./run.sh
+```
+
+Frontend development server:
+
+```bash
+cd front
+npm ci --ignore-scripts
+npm start
+```
+
+Frontend production-static build:
+
+```bash
+cd front
+npm run build -- --configuration production-static
+```
+
+Backend with a local virtual environment:
+
+```bash
+cd back
+python -m venv .venv
+.venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8020 --reload
+```
