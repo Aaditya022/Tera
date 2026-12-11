@@ -36,10 +36,13 @@ automation; this pass does not do so.
   README. Active TOS/privacy text no longer names the upstream operator or domain;
   it is operator-neutral Tera copy. A deployment must still have the resulting
   legal text reviewed and supply its own entity/contact details.
-- Upstream marketing content (`front/sites/**`, `config/marketing-sites.json`) and
-  upstream-operated tools (`test-amvara9-smoke.mjs`, `record-promo-video.mjs`,
-  marketing/deploy scripts and related docs). `test-support-access.mjs` now reads
-  the deployment `SUPPORT_EMAIL` instead of a hardcoded identity.
+- Upstream marketing content (`front/sites/**`, `config/marketing-sites.json`) is
+  inert in Tera: it is no longer copied, mounted, or served by any build or
+  deployment. Marketing/deploy scripts are archived behind
+  `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1` and related docs are historical. The
+  deployment smoke script is now `test-deployment-smoke.mjs` and defaults to
+  loopback. `test-support-access.mjs` reads the deployment `SUPPORT_EMAIL`
+  instead of a hardcoded identity.
 
 ## Support access (resolved in Phase 2)
 
