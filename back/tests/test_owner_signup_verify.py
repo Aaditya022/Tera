@@ -88,7 +88,7 @@ class TestOwnerSignupVerify(PgClientTestCase):
     def test_resend_verification(self, _gen, _smtp, mock_send):
         mock_send.return_value = True
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
-        email = f"owner-resend-{stamp}@amvara.de"
+        email = f"owner-resend-{stamp}@example.org"
         r = self.client.post(
             "/register",
             params={
