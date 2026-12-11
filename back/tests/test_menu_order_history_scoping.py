@@ -46,7 +46,7 @@ class TestMenuOrderHistoryScoping(PgClientTestCase):
         self.order_b = self._paid_order(self.session_b, "Guest B")
 
         self.customer = models.Customer(
-            email="menu-history@amvara.de",
+            email="menu-history@example.org",
             hashed_password=security.get_password_hash("secretpass1"),
             email_verified=True,
         )
