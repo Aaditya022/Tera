@@ -4680,6 +4680,10 @@ def update_tenant_settings(
         # Empty = keep existing
 
     # Per-tenant SMTP / email (optional; fallback to global config)
+    if tenant_update.smtp_host and retired_host(tenant_update.smtp_host.strip()):
+        raise HTTPException(status_code=400, detail="Invalid SMTP destination")
+    if tenant_update.email_from and tenant_update.email_from.strip() and not is_deployment_mailbox(tenant_update.email_from.strip()):
+        raise HTTPException(status_code=400, detail="Invalid sender mailbox")
     if tenant_update.smtp_host is not None:
         tenant.smtp_host = (
             tenant_update.smtp_host.strip()
