@@ -223,7 +223,7 @@ npm run test:platform-operator --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 node front/scripts/test-platform-operator.mjs
 ```
 
-- **Env:** `BASE_URL`, `PLATFORM_OPERATOR_EMAIL` / `PLATFORM_OPERATOR_PASSWORD` (defaults `platform-test@amvara.de` / `test-platform-ops-123`; also commented in `config.env.example`), `HEADLESS`.
+- **Env:** `BASE_URL`, `PLATFORM_OPERATOR_EMAIL` (required controlled test inbox; no default), `PLATFORM_OPERATOR_PASSWORD` (default `test-platform-ops-123`; also commented in `config.env.example`), `HEADLESS`.
 - Seed operator (idempotent): `docker compose exec back python -m app.seeds.ensure_platform_operator` (pass the same email/password via env if not using defaults).
 
 ---
