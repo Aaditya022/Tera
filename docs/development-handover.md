@@ -218,3 +218,11 @@ zcli service push api -P <project-id> --workspace-state clean
 ```
 
 See `docs/production-deployment-runbook.md` for baseline, backup, health, and rollback requirements.
+
+## Instructions for continuing development on another computer
+
+1. Clone the repository.
+2. Copy `config.env.example` to `config.env`.
+3. Edit only non-secret configuration values.
+4. Run `./run.sh` or `./run.sh -dev`.
+5. For production work, use the existing Zerops CLI and the runbook in `docs/production-deployment-runbook.md`.
