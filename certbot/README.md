@@ -1,26 +1,24 @@
 # Certbot and HAProxy SSL (production)
 
-> **Upstream deployment example.** The host names and paths below belong to the
-> original project's server and are not a Tera deployment. Substitute your own
-> domain and paths.
-
 This directory is used for Let's Encrypt (certbot) and the combined PEM that HAProxy loads. It is **not** fully in git (`certbot/www/` and `certbot/haproxy-certs/*.pem` are ignored), so it **survives deploy** and is not overwritten by `git reset` or rebuilds.
 
 ## Layout
 
-- **`certbot/www/`** - Webroot for `certbot certonly --webroot`. Your HTTP server must serve `/.well-known/acme-challenge/` from this path (HAProxy or front must route that path here; see docs).
+- **`certbot/www/`** - Webroot for `certbot certonly --webroot`. Your HTTP server must serve `/.well-known/acme-challenge/` from this path (HAProxy or front must route that path here).
 - **`certbot/haproxy-certs/`** - Combined PEM file(s) for HAProxy. Mounted read-only into the container at `/etc/haproxy/certs`. HAProxy loads all `.pem` files from this directory for `bind *:443 ssl crt /etc/haproxy/certs`.
 
-## Create/renew certificate (amvara9)
+## Create/renew certificate (your domain)
+
+Replace `app.your-domain.tld` with the origin you operate.
 
 ```bash
 # 1. Obtain or renew certificate (webroot must be served at /.well-known/acme-challenge/)
-certbot certonly --webroot -w /path/to/pos/certbot/www -d satisfecho.de -d www.satisfecho.de
+certbot certonly --webroot -w /path/to/tera/certbot/www -d app.your-domain.tld
 
 # 2. Combine fullchain + privkey for HAProxy
-cat /etc/letsencrypt/live/satisfecho.de/fullchain.pem \
-    /etc/letsencrypt/live/satisfecho.de/privkey.pem \
-    > /path/to/pos/certbot/haproxy-certs/satisfecho.de.pem
+cat /etc/letsencrypt/live/app.your-domain.tld/fullchain.pem \
+    /etc/letsencrypt/live/app.your-domain.tld/privkey.pem \
+    > /path/to/tera/certbot/haproxy-certs/app.your-domain.tld.pem
 
 # 3. Reload HAProxy so it picks up the new cert (no downtime)
 docker exec pos-haproxy kill -HUP 1
