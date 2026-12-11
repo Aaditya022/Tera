@@ -139,6 +139,13 @@ async def send_email(
     from_addr = from_email or cfg["from_email"]
     from_n = from_name or cfg["from_name"]
 
+    if settings.is_production and not is_deployment_mailbox(from_addr):
+        logger.error(
+            "Invalid production sender; set EMAIL_FROM or the tenant From address "
+            "to a mailbox you control."
+        )
+        return False
+
     message = MIMEMultipart("alternative")
     message["Subject"] = subject
     message["From"] = f"{from_n} <{from_addr}>" if from_n else from_addr
