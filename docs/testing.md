@@ -974,7 +974,7 @@ GO_AHEAD_LOOP=1 DURATION_SECONDS=120 INTERVAL_SECONDS=60 SKIP_TESTS=1 ./scripts/
 | **Menu (customer)** | `test:menu-logo`, `test:order-comments` | Logo on `/menu/:token`; Take Away comments → kitchen. |
 | **WebSocket** | `test:websocket` | Post-login WS (ws-bridge required). |
 | **API docs** | `test:api-docs` | `/api/docs` Swagger + OpenAPI (no login). |
-| **amvara9 prod smoke** | `test:amvara9-smoke` | Default BASE_URL is production (`www.satisfecho.de`). |
+| **Deployment smoke** | `test:deployment-smoke` | Defaults to loopback; set `BASE_URL` to an origin you operate. |
 | **Settings default tax** | `test:settings-contact-tax` | Default tax dropdown has IVA options; save persists. |
 | **Staff menu link** | `test:staff-menu-link` | Open menu from staff orders skips PIN. |
 | **Rate limiting** | `test-rate-limit.mjs`, `test-rate-limit-puppeteer.mjs` | API: 429 after limit; Puppeteer: login page shows error banner (e.g. "Too many login attempts") when rate limited. See `docs/0020-rate-limiting-production.md` for all limits (login, register, payment, public menu, upload, admin). |
