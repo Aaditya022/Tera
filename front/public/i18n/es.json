@@ -3432,7 +3432,7 @@
         "HERO_SUBTITLE": "Autoaloje o ejecute en la nube bajo AGPLv3 — inspeccione, amplíe y evite el bloqueo de proveedor.",
         "BENEFIT_1": "Acceso completo al código en GitHub.",
         "BENEFIT_2": "Autoaloje sin cuotas de licencia o use Tera alojado.",
-        "BENEFIT_3": "Soporte comunitario y comercial vía Amvara.",
+        "BENEFIT_3": "Soporte comunitario a través del rastreador público de incidencias del proyecto.",
         "HOW_1": "Clone el repositorio y siga el setup del README.",
         "HOW_2": "Ejecute con Docker Compose en su infraestructura.",
         "HOW_3": "O regístrese en Tera alojado con actualizaciones gestionadas."
