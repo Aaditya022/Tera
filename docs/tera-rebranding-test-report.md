@@ -101,6 +101,7 @@ No backend or full-stack E2E test is reported as passed in this document.
 cd front
 npm ci --ignore-scripts
 npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
 
 # clean baseline (separate git worktree at main)
 git worktree add <temp>/tera-baseline HEAD
