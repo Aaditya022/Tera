@@ -202,3 +202,19 @@ For a manual database setup:
 docker compose --env-file config.env up -d db redis
 docker compose --env-file config.env exec back python -m app.migrate
 ```
+
+## Zerops deployment instructions
+
+Use the Zerops CLI with the existing project and service IDs. For a web-only deployment:
+
+```bash
+zcli service push web -P <project-id> --workspace-state clean
+```
+
+For an API deployment:
+
+```bash
+zcli service push api -P <project-id> --workspace-state clean
+```
+
+See `docs/production-deployment-runbook.md` for baseline, backup, health, and rollback requirements.
