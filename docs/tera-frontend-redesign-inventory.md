@@ -181,3 +181,24 @@ Public guest pages use tenant branding: `PUBLIC_PRIMARY_COLOR_DEFAULT = #2563EB`
 (blue CTA default) and WCAG-based foreground selection in
 `shared/public-brand-colors.ts`; `--color-primary` can be overridden per tenant.
 Marketing pages have their own dark landing/footer palette.
+
+### Responsive behavior
+
+Canonical mixins in `front/src/styles/_breakpoints.scss`:
+
+- phone: max 599px
+- tablet portrait: min 600px / max 899px
+- tablet landscape: min 900px / max 1199px
+- desktop: min 1200px
+- phone landscape: min 500px
+- additional 630px tablet buffer
+- `breakpoint(desktop|tablet|mobile)` = 70em / 50em / 37.5em
+
+The same scan found **42 distinct raw `@media` query strings and 87 total query
+occurrences** across TS/SCSS/CSS, including 480, 640, 720, 768, 800, 860, 900, 959,
+960, 1024, 1200, 1366, 1800, and 3300px, plus device-specific, dark-mode, print,
+and reduced-motion queries. Consolidating these is a prerequisite for a coherent
+redesign; do not remove existing behavior without visual regression coverage.
+
+RTL support is global (`_rtl.scss`, `document.dir`) and includes sidebar, tables,
+forms, icons, and phone/tablet behavior. Arabic and Urdu are RTL.
