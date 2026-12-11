@@ -79,7 +79,7 @@ def _write_fake_google_sa(dir_path: Path) -> Path:
                 "project_id": "test",
                 "private_key_id": "abc",
                 "private_key": pem,
-                "client_email": "wallet-test@amvara.de",
+                "client_email": "wallet-test@example.org",
                 "client_id": "123",
                 "token_uri": "https://oauth2.googleapis.com/token",
             }
@@ -99,7 +99,7 @@ class TestLoyaltyWallet(PgClientTestCase):
 
         pwd = security.get_password_hash("x")
         self.admin = models.User(
-            email="wallet-admin@amvara.de",
+            email="wallet-admin@example.org",
             hashed_password=pwd,
             full_name="Admin",
             role=models.UserRole.admin,
@@ -133,7 +133,7 @@ class TestLoyaltyWallet(PgClientTestCase):
         settings.loyalty_apple_wwdr_cert_path = str(self.wwdr_cert)
         settings.loyalty_google_issuer_id = "3388000000000000000"
         settings.loyalty_google_service_account_json = str(self.google_sa)
-        settings.public_app_base_url = "https://satisfecho.test"
+        settings.public_app_base_url = "https://tera.test"
         settings.root_path = "/api"
 
     def tearDown(self) -> None:
@@ -165,7 +165,7 @@ class TestLoyaltyWallet(PgClientTestCase):
         self._enable_program()
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Ada", "email": "ada.wallet@amvara.de"},
+            json={"display_name": "Ada", "email": "ada.wallet@example.org"},
         )
         self.assertEqual(join.status_code, 200, join.text)
         token = join.json()["membership"]["member_token"]
@@ -188,7 +188,7 @@ class TestLoyaltyWallet(PgClientTestCase):
         with patch("app.loyalty_wallet.ensure_google_loyalty_object", return_value=None):
             join = self.client.post(
                 f"/public/tenants/{self.tenant.id}/loyalty/join",
-                json={"display_name": "Bob", "email": "bob.wallet@amvara.de"},
+                json={"display_name": "Bob", "email": "bob.wallet@example.org"},
             )
         self.assertEqual(join.status_code, 200, join.text)
         token = join.json()["membership"]["member_token"]
@@ -224,7 +224,7 @@ class TestLoyaltyWallet(PgClientTestCase):
 
             join = self.client.post(
                 f"/public/tenants/{self.tenant.id}/loyalty/join",
-                json={"display_name": "Cara", "email": "cara.wallet@amvara.de"},
+                json={"display_name": "Cara", "email": "cara.wallet@example.org"},
             )
             self.assertEqual(join.status_code, 200, join.text)
             self.assertIn("google_save_url", join.json())
@@ -243,7 +243,7 @@ class TestLoyaltyWallet(PgClientTestCase):
         with patch("app.loyalty_wallet.ensure_google_loyalty_object", return_value=None):
             join = self.client.post(
                 f"/public/tenants/{self.tenant.id}/loyalty/join",
-                json={"display_name": "Dan", "email": "dan.wallet@amvara.de"},
+                json={"display_name": "Dan", "email": "dan.wallet@example.org"},
             )
         token = join.json()["membership"]["member_token"]
         pk = self.client.get(f"/public/loyalty/members/{token}/wallet/apple.pkpass")
@@ -296,7 +296,7 @@ class TestLoyaltyWallet(PgClientTestCase):
         with patch("app.loyalty_wallet.ensure_google_loyalty_object", return_value=None):
             join = self.client.post(
                 f"/public/tenants/{self.tenant.id}/loyalty/join",
-                json={"display_name": "Eve", "email": "eve.wallet@amvara.de"},
+                json={"display_name": "Eve", "email": "eve.wallet@example.org"},
             )
         self.assertEqual(join.status_code, 200)
         token = join.json()["membership"]["member_token"]

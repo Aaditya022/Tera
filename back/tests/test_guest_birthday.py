@@ -44,14 +44,14 @@ class TestGuestBirthday(PgClientTestCase):
 
         pwd = security.get_password_hash("x")
         self.admin = models.User(
-            email="bday-admin@amvara.de",
+            email="bday-admin@example.org",
             hashed_password=pwd,
             full_name="Admin",
             role=models.UserRole.admin,
             tenant_id=self.tenant.id,
         )
         self.other_admin = models.User(
-            email="bday-other@amvara.de",
+            email="bday-other@example.org",
             hashed_password=pwd,
             full_name="Other",
             role=models.UserRole.admin,

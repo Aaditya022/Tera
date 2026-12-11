@@ -523,7 +523,7 @@ def export_report(
         return StreamingResponse(
             buf,
             media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            headers={"Content-Disposition": f"attachment; filename=pos2-sales-{from_date}-{to_date}.xlsx"},
+            headers={"Content-Disposition": f"attachment; filename=tera-sales-{from_date}-{to_date}.xlsx"},
         )
 
     # CSV: single report type
@@ -598,7 +598,7 @@ def export_report(
     return StreamingResponse(
         iter([content]),
         media_type="text/csv",
-        headers={"Content-Disposition": f"attachment; filename=pos2-sales-{report}-{from_date}-{to_date}.csv"},
+        headers={"Content-Disposition": f"attachment; filename=tera-sales-{report}-{from_date}-{to_date}.csv"},
     )
 
 

@@ -75,7 +75,7 @@ class TestLinkDemoProductsToCatalog(PgClientTestCase):
         super().setUp()
         self.tenant = models.Tenant(
             name="Link Catalog Tenant",
-            email=f"pos-link-catalog-{uuid4().hex}@amvara.de",
+            email=f"pos-link-catalog-{uuid4().hex}@example.org",
         )
         self.session.add(self.tenant)
         self.session.commit()

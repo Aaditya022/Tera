@@ -77,7 +77,7 @@ async def main():
     print("SMTP_HOST:", settings.smtp_host)
     print("SMTP_PORT:", settings.smtp_port)
     print("SMTP_USER:", settings.smtp_user)
-    print("SMTP_PASSWORD length:", len(settings.smtp_password or ""), "(first 2 chars:", repr((settings.smtp_password or "")[:2]) + ")")
+    print("SMTP_PASSWORD configured:", bool(settings.smtp_password))
     print("EMAIL_FROM:", settings.email_from)
     print()
     print("Testing connection...")
@@ -87,7 +87,7 @@ async def main():
         return 1
     if to:
         print("Sending to", to, "...")
-        ok = await send_email(to_email=to, subject="POS2 SMTP test", html_content="<p>Test.</p>", text_content="Test.")
+        ok = await send_email(to_email=to, subject="Tera SMTP test", html_content="<p>Test.</p>", text_content="Test.")
         print("Sent:", ok)
         return 0 if ok else 1
     return 0

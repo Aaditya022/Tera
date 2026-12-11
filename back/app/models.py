@@ -268,7 +268,7 @@ class Tenant(SQLModel, table=True):
     tse_serial_number: str | None = Field(default=None, max_length=128)
     tse_signature_counter: int = Field(default=1)
 
-    # Platform SaaS subscription (Satisfecho paywall — not restaurant guest payments)
+    # Platform SaaS subscription (Tera paywall — not restaurant guest payments)
     # none | trialing | active | canceled | past_due | grandfathered
     saas_subscription_status: str = Field(default="grandfathered", max_length=32)
     saas_trial_ends_at: datetime | None = Field(default=None)

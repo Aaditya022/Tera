@@ -1,7 +1,6 @@
 """Production must not send or advertise mail as the upstream project identity.
 
-The legacy ``noreply@satisfecho.de`` default is kept for local development and
-tests, but production combines startup validation with a runtime send guard.
+Sender configuration is explicit in every environment. SMTP is mocked.
 """
 
 from __future__ import annotations
@@ -17,6 +16,22 @@ import pytest
 
 from app.email_service import send_email
 from app.settings import _is_legacy_upstream_email, settings
+from app.settings import Settings
+
+
+@pytest.mark.parametrize('key,bad', [('SUPPORT_EMAIL','support@satisfecho.de'),
+                                     ('PUBLIC_APP_BASE_URL','https://www.satisfecho.de/reset'),
+                                     ('EMAIL_FROM','admin@satisfecho.de')])
+def test_development_rejects_retired_configuration(key, bad):
+    with pytest.raises(ValueError, match=key):
+        Settings(_env_file=None, PRODUCTION=False, SMTP_USER='', SMTP_PASSWORD='', **{key: bad})
+
+
+def test_support_contact_and_public_url_are_optional():
+    for mailbox, url in [('', ''), ('support@example.org','https://restaurant.example.org')]:
+        config = Settings(_env_file=None, PRODUCTION=False, SMTP_USER='', SMTP_PASSWORD='',
+                          SUPPORT_EMAIL=mailbox, EMAIL_FROM='', PUBLIC_APP_BASE_URL=url)
+        assert (config.support_email, config.public_app_base_url) == (mailbox, url)
 
 _BACK_ROOT = Path(__file__).resolve().parent.parent
 
@@ -105,9 +120,9 @@ def test_production_accepts_operator_owned_addresses() -> None:
 
 def test_production_without_smtp_keeps_dev_default_importable() -> None:
     """No SMTP yet: startup is allowed, while the send guard blocks later misuse."""
-    env = _production_env(SMTP_USER="", SMTP_PASSWORD="", EMAIL_FROM="noreply@satisfecho.de")
+    env = _production_env(SMTP_USER="", SMTP_PASSWORD="", EMAIL_FROM="")
     proc = _run_snippet(
-        "from app.settings import settings\nassert settings.email_from == 'noreply@satisfecho.de'\nprint('ok')\n",
+        "from app.settings import settings\nassert not settings.email_from\nprint('ok')\n",
         env,
     )
     assert proc.returncode == 0

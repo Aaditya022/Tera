@@ -36,7 +36,7 @@ class TestCustomerAccounts(PgClientTestCase):
     @patch("app.customer_routes.email_svc.smtp_credentials_configured", return_value=True)
     def test_register_login_me_orders(self, _smtp_ok, mock_send):
         mock_send.return_value = True
-        email = "end-user-customer@amvara.de"
+        email = "end-user-customer@example.org"
         password = "secretpass1"
 
         r = self.client.post(
@@ -77,7 +77,7 @@ class TestCustomerAccounts(PgClientTestCase):
         self.session.commit()
         self.session.refresh(tenant)
         bc = models.BillingCustomer(
-            tenant_id=tenant.id, name="Company S.L.", email="factura@amvara.de"
+            tenant_id=tenant.id, name="Company S.L.", email="factura@example.org"
         )
         self.session.add(bc)
         self.session.commit()
@@ -107,7 +107,7 @@ class TestCustomerAccounts(PgClientTestCase):
         self.assertEqual(data["orders"][0]["id"], order.id)
 
     def test_register_duplicate_email(self):
-        email = "dup-customer@amvara.de"
+        email = "dup-customer@example.org"
         self.session.add(
             models.Customer(
                 email=email,
@@ -123,7 +123,7 @@ class TestCustomerAccounts(PgClientTestCase):
         self.assertEqual(r.json()["detail"]["code"], "email_already_registered")
 
     def test_login_wrong_password(self):
-        email = "wrong-pw-customer@amvara.de"
+        email = "wrong-pw-customer@example.org"
         self.session.add(
             models.Customer(
                 email=email,
@@ -152,7 +152,7 @@ class TestCustomerAccounts(PgClientTestCase):
         self.session.commit()
         self.session.refresh(tenant)
         user = models.User(
-            email="staff-not-customer@amvara.de",
+            email="staff-not-customer@example.org",
             hashed_password=security.get_password_hash("secret"),
             tenant_id=tenant.id,
             role=models.UserRole.owner,
@@ -178,7 +178,7 @@ class TestCustomerAccounts(PgClientTestCase):
         raw = "abc123token"
         th = hashlib.sha256(raw.encode()).hexdigest()
         c = models.Customer(
-            email="hash-check@amvara.de",
+            email="hash-check@example.org",
             hashed_password=security.get_password_hash("secretpass1"),
             email_verification_token_hash=th,
         )

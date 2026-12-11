@@ -31,7 +31,7 @@ class TestDefaultTaxSettings(PgClientTestCase):
 
         pwd = security.get_password_hash("x")
         self.admin = models.User(
-            email="tax-settings-admin@amvara.de",
+            email="tax-settings-admin@example.org",
             hashed_password=pwd,
             full_name="Admin",
             role=models.UserRole.admin,

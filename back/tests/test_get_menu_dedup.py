@@ -11,7 +11,7 @@ class TestGetMenuDedup(PgClientTestCase):
         super().setUp()
         self.tenant = models.Tenant(
             name="Table Menu Tenant",
-            email="pos-table-menu-dedup@amvara.de",
+            email="pos-table-menu-dedup@example.org",
         )
         self.session.add(self.tenant)
         self.session.commit()

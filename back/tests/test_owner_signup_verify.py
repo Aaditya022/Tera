@@ -20,7 +20,7 @@ class TestOwnerSignupVerify(PgClientTestCase):
     @patch("app.owner_signup.email_svc.send_platform_owner_signup_notify", new_callable=AsyncMock)
     @patch("app.owner_signup.email_svc.send_owner_signup_verification_email", new_callable=AsyncMock)
     @patch("app.owner_signup.email_svc.smtp_credentials_configured", return_value=True)
-    @patch("app.owner_signup.platform_operator_notify_email", return_value="platform-ops@amvara.de")
+    @patch("app.owner_signup.platform_operator_notify_email", return_value="platform-ops@example.org")
     @patch("app.owner_signup.generate_code", return_value="424242")
     def test_register_verify_login_and_bad_code(
         self, _gen, _notify_addr, _smtp, mock_send_code, mock_notify
@@ -28,7 +28,7 @@ class TestOwnerSignupVerify(PgClientTestCase):
         mock_send_code.return_value = True
         mock_notify.return_value = True
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
-        email = f"owner-verify-{stamp}@amvara.de"
+        email = f"owner-verify-{stamp}@example.org"
         password = "secretpass1"
 
         r = self.client.post(
@@ -88,7 +88,7 @@ class TestOwnerSignupVerify(PgClientTestCase):
     def test_resend_verification(self, _gen, _smtp, mock_send):
         mock_send.return_value = True
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
-        email = f"owner-resend-{stamp}@amvara.de"
+        email = f"owner-resend-{stamp}@example.org"
         r = self.client.post(
             "/register",
             params={
@@ -113,7 +113,7 @@ class TestOwnerSignupVerify(PgClientTestCase):
         self.session.commit()
         self.session.refresh(tenant)
         owner = models.User(
-            email=f"inactive-house-{tenant.id}@amvara.de",
+            email=f"inactive-house-{tenant.id}@example.org",
             hashed_password="x",
             role=models.UserRole.owner,
             tenant_id=tenant.id,

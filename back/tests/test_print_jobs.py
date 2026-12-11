@@ -34,14 +34,14 @@ class TestPrintJobs(PgClientTestCase):
         self.session.refresh(self.t_b)
 
         self.owner_a = models.User(
-            email="print-owner-a@amvara.de",
+            email="print-owner-a@example.org",
             hashed_password=security.get_password_hash("x"),
             full_name="Owner A",
             tenant_id=self.t_a.id,
             role=models.UserRole.owner,
         )
         self.owner_b = models.User(
-            email="print-owner-b@amvara.de",
+            email="print-owner-b@example.org",
             hashed_password=security.get_password_hash("x"),
             full_name="Owner B",
             tenant_id=self.t_b.id,

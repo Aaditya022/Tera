@@ -90,6 +90,9 @@ def post_checkout_session(
     tenant = session.get(models.Tenant, current_user.tenant_id)
     if not tenant:
         raise HTTPException(status_code=404, detail="Tenant not found")
+    from .deployment_destinations import allowed_http_destination
+    if not all(allowed_http_destination(value.strip()) for value in (body.success_url, body.cancel_url)):
+        raise HTTPException(status_code=400, detail="Invalid checkout return destination")
     url = create_checkout_session(
         session,
         tenant,

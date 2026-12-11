@@ -2,7 +2,7 @@
 Clear tenant 1's orders, reservations, and waiting-list entries, then re-seed
 demo courier (when missing), orders, reservations, waiting-list samples, and
 delivery fee/zone settings.
-Use this to refresh demo data on a server (e.g. amvara9) so Informes show meaningful data.
+Use this to refresh demo data on a deployed host so Informes show meaningful data.
 Re-seed includes a demo courier user when missing (see seed_demo_courier_user),
 table orders plus Tera Delivery samples (see seed_demo_orders), a small
 waiting-list queue (see seed_demo_waiting_list), and demo delivery fee/zone

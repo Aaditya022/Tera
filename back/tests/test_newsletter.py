@@ -78,14 +78,14 @@ class TestNewsletterApi(PgClientTestCase):
             models.BillingCustomer(
                 tenant_id=self.tenant_id,
                 name="Guest A",
-                email="guest-a@amvara.de",
+                email="guest-a@example.org",
             )
         )
         self.session.add(
             models.BillingCustomer(
                 tenant_id=self.tenant_id,
                 name="Guest B",
-                email="guest-b@amvara.de",
+                email="guest-b@example.org",
             )
         )
         self.session.commit()
@@ -152,7 +152,7 @@ class TestNewsletterApi(PgClientTestCase):
             json={
                 "subject": "Test",
                 "body_html": "<p>Preview</p>",
-                "to_email": "ralf.roeber@amvara.de",
+                "to_email": "ralf.roeber@example.org",
             },
         )
         self.assertEqual(r.status_code, 200, r.text)

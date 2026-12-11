@@ -20,6 +20,7 @@ from .reservation_email_template import (
     wrap_html_email,
 )
 from .settings import is_deployment_mailbox, settings
+from .deployment_destinations import retired_host
 
 if TYPE_CHECKING:
     from .models import Tenant
@@ -139,9 +140,9 @@ async def send_email(
     from_addr = from_email or cfg["from_email"]
     from_n = from_name or cfg["from_name"]
 
-    if settings.is_production and not is_deployment_mailbox(from_addr):
+    if not is_deployment_mailbox(from_addr) or retired_host(cfg['host']):
         logger.error(
-            "Invalid production sender; set EMAIL_FROM or the tenant From address "
+            "Invalid SMTP destination or sender; set EMAIL_FROM or the tenant From address "
             "to a mailbox you control."
         )
         return False
@@ -557,7 +558,7 @@ async def test_smtp_connection(tenant: Optional["Tenant"] = None) -> dict:
             "success": False,
             "message": "SMTP credentials not configured (configure in Settings → Email or in config.env)",
         }
-    if settings.is_production and not is_deployment_mailbox(cfg["from_email"]):
+    if not is_deployment_mailbox(cfg["from_email"]) or retired_host(cfg['host']):
         return {
             "success": False,
             "message": (
@@ -569,7 +570,7 @@ async def test_smtp_connection(tenant: Optional["Tenant"] = None) -> dict:
     try:
         test_message = MIMEText("SMTP connection test")
         test_message["From"] = cfg["from_email"]
-        test_message["To"] = cfg["user"]
+        test_message["To"] = cfg["from_email"]
         test_message["Subject"] = "SMTP Test"
 
         port = cfg["port"]

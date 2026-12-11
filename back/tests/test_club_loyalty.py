@@ -34,21 +34,21 @@ class TestClubLoyalty(PgClientTestCase):
 
         pwd = security.get_password_hash("x")
         self.admin = models.User(
-            email="loyalty-admin@amvara.de",
+            email="loyalty-admin@example.org",
             hashed_password=pwd,
             full_name="Admin",
             role=models.UserRole.admin,
             tenant_id=self.tenant.id,
         )
         self.waiter = models.User(
-            email="loyalty-waiter@amvara.de",
+            email="loyalty-waiter@example.org",
             hashed_password=pwd,
             full_name="Waiter",
             role=models.UserRole.waiter,
             tenant_id=self.tenant.id,
         )
         self.other_admin = models.User(
-            email="loyalty-other@amvara.de",
+            email="loyalty-other@example.org",
             hashed_password=pwd,
             full_name="Other",
             role=models.UserRole.admin,
@@ -120,7 +120,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Alex Guest",
-                "email": "alex.loyalty@amvara.de",
+                "email": "alex.loyalty@example.org",
             },
         )
         self.assertEqual(r.status_code, 200, r.text)
@@ -139,7 +139,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Recover Guest",
-                "email": "recover.loyalty@amvara.de",
+                "email": "recover.loyalty@example.org",
                 "phone": "+34600999888",
             },
         )
@@ -149,7 +149,7 @@ class TestClubLoyalty(PgClientTestCase):
 
         by_email = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/recover",
-            json={"email": "recover.loyalty@amvara.de"},
+            json={"email": "recover.loyalty@example.org"},
         )
         self.assertEqual(by_email.status_code, 200, by_email.text)
         self.assertEqual(by_email.json()["membership"]["id"], mid)
@@ -164,7 +164,7 @@ class TestClubLoyalty(PgClientTestCase):
 
         missing = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/recover",
-            json={"email": "nobody.loyalty@amvara.de"},
+            json={"email": "nobody.loyalty@example.org"},
         )
         self.assertEqual(missing.status_code, 404)
 
@@ -177,7 +177,7 @@ class TestClubLoyalty(PgClientTestCase):
         # Other tenant cannot recover this membership
         other = self.client.post(
             f"/public/tenants/{self.other.id}/loyalty/recover",
-            json={"email": "recover.loyalty@amvara.de"},
+            json={"email": "recover.loyalty@example.org"},
         )
         # Program may be disabled on other → 404 either way
         self.assertEqual(other.status_code, 404)
@@ -187,11 +187,11 @@ class TestClubLoyalty(PgClientTestCase):
         self._enable_program()
         self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Search Alpha", "email": "alpha.loyalty@amvara.de"},
+            json={"display_name": "Search Alpha", "email": "alpha.loyalty@example.org"},
         )
         self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Search Beta", "email": "beta.loyalty@amvara.de"},
+            json={"display_name": "Search Beta", "email": "beta.loyalty@example.org"},
         )
         h = _bearer_headers(self.admin)
         all_rows = self.client.get("/loyalty/memberships", headers=h)
@@ -209,7 +209,7 @@ class TestClubLoyalty(PgClientTestCase):
         self._enable_program()
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Delete Me", "email": "delete.me.loyalty@amvara.de"},
+            json={"display_name": "Delete Me", "email": "delete.me.loyalty@example.org"},
         ).json()
         mid = join["membership"]["id"]
         token = join["membership"]["member_token"]
@@ -310,7 +310,7 @@ class TestClubLoyalty(PgClientTestCase):
         )
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Sam", "email": "sam.loyalty@amvara.de"},
+            json={"display_name": "Sam", "email": "sam.loyalty@example.org"},
         ).json()
         mid = join["membership"]["id"]
         token = join["membership"]["member_token"]
@@ -374,7 +374,7 @@ class TestClubLoyalty(PgClientTestCase):
         self._enable_program()
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Wal", "email": "wal.loyalty@amvara.de"},
+            json={"display_name": "Wal", "email": "wal.loyalty@example.org"},
         ).json()
         token = join["membership"]["member_token"]
         self.assertNotIn("detail", join.get("wallet") or {})
@@ -401,7 +401,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Bday",
-                "email": "bday.loyalty@amvara.de",
+                "email": "bday.loyalty@example.org",
                 "birthday_month": today.month,
                 "birthday_day": today.day,
             },
@@ -462,7 +462,7 @@ class TestClubLoyalty(PgClientTestCase):
         )
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Vip", "email": "vip.loyalty@amvara.de"},
+            json={"display_name": "Vip", "email": "vip.loyalty@example.org"},
         )
         self.assertEqual(join.status_code, 200, join.text)
         mid = join.json()["membership"]["id"]
@@ -569,7 +569,7 @@ class TestClubLoyalty(PgClientTestCase):
         )
         referrer = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Ref", "email": "ref.loyalty@amvara.de"},
+            json={"display_name": "Ref", "email": "ref.loyalty@example.org"},
         )
         self.assertEqual(referrer.status_code, 200, referrer.text)
         ref_code = referrer.json()["membership"]["referral_code"]
@@ -581,7 +581,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Ref Self",
-                "email": "ref.loyalty@amvara.de",
+                "email": "ref.loyalty@example.org",
                 "referral_code": ref_code,
             },
         )
@@ -600,7 +600,7 @@ class TestClubLoyalty(PgClientTestCase):
             json={
                 "display_name": "PhSelf",
                 "phone": "+34600111000",
-                "email": "phself.loyalty@amvara.de",
+                "email": "phself.loyalty@example.org",
                 "referral_code": phone_code,
             },
         )
@@ -613,7 +613,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Invitee",
-                "email": "invitee.loyalty@amvara.de",
+                "email": "invitee.loyalty@example.org",
                 "referral_code": ref_code,
             },
         )
@@ -636,7 +636,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Invitee",
-                "email": "invitee.loyalty@amvara.de",
+                "email": "invitee.loyalty@example.org",
                 "referral_code": ref_code,
             },
         )
@@ -652,7 +652,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Nope",
-                "email": "nope.loyalty@amvara.de",
+                "email": "nope.loyalty@example.org",
                 "referral_code": "not-a-real-code",
             },
         )
@@ -668,7 +668,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.other.id}/loyalty/join",
             json={
                 "display_name": "Cross",
-                "email": "cross.loyalty@amvara.de",
+                "email": "cross.loyalty@example.org",
                 "referral_code": ref_code,
             },
         )

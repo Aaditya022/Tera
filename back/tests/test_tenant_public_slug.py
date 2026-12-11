@@ -37,7 +37,7 @@ class TenantPublicSlugApiTests(PgClientTestCase):
         tenant = models.Tenant(
             name="Slug Cafe",
             city="Barcelona",
-            email="pos-slug-test@amvara.de",
+            email="pos-slug-test@example.org",
         )
         self.session.add(tenant)
         self.session.commit()

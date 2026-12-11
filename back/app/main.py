@@ -43,7 +43,8 @@ from .provider_images import (
     provider_product_stored_image_path,
     repair_product_image_filename,
 )
-from .settings import settings
+from .settings import is_deployment_mailbox, settings
+from .deployment_destinations import allowed_http_destination, retired_host
 from .inventory_routes import router as inventory_router
 from .pricing_routes import router as pricing_router
 from .product_bulk_import_routes import router as product_bulk_import_router
@@ -1229,8 +1230,7 @@ def _normalize_public_http_url(raw: str | None) -> str | None:
         return None
     if len(s) > 2048:
         s = s[:2048]
-    low = s.lower()
-    if not (low.startswith("https://") or low.startswith("http://")):
+    if not allowed_http_destination(s):
         return None
     return s
 
@@ -4680,6 +4680,10 @@ def update_tenant_settings(
         # Empty = keep existing
 
     # Per-tenant SMTP / email (optional; fallback to global config)
+    if tenant_update.smtp_host and retired_host(tenant_update.smtp_host.strip()):
+        raise HTTPException(status_code=400, detail="Invalid SMTP destination")
+    if tenant_update.email_from and tenant_update.email_from.strip() and not is_deployment_mailbox(tenant_update.email_from.strip()):
+        raise HTTPException(status_code=400, detail="Invalid sender mailbox")
     if tenant_update.smtp_host is not None:
         tenant.smtp_host = (
             tenant_update.smtp_host.strip()
@@ -16631,8 +16635,12 @@ def _revolut_create_order(
         "merchant_order_ext_ref": merchant_order_ext_ref,
     }
     if redirect_url:
+        if not allowed_http_destination(redirect_url):
+            raise HTTPException(status_code=400, detail="Invalid checkout return destination")
         payload["redirect_url"] = redirect_url
     if cancel_url:
+        if not allowed_http_destination(cancel_url):
+            raise HTTPException(status_code=400, detail="Invalid checkout cancel destination")
         payload["cancel_url"] = cancel_url
     resp = requests.post(url, json=payload, headers=headers, timeout=15)
     resp.raise_for_status()

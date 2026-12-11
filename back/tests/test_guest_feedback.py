@@ -241,7 +241,7 @@ class TestGuestFeedbackStaffAnalytics(PgClientTestCase):
                     tenant_id=self.tenant_id,
                     rating=rating,
                     comment=comment,
-                    contact_email="guest@amvara.de" if rating == 5 else None,
+                    contact_email="guest@example.org" if rating == 5 else None,
                 )
             )
         self.session.add(
