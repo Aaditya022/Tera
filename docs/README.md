@@ -23,7 +23,7 @@ This folder contains deployment guides, feature documentation, implementation pl
 | Try Tera and record the demo | [tera-demo.md](tera-demo.md) |
 | Review the Tera release and bootstrap procedure | [tera-release.md](tera-release.md) |
 | Review branding corrections and preserved identifiers | [tera-branding-audit.md](tera-branding-audit.md) |
-| Review the 2026-12 rebrand completion, compatibility, tests, and deploy steps | [tera-rebranding-audit.md](tera-rebranding-audit.md), [tera-rebranding-changes.md](tera-rebranding-changes.md), [tera-legacy-compatibility.md](tera-legacy-compatibility.md), [tera-rebranding-test-report.md](tera-rebranding-test-report.md), [tera-rebranding-deployment-checklist.md](tera-rebranding-deployment-checklist.md) |
+| Review the 2026-12 rebrand completion, compatibility, tests, and deploy steps | [tera-rebranding-audit.md](tera-rebranding-audit.md), [tera-rebranding-changes.md](tera-rebranding-changes.md), [tera-legacy-compatibility.md](tera-legacy-compatibility.md), [tera-legacy-infrastructure-elimination.md](tera-legacy-infrastructure-elimination.md), [tera-rebranding-test-report.md](tera-rebranding-test-report.md), [tera-rebranding-deployment-checklist.md](tera-rebranding-deployment-checklist.md) |
 | Plan the frontend redesign | [tera-frontend-redesign-inventory.md](tera-frontend-redesign-inventory.md) |
 | Set up Revolut (sandbox, redirects, certificates) | [REVOLUT.md](REVOLUT.md) |
 | Run Puppeteer/UI tests | [testing.md](testing.md) |
