@@ -13,11 +13,20 @@ zerops:
           rm -rf web-dist
           mkdir -p web-dist
           cp -R front/dist/front/browser/. web-dist/
+          # Managed nginx reads its site config during container setup.
+          sh scripts/init-zerops-web.sh
+          test -s nginx-resolvers.conf && test -s web-dist/runtime-config.js
       deployFiles:
         - web-dist
         - zerops-web.conf
+        - nginx-resolvers.conf
         - scripts/init-zerops-web.sh
       cache: front/node_modules
+    deploy:
+      readinessCheck:
+        httpGet:
+          port: 80
+          path: /api/health
     run:
       base: alpine/nginx@latest
       ports:
