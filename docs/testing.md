@@ -480,7 +480,7 @@ LOGIN_EMAIL=… LOGIN_PASSWORD=… npm run test:talk --prefix front
 **Provider login + add product** (requires an existing provider account):
 
 ```bash
-PROVIDER_TEST_EMAIL=pos-provider@amvara.de PROVIDER_TEST_PASSWORD=secret npm run test:provider-add-product --prefix front
+PROVIDER_TEST_EMAIL=provider@your-domain.tld PROVIDER_TEST_PASSWORD=secret npm run test:provider-add-product --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 node front/scripts/test-provider-add-product.mjs
 ```
 
