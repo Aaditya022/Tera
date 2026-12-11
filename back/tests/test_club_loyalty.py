@@ -120,7 +120,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Alex Guest",
-                "email": "alex.loyalty@amvara.de",
+                "email": "alex.loyalty@example.org",
             },
         )
         self.assertEqual(r.status_code, 200, r.text)
@@ -139,7 +139,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Recover Guest",
-                "email": "recover.loyalty@amvara.de",
+                "email": "recover.loyalty@example.org",
                 "phone": "+34600999888",
             },
         )
@@ -149,7 +149,7 @@ class TestClubLoyalty(PgClientTestCase):
 
         by_email = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/recover",
-            json={"email": "recover.loyalty@amvara.de"},
+            json={"email": "recover.loyalty@example.org"},
         )
         self.assertEqual(by_email.status_code, 200, by_email.text)
         self.assertEqual(by_email.json()["membership"]["id"], mid)
@@ -164,7 +164,7 @@ class TestClubLoyalty(PgClientTestCase):
 
         missing = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/recover",
-            json={"email": "nobody.loyalty@amvara.de"},
+            json={"email": "nobody.loyalty@example.org"},
         )
         self.assertEqual(missing.status_code, 404)
 
@@ -177,7 +177,7 @@ class TestClubLoyalty(PgClientTestCase):
         # Other tenant cannot recover this membership
         other = self.client.post(
             f"/public/tenants/{self.other.id}/loyalty/recover",
-            json={"email": "recover.loyalty@amvara.de"},
+            json={"email": "recover.loyalty@example.org"},
         )
         # Program may be disabled on other → 404 either way
         self.assertEqual(other.status_code, 404)
@@ -187,11 +187,11 @@ class TestClubLoyalty(PgClientTestCase):
         self._enable_program()
         self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Search Alpha", "email": "alpha.loyalty@amvara.de"},
+            json={"display_name": "Search Alpha", "email": "alpha.loyalty@example.org"},
         )
         self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Search Beta", "email": "beta.loyalty@amvara.de"},
+            json={"display_name": "Search Beta", "email": "beta.loyalty@example.org"},
         )
         h = _bearer_headers(self.admin)
         all_rows = self.client.get("/loyalty/memberships", headers=h)
@@ -209,7 +209,7 @@ class TestClubLoyalty(PgClientTestCase):
         self._enable_program()
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Delete Me", "email": "delete.me.loyalty@amvara.de"},
+            json={"display_name": "Delete Me", "email": "delete.me.loyalty@example.org"},
         ).json()
         mid = join["membership"]["id"]
         token = join["membership"]["member_token"]
