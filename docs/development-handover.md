@@ -185,3 +185,20 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8020 --reload
 ```
+
+## Database setup instructions
+
+1. Copy `config.env.example` to `config.env`.
+2. Edit the non-secret values.
+3. Start the local stack:
+   ```bash
+   ./run.sh
+   ```
+   The runner starts PostgreSQL, Redis, the backend, frontend, and WebSocket bridge, and runs migrations.
+
+For a manual database setup:
+
+```bash
+docker compose --env-file config.env up -d db redis
+docker compose --env-file config.env exec back python -m app.migrate
+```
