@@ -136,7 +136,7 @@ os.environ["CORS_ORIGINS"] = {_OK_CORS!r}
 from app.settings import settings
 assert settings.is_production is True
 assert "*" not in settings.cors_origins
-assert "https://satisfecho.de" in settings.cors_origins
+assert "https://tera.test" in settings.cors_origins
 print("ok")
 """
     )
