@@ -19,7 +19,7 @@ from .reservation_email_template import (
     render_reminder_email,
     wrap_html_email,
 )
-from .settings import settings
+from .settings import is_deployment_mailbox, settings
 
 if TYPE_CHECKING:
     from .models import Tenant
