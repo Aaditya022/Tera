@@ -178,7 +178,7 @@ class TestCustomerAccounts(PgClientTestCase):
         raw = "abc123token"
         th = hashlib.sha256(raw.encode()).hexdigest()
         c = models.Customer(
-            email="hash-check@amvara.de",
+            email="hash-check@example.org",
             hashed_password=security.get_password_hash("secretpass1"),
             email_verification_token_hash=th,
         )
