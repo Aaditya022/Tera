@@ -58,8 +58,8 @@ back/app/models.py	1756	13	Satisfecho	INTERNAL	Preserve	Backend identifier/docst
 back/app/order_payment_service.py	74	53	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if _channel_value(order) == models.OrderChannel.satisfecho_delivery.value:
 back/app/print_service.py	173	73	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if getattr(order, "order_channel", None) == models.OrderChannel.satisfecho_delivery:
 back/app/promo_service.py	19	29	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	models.OrderChannel.satisfecho_delivery.value,
-back/app/reports_routes.py	526	68	pos2	INTERNAL	Preserve	Backend identifier/docstring or config	headers={"Content-Disposition": f"attachment; filename=pos2-sales-{from_date}-{to_date}.xlsx"},
-back/app/reports_routes.py	601	64	pos2	INTERNAL	Preserve	Backend identifier/docstring or config	headers={"Content-Disposition": f"attachment; filename=pos2-sales-{report}-{from_date}-{to_date}.csv"},
+back/app/reports_routes.py	526	68	pos2	INTERNAL	Replaced	Phase 3: exported filename rebranded	headers={"Content-Disposition": f"attachment; filename=tera-sales-{from_date}-{to_date}.xlsx"},
+back/app/reports_routes.py	601	64	pos2	INTERNAL	Replaced	Phase 3: exported filename rebranded	headers={"Content-Disposition": f"attachment; filename=tera-sales-{report}-{from_date}-{to_date}.csv"},
 back/app/seeds/check_demo_delivery_orders.py	5	15	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	order_channel=satisfecho_delivery; exits 1 otherwise. Soft-warns (non-fail)
 back/app/seeds/check_demo_delivery_orders.py	29	28	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	channel = OrderChannel.satisfecho_delivery.value
 back/app/seeds/cleanup_unpaid_public_delivery.py	4	54	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	Public checkout tags orders with session_id ``public_satisfecho_delivery``.
