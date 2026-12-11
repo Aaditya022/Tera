@@ -24,7 +24,7 @@ modifications in this pass; the earlier pass is recorded in
 | `settings/loyalty-settings.component.ts`, `settings/print-settings.component.ts` | Docs links to `satisfecho/pos/blob/master/...` | `teraDocUrl()` to `Aaditya022/Tera/blob/main/...` | Docs host is the Tera repository |
 | `orders/orders.component.ts` | Invoice OSS line linked to `github.com/satisfecho/pos`; "Satisfecho Delivery" comments | `TERA_BRANDING.repoUrl`; "Tera Delivery" comments | AGPL source link must point at the running codebase |
 | `settings/promo-settings.component.ts` | Option label `satisfecho_delivery` | Label `Tera Delivery` (value unchanged) | Display branding; persisted channel value preserved |
-| `users/users.component.ts` | Comment named Satisfecho support | Comment marks it as the legacy upstream support account | Documented compatibility; email unchanged |
+| `users/users.component.ts` | Comment named Satisfecho support | Comment marks it as the legacy upstream support account | Phase 1 documentation only; superseded by the configurable support workflow in Phase 2 |
 | `app.routes.ts` | Comment "Satisfecho marketing" | "Tera marketing" | Comment-only correction |
 
 The production Angular build was executed after these changes (see the test
