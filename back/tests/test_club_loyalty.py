@@ -462,7 +462,7 @@ class TestClubLoyalty(PgClientTestCase):
         )
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Vip", "email": "vip.loyalty@amvara.de"},
+            json={"display_name": "Vip", "email": "vip.loyalty@example.org"},
         )
         self.assertEqual(join.status_code, 200, join.text)
         mid = join.json()["membership"]["id"]
