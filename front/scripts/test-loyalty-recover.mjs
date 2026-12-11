@@ -10,6 +10,7 @@
  * Env: BASE_URL; LOGIN_EMAIL / LOGIN_PASSWORD (or DEMO_LOGIN_*); TENANT_ID; HEADLESS
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
 import { isHeadless } from './puppeteer-headless.mjs';
 import { createRequire } from 'module';
 import { readFileSync, existsSync } from 'fs';
