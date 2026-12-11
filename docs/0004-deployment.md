@@ -1,5 +1,7 @@
 # Tera Deployment Guide
 
+For the existing Zerops production services, use the [manual deployment and rollback runbook](production-deployment-runbook.md).
+
 This guide covers **configuration** (API_URL, WS_URL, CORS) and **deploy steps** to run Tera on a server or custom domain. For the Tera bootstrap procedure and current demo deployment, start with [tera-release.md](tera-release.md).
 
 **Historical reference:** amvara9 automatic deployment belongs to the upstream project, not this Tera repository. Tera does not operate that pipeline; the archived deploy script exits unless `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1`. See [0001-ci-cd-amvara9.md](0001-ci-cd-amvara9.md) for history only.
