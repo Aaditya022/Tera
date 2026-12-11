@@ -64,7 +64,10 @@ Upstream-only tooling is intentionally not repointed: `front/scripts/test-amvara
 `front/scripts/record-promo-video.mjs`, `front/sites/**`,
 `config/marketing-sites.json`, marketing/deploy scripts, and the
 `docs/0001-*`/`0026-*`/`0027-*`/`0029-*`/`0057-*` runbooks. See
-[`tera-legacy-compatibility.md`](tera-legacy-compatibility.md).
+[`tera-legacy-compatibility.md`](tera-legacy-compatibility.md). Phase 3
+supersedes part of this list: marketing/deploy scripts are archived behind a
+guard, the smoke test was renamed to `test-deployment-smoke.mjs`, and
+`front/sites/**` is no longer built or served.
 
 ## Phase 2 (2026-12-10): configurable support and mail identity, legal copy
 
