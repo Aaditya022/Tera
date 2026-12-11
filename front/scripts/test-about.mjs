@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Puppeteer smoke: public /about marketing page + footer About link.
- * Asserts shell, Amvara Consulting S.L. visible, footer link from home, no pageerrors.
+ * Asserts shell, upstream attribution visible, footer link from home, no pageerrors.
  *
  * Usage (from repo root):
  *   BASE_URL=http://127.0.0.1:4202 npm run test:about --prefix front
@@ -22,7 +22,7 @@ const CHROME_PATH =
   process.env.PUPPETEER_EXECUTABLE_PATH ||
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-const COMPANY = 'Amvara Consulting S.L.';
+const COMPANY = 'Satisfecho POS';
 
 async function resolveBaseUrl() {
   if (process.env.BASE_URL) return process.env.BASE_URL.replace(/\/$/, '');
@@ -118,7 +118,7 @@ async function main() {
         body.includes('LANDING.NAV_ABOUT');
       return {
         title,
-        companyNamed: companySection.includes(company) || body.includes(company),
+        companyNamed: companySection.includes(company) && companySection.includes('Amvara Consulting S.L.'),
         companySection,
         rawKeyDump,
       };
@@ -149,7 +149,7 @@ async function main() {
     }
 
     await browser.close();
-    console.log('\n>>> RESULT: /about loads; footer About link works; Amvara Consulting S.L. visible.');
+    console.log('\n>>> RESULT: /about loads; footer About link works; upstream attribution visible.');
     process.exit(0);
   } catch (err) {
     console.error('Error:', err.message);

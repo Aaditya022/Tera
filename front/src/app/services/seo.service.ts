@@ -32,7 +32,7 @@ const MARKETING_PAGES: Record<string, Omit<SeoPageConfig, 'path'>> = {
   '/about': {
     title: `About us — ${BRAND}`,
     description:
-      'Tera is an open-source restaurant platform based on Satisfecho by Amvara Consulting S.L. and contributors.',
+      'Tera is an independent open-source restaurant platform for QR menus, ordering, reservations, payments, and daily operations.',
   },
   '/register': {
     title: `Create your restaurant — ${BRAND}`,

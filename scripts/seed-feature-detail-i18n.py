@@ -353,7 +353,7 @@ ITEMS_EN: dict[str, dict[str, str]] = {
         "HERO_SUBTITLE": "Self-host or run in the cloud under AGPLv3 — inspect, extend, and avoid vendor lock-in.",
         "BENEFIT_1": "Full source access on GitHub.",
         "BENEFIT_2": "Self-host for zero license fees or use hosted Tera.",
-        "BENEFIT_3": "Community and commercial support via Amvara.",
+        "BENEFIT_3": "Community support via the project's public issue tracker.",
         "HOW_1": "Clone the repository and follow README setup.",
         "HOW_2": "Run with Docker Compose on your infrastructure.",
         "HOW_3": "Or register for hosted Tera with managed updates.",
