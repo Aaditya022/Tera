@@ -40,7 +40,7 @@ class TestListProductsImageBackfill(PgClientTestCase):
         self.session.refresh(self.tenant)
 
         self.owner = models.User(
-            email=f"img-backfill-{uuid4().hex[:8]}@amvara.de",
+            email=f"img-backfill-{uuid4().hex[:8]}@example.org",
             hashed_password=security.get_password_hash("secret"),
             full_name="Owner",
             tenant_id=self.tenant.id,
