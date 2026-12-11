@@ -3432,7 +3432,7 @@
         "HERO_SUBTITLE": "按 AGPLv3 自托管或上云——查看源码、扩展功能，避免厂商锁定。",
         "BENEFIT_1": "在 GitHub 上完整访问源码。",
         "BENEFIT_2": "自托管免授权费，或使用托管版 Tera。",
-        "BENEFIT_3": "通过 Amvara 获得社区与商业支持。",
+        "BENEFIT_3": "通过项目的公共问题跟踪器获得社区支持。",
         "HOW_1": "克隆仓库并按 README 完成设置。",
         "HOW_2": "在您的基础设施上用 Docker Compose 运行。",
         "HOW_3": "或注册托管版 Tera，由我们管理更新。"
