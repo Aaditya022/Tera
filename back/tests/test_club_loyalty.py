@@ -401,7 +401,7 @@ class TestClubLoyalty(PgClientTestCase):
             f"/public/tenants/{self.tenant.id}/loyalty/join",
             json={
                 "display_name": "Bday",
-                "email": "bday.loyalty@amvara.de",
+                "email": "bday.loyalty@example.org",
                 "birthday_month": today.month,
                 "birthday_day": today.day,
             },
