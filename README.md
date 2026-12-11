@@ -150,7 +150,7 @@ preparation and the clean-database bootstrap procedure are documented in the
    ```bash
    cp config.env.example config.env
    ```
-   Local defaults are enough to start. For production or a custom domain, set `API_URL`, `WS_URL`, `CORS_ORIGINS`, `SECRET_KEY`, and a real `EMAIL_FROM` on a domain you control (the legacy fallback is rejected once production SMTP is configured). Use `https://` and `wss://` in production. See [docs/0004-deployment.md](docs/0004-deployment.md). Variable meanings are in [Configuration](#configuration).
+   Local defaults are enough to start. For production or a custom domain, set `API_URL`, `WS_URL`, `CORS_ORIGINS`, `SECRET_KEY`, and a real `EMAIL_FROM` on a domain you control; email sending stays disabled until a valid sender is configured. Use `https://` and `wss://` in production. See [docs/0004-deployment.md](docs/0004-deployment.md). Variable meanings are in [Configuration](#configuration).
 
 3. **Start all services**
    - **Local (development):** `docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file config.env up -d`
@@ -327,10 +327,9 @@ underlying restaurant platform is their open-source work; Tera does not claim
 to have built it from scratch.
 
 - [Upstream source and contributor history](https://github.com/satisfecho/pos)
-- [Upstream project website](https://satisfecho.de/)
 - [Original release history](CHANGELOG.md), retained without rewriting historical entries
 - [Rebrand change log](docs/tera-rebrand.md) and [repository branding audit](docs/tera-branding-audit.md)
-- 2026-12 rebrand completion: [audit](docs/tera-rebranding-audit.md), [changes](docs/tera-rebranding-changes.md), [legacy compatibility](docs/tera-legacy-compatibility.md), [test report](docs/tera-rebranding-test-report.md), [deployment checklist](docs/tera-rebranding-deployment-checklist.md), [reference inventory](docs/tera-rebranding-inventory.tsv)
+- 2026-12 rebrand completion: [audit](docs/tera-rebranding-audit.md), [changes](docs/tera-rebranding-changes.md), [legacy compatibility](docs/tera-legacy-compatibility.md), [legacy infrastructure elimination](docs/tera-legacy-infrastructure-elimination.md), [test report](docs/tera-rebranding-test-report.md), [deployment checklist](docs/tera-rebranding-deployment-checklist.md), [reference inventory](docs/tera-rebranding-inventory.tsv)
 
 Original copyright notices, contributor acknowledgements and the AGPL license
 are retained. Upstream issue links and technical identifiers remain where they

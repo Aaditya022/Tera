@@ -65,7 +65,7 @@ Pytest sets **`RATE_LIMIT_ENABLED=false`** via `back/tests/conftest.py` (and `pg
 
 `tests/test_public_menu_order_response.py` checks that the first public menu order response is **`created`** and the next is **`updated`** (same `order_id`).
 
-`tests/test_settings_defaults.py` asserts the **`EMAIL_FROM`** settings default is **`noreply@satisfecho.de`** (not **`example.com`**) so local dev/tests keep working. Production does not rely on that fallback: when SMTP credentials are configured, startup rejects the upstream sender and `send_email` blocks any `satisfecho.de` From address at runtime. `tests/test_email_from_production.py` covers both paths.
+`tests/test_settings_defaults.py` asserts that `EMAIL_FROM` is empty by default. All environments require an explicit sender when SMTP is enabled; pytest captures SMTP locally. Browser tests that create accounts or send confirmations require a tester-controlled mailbox. See [Phase 3 verification](tera-legacy-infrastructure-elimination.md).
 
 **Note:** `GET /users/me` returns **200** with JSON **`null`** when there is no session (not **401**), so the SPA auth probe does not show as a failed request for guests.
 
@@ -104,16 +104,16 @@ node front/scripts/debug-reservations.mjs
 |--------|---------|
 | `front/scripts/debug-reservations-public.mjs` | Public booking flow; no credentials. |
 | `front/scripts/debug-reservations.mjs` | Staff reservations flow; needs `LOGIN_EMAIL` / `LOGIN_PASSWORD`. |
-| `front/scripts/test-reservation-create.mjs` | Create one public reservation **with email** (for deploy/amvara9). Use after deploy to trigger confirmation email; check backend logs for "Reservation confirmation email sent" or "skipped". |
+| `front/scripts/test-reservation-create.mjs` | Create one public reservation **with email** for deployment verification. Use after deploy to trigger confirmation email; check backend logs for "Reservation confirmation email sent" or "skipped". |
 | `scripts/run-reservation-tests.sh` | Runs public (and optionally staff) reservation tests on each URL in `BASE_URLS`. |
 
-**Create test reservation (e.g. after deploy to amvara9):**
+**Create test reservation (e.g. after a deployment):**
 
 ```bash
-node front/scripts/test-reservation-create.mjs
-# amvara9 headless (sends confirmation to ralf.roeber@amvara.de by default):
-#   BASE_URL=https://your-domain.tld HEADLESS=1 node front/scripts/test-reservation-create.mjs
-# Override email: TEST_EMAIL=you@your-domain.com node front/scripts/test-reservation-create.mjs
+TEST_EMAIL=you@your-domain.com node front/scripts/test-reservation-create.mjs
+# Headless against a deployed origin:
+#   BASE_URL=https://your-domain.tld TEST_EMAIL=you@your-domain.com HEADLESS=1 node front/scripts/test-reservation-create.mjs
+# TEST_EMAIL is required and must be a controlled inbox; there is no mailbox default.
 # Or: npm run test:reservation-create --prefix front
 ```
 
@@ -223,7 +223,7 @@ npm run test:platform-operator --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 node front/scripts/test-platform-operator.mjs
 ```
 
-- **Env:** `BASE_URL`, `PLATFORM_OPERATOR_EMAIL` / `PLATFORM_OPERATOR_PASSWORD` (defaults `platform-test@amvara.de` / `test-platform-ops-123`; also commented in `config.env.example`), `HEADLESS`.
+- **Env:** `BASE_URL`, `PLATFORM_OPERATOR_EMAIL` (required controlled test inbox; no default), `PLATFORM_OPERATOR_PASSWORD` (default `test-platform-ops-123`; also commented in `config.env.example`), `HEADLESS`.
 - Seed operator (idempotent): `docker compose exec back python -m app.seeds.ensure_platform_operator` (pass the same email/password via env if not using defaults).
 
 ---
@@ -247,7 +247,7 @@ Smoke test for the Working plan (shift schedule) page. Logs in as a user with sc
 
 ```bash
 npm run test:working-plan --prefix front
-# Or: LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-working-plan.mjs
+# Or: LOGIN_EMAIL=owner@your-domain.tld LOGIN_PASSWORD=secret node front/scripts/test-working-plan.mjs
 # Headless: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-working-plan.mjs
 ```
 
@@ -258,7 +258,7 @@ npm run test:working-plan --prefix front
 
 ```bash
 npm run test:working-plan-calendar --prefix front
-# Or: LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-working-plan-calendar.mjs
+# Or: LOGIN_EMAIL=owner@your-domain.tld LOGIN_PASSWORD=secret node front/scripts/test-working-plan-calendar.mjs
 # Headless: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-working-plan-calendar.mjs
 ```
 
@@ -282,7 +282,7 @@ Smoke test for the dashboard "What's new" tile, the staff sidebar version contro
 
 ```bash
 npm run test:changelog --prefix front
-# Or: LOGIN_EMAIL=owner@amvara.de LOGIN_PASSWORD=secret node front/scripts/test-changelog.mjs
+# Or: LOGIN_EMAIL=owner@your-domain.tld LOGIN_PASSWORD=secret node front/scripts/test-changelog.mjs
 # Headless: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 npm run test:changelog --prefix front
 ```
 
@@ -454,7 +454,7 @@ npm run test:provider-register --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 node front/scripts/test-provider-register.mjs
 ```
 
-- **Env:** `BASE_URL`, `PROVIDER_NAME`, `PROVIDER_EMAIL` (default: `provider-<timestamp>@amvara.de`), `PROVIDER_PASSWORD`, `PROVIDER_FULL_NAME`, `HEADLESS`.
+- **Env:** `BASE_URL`, `PROVIDER_NAME`, `PROVIDER_EMAIL` (required controlled test inbox; no default), `PROVIDER_PASSWORD`, `PROVIDER_FULL_NAME`, `HEADLESS`.
 - Opens `/provider/register`, fills form, submits; asserts success or reports error.
 
 **End-user customer register + login** (#340; creates a customer account; no cleanup):
@@ -464,7 +464,7 @@ npm run test:customer-register-login --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 node front/scripts/test-customer-register-login.mjs
 ```
 
-- **Env:** `BASE_URL`, `CUSTOMER_EMAIL` (default: `customer-<timestamp>@amvara.de`), `CUSTOMER_PASSWORD`, `CUSTOMER_FULL_NAME`, `HEADLESS`.
+- **Env:** `BASE_URL`, `CUSTOMER_EMAIL` (required controlled test inbox; no default), `CUSTOMER_PASSWORD`, `CUSTOMER_FULL_NAME`, `HEADLESS`.
 - Opens `/customer/register`, submits, then `/customer/login` → `/customer`; asserts empty orders state.
 
 **Talk to POS** (#344; staff voice/text navigation demo):
@@ -480,7 +480,7 @@ LOGIN_EMAIL=… LOGIN_PASSWORD=… npm run test:talk --prefix front
 **Provider login + add product** (requires an existing provider account):
 
 ```bash
-PROVIDER_TEST_EMAIL=pos-provider@amvara.de PROVIDER_TEST_PASSWORD=secret npm run test:provider-add-product --prefix front
+PROVIDER_TEST_EMAIL=provider@your-domain.tld PROVIDER_TEST_PASSWORD=secret npm run test:provider-add-product --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 node front/scripts/test-provider-add-product.mjs
 ```
 
@@ -522,7 +522,7 @@ npm run test:register --prefix front
 # Or: BASE_URL=https://your-domain.tld node front/scripts/test-register.mjs
 ```
 
-- **Env:** `BASE_URL`, `REGISTER_EMAIL`, `REGISTER_PASSWORD`, `REGISTER_FULL_NAME`, `REGISTER_TENANT_NAME`, `HEADLESS`. Uses unique email by default (`test-<timestamp>@amvara.de`).
+- **Env:** `BASE_URL`, `REGISTER_EMAIL` (required controlled test inbox; no default), `REGISTER_PASSWORD`, `REGISTER_FULL_NAME`, `REGISTER_TENANT_NAME`, `HEADLESS`.
 
 ---
 
@@ -629,12 +629,12 @@ npm run test:api-docs --prefix front
 
 ---
 
-### 11c. Upstream amvara9 smoke (preserved, not for Tera deployments)
+### 11c. Deployment smoke test
 
-This script is preserved upstream tooling: **its default `BASE_URL` is `https://www.satisfecho.de`**, the original project's site. Do not use it as a Tera production check or point it at an origin you do not own. Set an explicit local `BASE_URL` only if you intentionally run it.
+Checks API health, landing, login page, and public booking. Defaults to loopback and never to an upstream site. Set `BASE_URL` to an origin you operate.
 
 ```bash
-BASE_URL=http://127.0.0.1:4202 npm run test:amvara9-smoke --prefix front
+BASE_URL=http://127.0.0.1:4202 npm run test:deployment-smoke --prefix front
 ```
 
 - **Env:** `BASE_URL` (required for local Tera use), `HEADLESS`. No login credentials.
@@ -869,7 +869,7 @@ From repo root: `npm run <script> --prefix front`. From `front/`: `npm run <scri
 | `test:staff-delivery` | `scripts/test-staff-delivery.mjs` (staff `/staff/orders`: create Tera Delivery + edit address/phone; inherited display assertion needs updating; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
 | `test:api-docs` | `scripts/test-api-docs.mjs` (Swagger `/api/docs` + OpenAPI; no login) |
 | `test:websocket` | `scripts/test-websocket.mjs` (post-login WS on `/orders`; needs ws-bridge + `LOGIN_*` / `DEMO_LOGIN_*`) |
-| `test:amvara9-smoke` | `scripts/test-amvara9-smoke.mjs` (preserved upstream smoke; **default `BASE_URL=https://www.satisfecho.de`** - not a Tera deployment check, set `BASE_URL` explicitly) |
+| `test:deployment-smoke` | `scripts/test-deployment-smoke.mjs` (loopback default; API health + landing + login + book; set `BASE_URL` to an origin you operate) |
 | `test:menu-logo` | `scripts/test-menu-logo.mjs` (customer `/menu/:token` shows restaurant logo; needs `LOGIN_*` or `TABLE_TOKEN`) |
 | `test:settings-contact-tax` | `scripts/test-settings-contact-tax-dropdown.mjs` (Settings → Taxes default tax IVA options + save persistence; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
 | `test:staff-menu-link` | `scripts/test-staff-menu-link-puppeteer.mjs` (staff Open menu → place order without PIN modal; needs open order + `LOGIN_*`) |
@@ -974,7 +974,7 @@ GO_AHEAD_LOOP=1 DURATION_SECONDS=120 INTERVAL_SECONDS=60 SKIP_TESTS=1 ./scripts/
 | **Menu (customer)** | `test:menu-logo`, `test:order-comments` | Logo on `/menu/:token`; Take Away comments → kitchen. |
 | **WebSocket** | `test:websocket` | Post-login WS (ws-bridge required). |
 | **API docs** | `test:api-docs` | `/api/docs` Swagger + OpenAPI (no login). |
-| **amvara9 prod smoke** | `test:amvara9-smoke` | Default BASE_URL is production (`www.satisfecho.de`). |
+| **Deployment smoke** | `test:deployment-smoke` | Defaults to loopback; set `BASE_URL` to an origin you operate. |
 | **Settings default tax** | `test:settings-contact-tax` | Default tax dropdown has IVA options; save persists. |
 | **Staff menu link** | `test:staff-menu-link` | Open menu from staff orders skips PIN. |
 | **Rate limiting** | `test-rate-limit.mjs`, `test-rate-limit-puppeteer.mjs` | API: 429 after limit; Puppeteer: login page shows error banner (e.g. "Too many login attempts") when rate limited. See `docs/0020-rate-limiting-production.md` for all limits (login, register, payment, public menu, upload, admin). |

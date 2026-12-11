@@ -64,7 +64,10 @@ Upstream-only tooling is intentionally not repointed: `front/scripts/test-amvara
 `front/scripts/record-promo-video.mjs`, `front/sites/**`,
 `config/marketing-sites.json`, marketing/deploy scripts, and the
 `docs/0001-*`/`0026-*`/`0027-*`/`0029-*`/`0057-*` runbooks. See
-[`tera-legacy-compatibility.md`](tera-legacy-compatibility.md).
+[`tera-legacy-compatibility.md`](tera-legacy-compatibility.md). Phase 3
+supersedes part of this list: marketing/deploy scripts are archived behind a
+guard, the smoke test was renamed to `test-deployment-smoke.mjs`, and
+`front/sites/**` is no longer built or served.
 
 ## Phase 2 (2026-12-10): configurable support and mail identity, legal copy
 
@@ -152,3 +155,68 @@ attribution instead of the operator name. `docs/README.md`, `README.md`,
 - `LICENSE`, copyright notices, contributor credits, historical changelogs, upstream attributions.
 - Tenant data, demo fixtures (`Gustazo`), uploaded assets, database values.
 - Any remote repository, deployment, or production system.
+
+## Phase 3 (2026-12-11): legacy infrastructure elimination
+
+Phase 3 removes active upstream destinations rather than relabelling them. The
+full matrix, retained identifiers, scanner scope, and operator remediation steps
+are in
+[`tera-legacy-infrastructure-elimination.md`](tera-legacy-infrastructure-elimination.md).
+
+### Backend
+
+| File | Change |
+| --- | --- |
+| `back/app/settings.py` | `EMAIL_FROM` default is empty; shared `is_deployment_mailbox()`; `_validate_deployment_destinations` validates operator URLs, sender, and support mailbox in every environment |
+| `back/app/deployment_destinations.py` | New retired-host and allowed-HTTP-destination policy module |
+| `back/app/email_service.py` | Send guard applies in every environment; SMTP test uses the configured sender; tenant sender overrides rejected when retired/malformed |
+| `back/app/main.py` | Public URL normalization, Revolut redirect validation, tenant SMTP/sender validation |
+| `back/app/newsletter_html.py`, `back/app/saas_routes.py` | Newsletter links and checkout return URLs use the destination policy |
+| `back/app/reports_routes.py`, `front/src/app/reports/reports.component.ts` | Export filenames `pos2-sales-*` became `tera-sales-*` |
+| `back/tests/conftest.py`, `test_deployment_destinations.py`, `test_email_from_production.py` | Mail capture fixture, standalone destination tests, empty-default/send-guard coverage |
+| Seed scripts, `back/scripts/debug_smtp.py`, diagnostic scripts | Removed upstream host wording and secret-prefix printing |
+
+### Frontend
+
+| File | Change |
+| --- | --- |
+| `front/src/environments/deployment-endpoint.ts` + environment files | Reject retired API/WebSocket origins at runtime configuration |
+| `front/src/app/users/support-access.spec.ts` | Hidden, pre-filled, and `mailto:` support-access states |
+| `front/scripts/test-mailbox.mjs` | Mutating smoke tests require a controlled inbox; no mailbox defaults |
+| `front/scripts/sitemap.template.xml`, `publish-sitemap.mjs` | Sitemap routes preserved; output written only for a valid non-retired origin |
+| `front/public/robots.txt` | No upstream comment or placeholder sitemap line |
+| `front/scripts/test-deployment-smoke.mjs`, `front/package.json` | `test:amvara9-smoke` renamed to `test:deployment-smoke`, loopback default; `sitemap:publish` script added |
+
+### Build, deployment, and operations
+
+- Marketing-site sync removed from `front/docker-entrypoint.sh`,
+  `docker-compose.yml`, `docker-compose.dev.yml`, `front/angular.json`,
+  `front/Dockerfile.prod`, `front/nginx.conf`, `zerops.yaml`, and
+  `zerops-web.conf`; the dev host port 80 mapping was removed.
+- Nine upstream scripts are archived behind `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1`
+  (marketing sync/deploy, upstream preflights, promote, deploy-amvara9, flatten).
+- `config.env.example`, `config.env.production.example`, `.secrets.example`, and
+  `config/marketing-sites.json` reflect the no-fallback and archived-tool rules.
+- `certbot/README.md`, `certs/README.md`, and `haproxy/README.md` use operator
+  placeholders instead of upstream hosts.
+- `scripts/check-legacy-destinations.py` is the regression gate; `README.md`,
+  `AGENTS.md`, and the docs set were updated.
+
+### Superseded earlier entries
+
+- `front/public/sitemap.xml` is gone; the sitemap is generated at build time from
+  the template.
+- The `noreply@satisfecho.de` local/test fallback is gone; mail is disabled until
+  a valid sender is configured.
+- Marketing/deploy tooling is archived; `front/sites/**` is inert and not served.
+
+### Verification
+
+- `scripts/check-legacy-destinations.py`: 555 files, pass.
+- Production-static Angular build: pass (37.6 s; pre-existing warnings only).
+- ChromeHeadless Jasmine: 21/21 pass; TypeScript checks clean; Python
+  `compileall` clean; destination-policy unittest 3/3 pass.
+- Sitemap publisher: 38 same-origin URLs; rejects retired origin; emits nothing
+  when unset.
+- Backend service tests, Docker builds, and full-stack E2E remain blocked in this
+  environment.

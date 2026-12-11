@@ -20,7 +20,7 @@ A clean worktree of `main` @ `c8239ce` was built before comparing results:
 | CommonJS warnings (`dijkstrajs`, `pngjs` via `qrcode`) | 2 | 2 | Pre-existing, unchanged |
 | Node 26 `module.register()` deprecation | Yes | Yes | Tooling warning, not from this change |
 | `front/public/i18n/*.json` parse (10 locales) | Not run | 10/10 valid | **Pass** |
-| `front/public/sitemap.xml` XML parse | Not run | Valid | **Pass** |
+| Sitemap XML parse (then `front/public/sitemap.xml`) | Not run | Valid | **Pass**; Phase 3 replaced it with a build-time template |
 | `git diff --check` | n/a | Clean | **Pass** |
 
 Output location after changes: `front/dist/front`. Initial bundle 452.74 kB raw /
@@ -63,11 +63,49 @@ Python-capable host before a production rollout.
 - Recovery tightened blank/malformed sender validation and added coverage for
   tenant SMTP overrides. No live mail was sent.
 
+## Phase 3 verification (2026-12-11)
+
+Phase 3 removed the remaining active upstream mail fallback, marketing
+synchronization, redirect targets, and hardcoded sitemap origin, and added a
+regression scanner plus destination-policy tests. Environment: same Windows host;
+no Docker; `uv` Python 3.12.13 was used for standalone Python checks (it lacks the
+backend service dependencies).
+
+| Check | Result |
+| --- | --- |
+| `python scripts/check-legacy-destinations.py` | **Pass**, checked 555 runtime, deployment and smoke-test files |
+| `npm run build -- --configuration production-static` | **Pass**, bundle generation 37.6 s; same pre-existing warnings |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | **Pass**, 21/21 specs |
+| `tsc -p tsconfig.app.json --noEmit` / `tsconfig.spec.json` | **Clean** |
+| `python -m compileall back/app back/tests back/scripts` | **Clean** |
+| `python -m unittest ... test_deployment_destinations.py` | **Pass**, 3 tests |
+| Sitemap publisher, valid origin | 38 URLs, all same-origin; robots sitemap line present |
+| Sitemap publisher, retired origin | Rejected, non-zero exit |
+| Sitemap publisher, unset origin | No sitemap; robots has no sitemap line |
+| `node --check` on new/renamed scripts | **Clean** |
+| Puppeteer about / features / landing-provider-links | **Pass** against the built bundle on loopback |
+| `git diff --check` | **Clean** |
+
+New coverage:
+
+- `back/tests/test_deployment_destinations.py` exercises the retired-host and
+  allowed-destination rules without service dependencies.
+- `back/tests/test_email_from_production.py` now covers the empty default, the
+  all-environment send guard, and tenant override rejection.
+- `front/src/app/users/support-access.spec.ts` covers the hidden action when the
+  mailbox is unset, pre-fill when configured, and generated `mailto:` link.
+- `front/scripts/publish-sitemap.mjs` behavior was verified for valid, retired,
+  and unset origins.
+
+Still blocked: backend `pytest` (missing FastAPI, pydantic-settings,
+email-validator, pytest in the host interpreter), Docker image builds, and
+full-stack E2E/live mail. See the Phase 3 document for the operator checklist.
+
 ## Verification performed
 
 - Full production Angular build, twice (baseline worktree and modified tree).
 - JSON validity for all 10 locales in `front/public/i18n/`.
-- XML validity for `front/public/sitemap.xml`.
+- XML validity for the sitemap template (the Phase 1 snapshot used `front/public/sitemap.xml`).
 - `git diff --check` (no whitespace/conflict markers).
 - Source review confirming no API route, enum value, session marker, translation
   key, migration, auth, payment, or tax code was renamed. See
@@ -83,7 +121,7 @@ Python-capable host before a production rollout.
 
 | Area | Reason | Residual risk |
 | --- | --- | --- |
-| Backend `pytest` / API tests | No Python interpreter and no Docker on host | Low: backend business logic/schema untouched; Phase 2 adds support-email settings, one public endpoint, and mail-sender guards, covered by `test_email_from_production.py` but not executed here |
+| Backend `pytest` / API tests | No backend dependencies or Docker on host | Low: backend business logic/schema untouched; destination-policy tests execute standalone (3 pass), but `test_email_from_production.py` and the full suite are not executed here |
 | Database migrations | No PostgreSQL; no schema changes in this pass | None expected |
 | Live stack smoke tests | No Docker/WSL; stack cannot run | Medium: runtime behavior not exercised here; a deployment smoke test is required |
 | Puppeteer E2E (`front/scripts/*.mjs`) | Requires a running app and Chrome; no stack available | Medium: verify on the deployment host with the checklist |
@@ -113,8 +151,9 @@ git worktree remove --force <temp>/tera-baseline
 
 ## Verdict
 
-Frontend compilation, unit specs, and static asset validation **pass**, with only
-the pre-existing warnings listed above. Backend and end-to-end verification remain
-**blocked by the environment** and must be completed on a Docker/Python-capable
-host before production rollout. No regression was observed in the checks that
-could be executed.
+Frontend compilation, unit specs, destination-policy tests, sitemap publication
+cases, and the legacy-destination scanner **pass**, with only the pre-existing
+warnings listed above. Backend service tests, Docker builds, and end-to-end
+verification remain **blocked by the environment** and must be completed on a
+Docker/Python-capable host before production rollout. No regression was observed
+in the checks that could be executed.

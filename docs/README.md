@@ -3,6 +3,7 @@
 Tera is based on Satisfecho POS. See [the rebrand change log](tera-rebrand.md)
 and the 2026-12 completion set: [audit](tera-rebranding-audit.md),
 [changes](tera-rebranding-changes.md), [legacy compatibility](tera-legacy-compatibility.md),
+[legacy infrastructure elimination](tera-legacy-infrastructure-elimination.md),
 [test report](tera-rebranding-test-report.md), and
 [deployment checklist](tera-rebranding-deployment-checklist.md). The machine-readable
 ledger is [tera-rebranding-inventory.tsv](tera-rebranding-inventory.tsv), and the
@@ -22,7 +23,7 @@ This folder contains deployment guides, feature documentation, implementation pl
 | Try Tera and record the demo | [tera-demo.md](tera-demo.md) |
 | Review the Tera release and bootstrap procedure | [tera-release.md](tera-release.md) |
 | Review branding corrections and preserved identifiers | [tera-branding-audit.md](tera-branding-audit.md) |
-| Review the 2026-12 rebrand completion, compatibility, tests, and deploy steps | [tera-rebranding-audit.md](tera-rebranding-audit.md), [tera-rebranding-changes.md](tera-rebranding-changes.md), [tera-legacy-compatibility.md](tera-legacy-compatibility.md), [tera-rebranding-test-report.md](tera-rebranding-test-report.md), [tera-rebranding-deployment-checklist.md](tera-rebranding-deployment-checklist.md) |
+| Review the 2026-12 rebrand completion, compatibility, tests, and deploy steps | [tera-rebranding-audit.md](tera-rebranding-audit.md), [tera-rebranding-changes.md](tera-rebranding-changes.md), [tera-legacy-compatibility.md](tera-legacy-compatibility.md), [tera-legacy-infrastructure-elimination.md](tera-legacy-infrastructure-elimination.md), [tera-rebranding-test-report.md](tera-rebranding-test-report.md), [tera-rebranding-deployment-checklist.md](tera-rebranding-deployment-checklist.md) |
 | Plan the frontend redesign | [tera-frontend-redesign-inventory.md](tera-frontend-redesign-inventory.md) |
 | Set up Revolut (sandbox, redirects, certificates) | [REVOLUT.md](REVOLUT.md) |
 | Run Puppeteer/UI tests | [testing.md](testing.md) |
@@ -58,6 +59,7 @@ This folder contains deployment guides, feature documentation, implementation pl
 | [0001-ci-cd-amvara9.md](0001-ci-cd-amvara9.md) | Upstream CI/CD reference: amvara9 deployment, demo reset and unpaid public delivery cleanup. These host-specific instructions do not deploy Tera. |
 | [0073-google-analytics.md](0073-google-analytics.md) | GA4 gtag: measurement ID via gitignored `.secrets`, injected at front container start (never commit the ID). |
 | [0004-deployment.md](0004-deployment.md) | Deployment guide: configuration (API_URL, WS_URL, CORS), deploy steps (git pull, compose, migrations, seeds, optional demo reset). See also [0027](0027-amvara9-menu-images-troubleshooting.md) for uploads 404. |
+| [tera-legacy-infrastructure-elimination.md](tera-legacy-infrastructure-elimination.md) | Phase 3: retired-domain/email rejection, marketing sync removal, build-time sitemap, archived tooling, operator remediation, and verification. |
 | [0057-deploy-css-fix-amvara9.md](0057-deploy-css-fix-amvara9.md) | **Shipped:** stale front build on deploy - `deploy-amvara9.sh` `--no-cache` front + `index.html` no-cache headers; historical incident notes. |
 | [0026-haproxy-ssl-amvara9.md](0026-haproxy-ssl-amvara9.md) | HAProxy SSL on amvara9: durable cert path (certbot/haproxy-certs), reload without overwriting certs. See also [0027](0027-amvara9-menu-images-troubleshooting.md) for uploads 404. |
 | [0027-amvara9-menu-images-troubleshooting.md](0027-amvara9-menu-images-troubleshooting.md) | amvara9 public menu/catalog image 404s on `/api/uploads/…` - **ops guide; upload routes shipped**; JSON `Image not found` → missing file / orphan DB ref (not StaticFiles redeploy). |
@@ -96,7 +98,7 @@ This folder contains deployment guides, feature documentation, implementation pl
 | [0088-owner-signup-email-verify-inactive-tenants.md](0088-owner-signup-email-verify-inactive-tenants.md) | Owner signup 6-digit email verify, platform notify, and inactive tenant soft/hard delete (#442). |
 | [0053-satisfecho-delivery-order-channel.md](0053-satisfecho-delivery-order-channel.md) | Tera Delivery: staff Delivery tab / courier API, public checkout `/delivery/{tenantId}`, fee/postal/radius coverage, guest track `/delivery/{tenantId}/track`, unpaid public TTL cleanup (issue #297 / #306). |
 | [0054-restaurant-groups.md](0054-restaurant-groups.md) | Restaurant groups: multi-location join codes; optional shared billing customers/products (issue #283). |
-| [0055-public-seo.md](0055-public-seo.md) | Tera public SEO: titles/meta/OG, robots.txt, sitemap.xml, noindex for staff shells; legacy URL follow-up after submission (upstream issue #307). |
+| [0055-public-seo.md](0055-public-seo.md) | Tera public SEO: titles/meta/OG, robots.txt, build-time sitemap publication from `PUBLIC_APP_BASE_URL`, noindex for staff shells; historical upstream issue #307. |
 | Public `/features` page | Marketing capabilities grid for prospects (no login). Each card links to a detail page at `/features/{slug}`. Linked from landing nav; shares `app-landing-site-footer`. Indexed in root [README.md](../README.md) Features / Access Points; smoke: `npm run test:features --prefix front` ([testing.md](testing.md)). |
 | Public `/about` page | About Tera, with upstream Satisfecho POS / Amvara Consulting S.L. attribution (no login). Linked from landing/features/pricing nav and footer Support; shares `app-landing-site-footer`. Smoke: `npm run test:about --prefix front` ([testing.md](testing.md)). |
 | [REVOLUT.md](REVOLUT.md) | Revolut Merchant API: checkout extension, sandbox CSR, redirect URLs, tenant payment setup. |

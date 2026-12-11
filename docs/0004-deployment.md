@@ -2,7 +2,7 @@
 
 This guide covers **configuration** (API_URL, WS_URL, CORS) and **deploy steps** to run Tera on a server or custom domain. For the Tera bootstrap procedure and current demo deployment, start with [tera-release.md](tera-release.md).
 
-**Upstream reference:** amvara9 automatic deployment belongs to the original project, not this Tera repository. See [0001-ci-cd-amvara9.md](0001-ci-cd-amvara9.md); do not run its host-specific commands against the temporary demo.
+**Historical reference:** amvara9 automatic deployment belongs to the upstream project, not this Tera repository. Tera does not operate that pipeline; the archived deploy script exits unless `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1`. See [0001-ci-cd-amvara9.md](0001-ci-cd-amvara9.md) for history only.
 
 ---
 
@@ -66,7 +66,7 @@ CORS_ORIGINS=http://192.168.1.100:4202
 CORS_ORIGINS=http://localhost:4202,http://127.0.0.1:4202,http://localhost:4200,http://127.0.0.1:4200
 ```
 
-**Wildcard `*`:** Allowed only when **not** in production (e.g. `./run.sh` sets `CORS_ORIGINS=*` for phone/LAN testing). Do **not** use `*` on amvara9 / `docker-compose.prod.yml` - the backend refuses to boot. On amvara9, **`scripts/deploy-amvara9.sh`** rewrites empty/`*` `CORS_ORIGINS` to `https://satisfecho.de,https://www.satisfecho.de` (or **`PRODUCTION_CORS_ORIGINS`**) before migrate. Public QR menus served through the same HAProxy host are **same-origin** and do not need a wildcard.
+**Wildcard `*`:** Allowed only when **not** in production (e.g. `./run.sh` sets `CORS_ORIGINS=*` for phone/LAN testing). Do **not** use `*` in production / `docker-compose.prod.yml` - the backend refuses to boot. Set `CORS_ORIGINS` explicitly to your deployment origins; the backend refuses wildcard or empty values in production and no deploy script rewrites them. Public QR menus served through the same HAProxy host are **same-origin** and do not need a wildcard.
 
 ### Example config.env snippets
 
@@ -99,7 +99,7 @@ Prefer relative `API_URL=/api` and empty `WS_URL` (same-origin). Set `CORS_ORIGI
 
 ### Production flag (`PRODUCTION`)
 
-`docker-compose.prod.yml` sets **`PRODUCTION=true`** on the **back** service so `settings.is_production` enables Secure auth cookies, production rate limits, **hides public API docs** (`/docs`, `/redoc`, `/openapi.json` → 404), **refuses to boot** if `SECRET_KEY` or `REFRESH_SECRET_KEY` still starts with the documented `CHANGE_THIS…` placeholder, and **refuses `CORS_ORIGINS=*`** (or an empty list). You do **not** need to set `PRODUCTION` in `config.env` for amvara9; the compose overlay wins over the mounted env file. Local **`docker-compose.dev.yml`** leaves it unset (`False`) so `/api/docs` stays available and placeholders / `*` remain usable for developers. Optional overrides in `config.env.example`: `PRODUCTION`, and `ENABLE_API_DOCS=true` only if you must remount Swagger in a production-like environment.
+`docker-compose.prod.yml` sets **`PRODUCTION=true`** on the **back** service so `settings.is_production` enables Secure auth cookies, production rate limits, **hides public API docs** (`/docs`, `/redoc`, `/openapi.json` → 404), **refuses to boot** if `SECRET_KEY` or `REFRESH_SECRET_KEY` still starts with the documented `CHANGE_THIS…` placeholder, and **refuses `CORS_ORIGINS=*`** (or an empty list). You do **not** need to set `PRODUCTION` in `config.env` for a production host; the compose overlay wins over the mounted env file. Local **`docker-compose.dev.yml`** leaves it unset (`False`) so `/api/docs` stays available and placeholders / `*` remain usable for developers. Optional overrides in `config.env.example`: `PRODUCTION`, and `ENABLE_API_DOCS=true` only if you must remount Swagger in a production-like environment.
 
 ### Important notes
 
@@ -125,8 +125,8 @@ Steps to get the latest **master** or **main** branch deployed on a server where
 
 1. **SSH to the server** and go to the project directory:
    ```bash
-   ssh amvara8
-   cd /path/to/pos
+   ssh your-server
+   cd /path/to/tera
    ```
 
 2. **Fetch and switch to the branch you want to deploy** (e.g. `main` or `master`):
@@ -162,7 +162,7 @@ Steps to get the latest **master** or **main** branch deployed on a server where
    ```
 
 7. **(Optional) Daily demo order/reservation reset**  
-   On production (e.g. amvara9), schedule a host cron so tenant 1 demo orders and reservations stay fresh. See [Daily demo data reset](0001-ci-cd-amvara9.md#daily-demo-data-reset-tenant-1). Manual one-shot:
+   On production, schedule a host cron so tenant 1 demo orders and reservations stay fresh. See [Daily demo data reset](0001-ci-cd-amvara9.md#daily-demo-data-reset-tenant-1). Manual one-shot:
 
    ```bash
    ./scripts/reset-demo-data-on-server.sh
@@ -225,7 +225,7 @@ If you use a reverse proxy (nginx, Traefik, HAProxy, etc.):
 - Ensure `WS_URL` uses `ws://` for HTTP or `wss://` for HTTPS.
 - Check that the WebSocket port is accessible.
 - Verify WebSocket bridge container is running.
-- **Build note:** `ws-bridge` uses `FROM pos-back` via Compose `additional_contexts` (back is tagged `pos-back:latest`). Do not hard-code `<directory>-back` (e.g. `pos2-back`); rebuild with `docker compose … build back ws-bridge`. Entrypoint is `uvicorn main:app` on port **8021** (not backend `app.main`).
+- **Build note:** `ws-bridge` uses `FROM pos-back` via Compose `additional_contexts` (back is tagged `pos-back:latest`). Do not hard-code `<directory>-back` (e.g. `tera-back`); rebuild with `docker compose … build back ws-bridge`. Entrypoint is `uvicorn main:app` on port **8021** (not backend `app.main`).
 
 **CORS errors**
 - Ensure `CORS_ORIGINS` includes the exact frontend URL (including protocol and port).

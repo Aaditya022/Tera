@@ -22,7 +22,7 @@ automation; this pass does not do so.
 | `POS2` network/volume/container names | compose files, deploy scripts, docs | Infrastructure addresses; changing them breaks existing deployments and volumes |
 | `Gustazo` demo fixtures | i18n/demo content/seeds | Demo tenant content is data, not product branding |
 | `SUPPORT_EMAIL` (optional deployment setting) | support-access workflow | Replaced the hardcoded upstream identity in Phase 2. Unset hides the owner/admin support action; existing DB users are untouched |
-| `noreply@satisfecho.de` (`EMAIL_FROM` fallback) | backend settings, `config.env.example`, tests | Retained only for local dev/tests. Production rejects it at startup when SMTP is configured and blocks it at send time |
+| `noreply@satisfecho.de` (retired sender) | rejection denylist and security tests only | No longer a default or fallback. `EMAIL_FROM` defaults to empty; startup and send-time guards reject this address in every environment |
 | `satisfecho-delivery` feature demo route | Angular route/feature data | Compatibility with existing links/tests |
 
 ## Legal, historical, and attribution content (preserve)
@@ -36,10 +36,13 @@ automation; this pass does not do so.
   README. Active TOS/privacy text no longer names the upstream operator or domain;
   it is operator-neutral Tera copy. A deployment must still have the resulting
   legal text reviewed and supply its own entity/contact details.
-- Upstream marketing content (`front/sites/**`, `config/marketing-sites.json`) and
-  upstream-operated tools (`test-amvara9-smoke.mjs`, `record-promo-video.mjs`,
-  marketing/deploy scripts and related docs). `test-support-access.mjs` now reads
-  the deployment `SUPPORT_EMAIL` instead of a hardcoded identity.
+- Upstream marketing content (`front/sites/**`, `config/marketing-sites.json`) is
+  inert in Tera: it is no longer copied, mounted, or served by any build or
+  deployment. Marketing/deploy scripts are archived behind
+  `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1` and related docs are historical. The
+  deployment smoke script is now `test-deployment-smoke.mjs` and defaults to
+  loopback. `test-support-access.mjs` reads the deployment `SUPPORT_EMAIL`
+  instead of a hardcoded identity.
 
 ## Support access (resolved in Phase 2)
 
@@ -80,9 +83,12 @@ copy of production data. `scripts/migrate-demo-to-postgres.sh` and
       or migration was renamed in this pass.
 - [x] Frontend production build compiles against the unchanged API interfaces.
 - [ ] Backend test suite (requires Python + PostgreSQL/Redis; not available in the
-      audit environment).
+      audit environment). The standalone destination-policy tests
+      (`back/tests/test_deployment_destinations.py`, 3 tests) do pass.
 - [ ] End-to-end delivery, support-access, and wallet tests on a running stack.
-- [ ] Production EMAIL_FROM/support-identity guards verified. Tests exist in
-      `back/tests/test_email_from_production.py` but require an approved Python
-      environment.
-- [ ] Deployment smoke test with the Tera configuration applied.
+- [x] `EMAIL_FROM`/support-identity rejection rules are covered by
+      `back/tests/test_email_from_production.py`; full execution remains blocked
+      here, so deployment must re-run it.
+- [ ] Deployment smoke test with the Tera configuration applied
+      (`npm run test:deployment-smoke --prefix front`, explicit `BASE_URL`).
+- [x] `scripts/check-legacy-destinations.py` passes over 555 deployable files.
