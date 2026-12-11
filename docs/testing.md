@@ -464,7 +464,7 @@ npm run test:customer-register-login --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 node front/scripts/test-customer-register-login.mjs
 ```
 
-- **Env:** `BASE_URL`, `CUSTOMER_EMAIL` (default: `customer-<timestamp>@amvara.de`), `CUSTOMER_PASSWORD`, `CUSTOMER_FULL_NAME`, `HEADLESS`.
+- **Env:** `BASE_URL`, `CUSTOMER_EMAIL` (required controlled test inbox; no default), `CUSTOMER_PASSWORD`, `CUSTOMER_FULL_NAME`, `HEADLESS`.
 - Opens `/customer/register`, submits, then `/customer/login` → `/customer`; asserts empty orders state.
 
 **Talk to POS** (#344; staff voice/text navigation demo):
