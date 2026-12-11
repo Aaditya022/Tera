@@ -987,8 +987,8 @@ front/src/app/orders/orders.component.ts	3182	45	satisfecho	CONTRACT	Preserve	Pe
 front/src/app/orders/orders.component.ts	3190	19	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	return this.isSatisfechoDelivery(order) || this.isMarketplaceDelivery(order);
 front/src/app/orders/orders.component.ts	3194	16	Satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	if (this.isSatisfechoDelivery(order)) return 'ORDERS.CHANNEL_SATISFECHO_DELIVERY';
 front/src/app/orders/orders.component.ts	3285	20	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	this.api.createSatisfechoDeliveryOrder({
-front/src/app/reports/reports.component.ts	733	23	pos2	INTERNAL	Preserve	Frontend identifier/comment	a.download = `pos2-sales-${from}-${to}.xlsx`;
-front/src/app/reports/reports.component.ts	755	23	pos2	INTERNAL	Preserve	Frontend identifier/comment	a.download = `pos2-sales-${report}-${from}-${to}.csv`;
+front/src/app/reports/reports.component.ts	733	23	pos2	INTERNAL	Replaced	Phase 3: exported filename rebranded	a.download = `tera-sales-${from}-${to}.xlsx`;
+front/src/app/reports/reports.component.ts	755	23	pos2	INTERNAL	Replaced	Phase 3: exported filename rebranded	a.download = `tera-sales-${report}-${from}-${to}.csv`;
 front/src/app/services/api.service.ts	1635	15	satisfecho	CONTRACT	Preserve	Persisted/API/key compatibility	/** table | satisfecho_delivery | marketplace */
 front/src/app/services/api.service.ts	1647	18	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	export interface SatisfechoDeliveryOrderCreate {
 front/src/app/services/api.service.ts	1664	18	Satisfecho	INTERNAL	Preserve	Frontend identifier/comment	export interface SatisfechoDeliveryOrderResponse {
