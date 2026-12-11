@@ -125,8 +125,8 @@ Steps to get the latest **master** or **main** branch deployed on a server where
 
 1. **SSH to the server** and go to the project directory:
    ```bash
-   ssh amvara8
-   cd /path/to/pos
+   ssh your-server
+   cd /path/to/tera
    ```
 
 2. **Fetch and switch to the branch you want to deploy** (e.g. `main` or `master`):
@@ -162,7 +162,7 @@ Steps to get the latest **master** or **main** branch deployed on a server where
    ```
 
 7. **(Optional) Daily demo order/reservation reset**  
-   On production (e.g. amvara9), schedule a host cron so tenant 1 demo orders and reservations stay fresh. See [Daily demo data reset](0001-ci-cd-amvara9.md#daily-demo-data-reset-tenant-1). Manual one-shot:
+   On production, schedule a host cron so tenant 1 demo orders and reservations stay fresh. See [Daily demo data reset](0001-ci-cd-amvara9.md#daily-demo-data-reset-tenant-1). Manual one-shot:
 
    ```bash
    ./scripts/reset-demo-data-on-server.sh
