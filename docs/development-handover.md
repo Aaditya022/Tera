@@ -80,3 +80,29 @@ Current production checks passed:
    ```bash
    ./run.sh -dev
    ```
+
+## Required software and dependency versions
+
+- Git.
+- Node.js 22 or newer for the frontend.
+- Python 3.12 or newer for the backend.
+- Docker and Docker Compose.
+- PostgreSQL 18.
+- Redis 7.
+- Google Chrome for Puppeteer-based tests.
+- Zerops CLI for production deployments.
+
+Frontend dependency highlights:
+
+- Angular CLI 21.
+- TypeScript 5.9.
+- Angular core 21.0.8.
+
+Backend dependency highlights:
+
+- FastAPI.
+- Uvicorn.
+- SQLModel.
+- psycopg 3.
+- Pydantic Settings.
+- bcrypt, python-jose, redis, slowapi, stripe, Pillow, requests, aiosmtplib, email-validator, phonenumbers, reportlab, openpyxl.
