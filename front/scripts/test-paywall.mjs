@@ -130,7 +130,7 @@ async function main() {
   const requirePaywall = truthy(process.env.REQUIRE_PAYWALL);
   const headless = isHeadless();
   const stamp = Date.now();
-  const email = process.env.REGISTER_EMAIL || `test-paywall-${stamp}@amvara.de`;
+  const email = requireTestEmail('REGISTER_EMAIL');
   const password = process.env.REGISTER_PASSWORD || 'testpass123';
   const fullName = process.env.REGISTER_FULL_NAME || 'Paywall Smoke';
   const tenantName = process.env.REGISTER_TENANT_NAME || `Paywall Smoke ${stamp}`;
