@@ -50,7 +50,7 @@ async function main() {
       const res = await fetch(loginUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ username: 'rate-limit-test@amvara.de', password: 'wrong' }),
+        body: new URLSearchParams({ username: 'fixture@example.org', password: 'wrong' }),
       });
       loginStatuses.push(res.status);
       console.log('   Attempt', i + 1, '->', res.status, i < LOGIN_LIMIT ? '' : '(expect 429)');
