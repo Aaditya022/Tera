@@ -65,7 +65,7 @@ Pytest sets **`RATE_LIMIT_ENABLED=false`** via `back/tests/conftest.py` (and `pg
 
 `tests/test_public_menu_order_response.py` checks that the first public menu order response is **`created`** and the next is **`updated`** (same `order_id`).
 
-`tests/test_settings_defaults.py` asserts the **`EMAIL_FROM`** settings default is **`noreply@satisfecho.de`** (not **`example.com`**) so local dev/tests keep working. Production does not rely on that fallback: when SMTP credentials are configured, startup rejects the upstream sender and `send_email` blocks any `satisfecho.de` From address at runtime. `tests/test_email_from_production.py` covers both paths.
+`tests/test_settings_defaults.py` asserts that `EMAIL_FROM` is empty by default. All environments require an explicit sender when SMTP is enabled; pytest captures SMTP locally. Browser tests that create accounts or send confirmations require a tester-controlled mailbox. See [Phase 3 verification](tera-legacy-infrastructure-elimination.md).
 
 **Note:** `GET /users/me` returns **200** with JSON **`null`** when there is no session (not **401**), so the SPA auth probe does not show as a failed request for guests.
 
