@@ -5,3 +5,19 @@ Scope: static inventory of the Angular frontend in `front/` for the Tera redesig
 Method: repository scan of `front/src`, `front/public/i18n`, `front/scripts`, and
 `front/package.json`; no live stack was required. This document describes the
 current UI surface and dependencies only. It does not change application behavior.
+
+## Architecture snapshot
+
+| Item | Current state |
+| --- | --- |
+| Framework | Angular 21.0.8, standalone components, signals, new control flow (`@if`/`@for`) |
+| Rendering | Angular SSR (`@angular/ssr` 21.0.6) with Express 5 server bundle |
+| Styling | Global SCSS tokens plus component SCSS; no Tailwind or component library |
+| i18n | `@ngx-translate/core` 16, 10 locales (`ar, bg, ca, de, en, es, fr, hi, ur, zh-CN`), 3,298 keys in `en.json`; RTL for `ar` and `ur` |
+| Data | `HttpClient` through `ApiService`; WebSocket notifications for live operational screens |
+| Grids | AG Grid 35 in reports and data-heavy views |
+| Other UI libraries | `angularx-qrcode`, `html5-qrcode`, `qrcode` |
+| Source size | 204 tracked files under `front/src`; 88 components, 67 route definitions (+7 inventory child routes), 12 services, 10 guards |
+| Templates | 75 components with inline templates; 13 with external `templateUrl` |
+| Styles | 63 components with inline `styles`; 26 with `styleUrl`; 37 SCSS files; ~11,263 SCSS lines |
+| Tests | 3 Jasmine specs (18 specs pass); 69 `test-*.mjs` Puppeteer/Node scripts in `front/scripts` |
