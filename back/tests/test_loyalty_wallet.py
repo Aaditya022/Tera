@@ -165,7 +165,7 @@ class TestLoyaltyWallet(PgClientTestCase):
         self._enable_program()
         join = self.client.post(
             f"/public/tenants/{self.tenant.id}/loyalty/join",
-            json={"display_name": "Ada", "email": "ada.wallet@amvara.de"},
+            json={"display_name": "Ada", "email": "ada.wallet@example.org"},
         )
         self.assertEqual(join.status_code, 200, join.text)
         token = join.json()["membership"]["member_token"]
