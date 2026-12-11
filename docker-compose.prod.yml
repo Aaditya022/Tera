@@ -1,4 +1,4 @@
-# Production overlay (amvara9 / deploy). Use with base:
+# Single-host production overlay. Use with base:
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up
 # HAProxy uses haproxy.prod.cfg + certbot/haproxy-certs; ports 80 and 443.
 services:
