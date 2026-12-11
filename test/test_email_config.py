@@ -44,17 +44,17 @@ async def main():
             print(f"   Sending test email to {test_email}...")
             success = await send_email(
                 to_email=test_email,
-                subject="POS2 System - Test Email",
+                subject="Tera System - Test Email",
                 html_content="""
                 <html>
                 <body>
-                    <h1>Test Email from POS2 System</h1>
+                    <h1>Test Email from Tera System</h1>
                     <p>If you received this email, your SMTP configuration is working correctly!</p>
-                    <p>This is a test email sent from the POS2 backend system.</p>
+                    <p>This is a test email sent from the Tera backend system.</p>
                 </body>
                 </html>
                 """,
-                text_content="Test Email from POS2 System\n\nIf you received this email, your SMTP configuration is working correctly!"
+                text_content="Test Email from Tera System\n\nIf you received this email, your SMTP configuration is working correctly!"
             )
             
             if success:
