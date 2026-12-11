@@ -295,3 +295,21 @@ and screen-reader checks, especially for POS, kitchen, menu, booking, and checko
 - Marketing uses deployment placeholders (`https://your-domain.tld`) in
   robots/sitemap and runtime origin metadata. Do not introduce a fabricated Tera
   domain.
+
+## Recommended redesign sequence
+
+1. Run the stack and capture baseline screenshots (marketing, auth, dashboard,
+   orders, tables, menu, kitchen, booking, delivery, settings, reports) at phone,
+   tablet, and desktop widths, including RTL.
+2. Consolidate design tokens and breakpoints; map existing media queries to the
+   canonical scale and define typography, density, focus, and motion standards.
+3. Redesign the shared shell (`sidebar`, mobile header, staff toolbar, guest
+   header, footer) before page-level work.
+4. Redesign high-revenue flows in order: orders, tables/canvas, menu, kitchen/bar,
+   reservations/working plan.
+5. Split settings into manageable sections without changing deep links or
+   permission gates; redesign settings navigation and forms incrementally.
+6. Refresh public guest surfaces with tenant theming, conversion clarity, and
+   accessibility; then portals and marketing.
+7. Retire inline templates/styles only after visual and E2E coverage exists. Prefer
+   extracting shared primitives over rewriting 5,000-line components.
