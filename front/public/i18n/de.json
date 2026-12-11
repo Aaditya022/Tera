@@ -3432,7 +3432,7 @@
         "HERO_SUBTITLE": "Self-Hosting oder Cloud unter AGPLv3 — prüfen, erweitern und Vendor Lock-in vermeiden.",
         "BENEFIT_1": "Voller Quellcode-Zugang auf GitHub.",
         "BENEFIT_2": "Self-Hosting ohne Lizenzgebühren oder gehostetes Tera nutzen.",
-        "BENEFIT_3": "Community- und kommerzieller Support über Amvara.",
+        "BENEFIT_3": "Community-Support über den öffentlichen Issue-Tracker des Projekts.",
         "HOW_1": "Repository klonen und dem README-Setup folgen.",
         "HOW_2": "Mit Docker Compose auf Ihrer Infrastruktur betreiben.",
         "HOW_3": "Oder für gehostetes Tera mit verwalteten Updates registrieren."
