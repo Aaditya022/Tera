@@ -247,3 +247,17 @@ WebSocket usage is present in `api.service.ts`, menu, orders, kitchen/bar,
 reservations, and customer display. A redesign must preserve connection scope
 (tenant/session), reconnect behavior, and live updates; visual changes must not
 mount/unmount these subscriptions differently without testing.
+
+### Guards
+
+`auth.guard.ts`, `role.guard.ts` (`roleGuard`, `adminGuard`, `tableAccessGuard`,
+`orderAccessGuard`, `scheduleGuard`, `workingPlanViewRedirectGuard`),
+`ui-module.guard.ts`, `reservation-access.guard.ts`, `provider.guard.ts`,
+`courier.guard.ts`, `customer.guard.ts`, `platform.guard.ts`,
+`permission.guard.ts`, and `tables-canvas-deactivate.guard.ts`.
+
+Roles: owner, admin, kitchen, bartender, waiter, receptionist, courier, provider,
+platform_operator, plus end-user customers. Sidebar visibility is driven by
+`PermissionService` plus per-tenant UI module flags
+(`tables`, `kitchen_bar`, `reservations`, `working_plan`, `users`, `contracts`,
+`inventory`, `providers`).
