@@ -30,6 +30,8 @@ RUN node scripts/get-commit-hash.js
 
 # Build the application for production (static output)
 RUN npm run build -- --configuration production-static
+ARG PUBLIC_APP_BASE_URL=
+RUN node scripts/publish-sitemap.mjs
 
 # Inject app version into built index.html for smoke test (landing page version check without login)
 RUN node scripts/inject-version-into-index.js
@@ -41,14 +43,6 @@ FROM nginx:alpine
 # Angular 17+ outputs to dist/front/browser for static builds
 COPY --from=builder /app/dist/front/browser /usr/share/nginx/html
 
-# Marketing sites: front/sites/<slug>/ → /usr/share/nginx/html/sites/<slug>/ (URLs /slug/)
-COPY sites/ /usr/share/nginx/html/sites/
-COPY scripts/generate-marketing-nginx-include.sh /docker-gen-marketing.sh
-RUN chmod +x /docker-gen-marketing.sh \
-  && mkdir -p /etc/nginx/snippets \
-  && /docker-gen-marketing.sh > /etc/nginx/snippets/marketing-sites.generated.conf
-
-# Copy custom Nginx configuration (includes marketing-sites.generated.conf)
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copy entrypoint script
