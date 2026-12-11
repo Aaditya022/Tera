@@ -11,7 +11,7 @@ class TestMenuStockAlert(PgClientTestCase):
         super().setUp()
         self.tenant = models.Tenant(
             name="Stock Alert Tenant",
-            email="pos-menu-stock-alert@amvara.de",
+            email="pos-menu-stock-alert@example.org",
         )
         self.session.add(self.tenant)
         self.session.commit()
