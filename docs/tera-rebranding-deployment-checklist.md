@@ -12,11 +12,11 @@ must be supplied by the operator.
 | `POSTGRES_*` | Production database credentials | Back up before upgrading |
 | `CORS_ORIGINS` | Comma-separated real frontend origin(s) | Use the Tera origin, not `satisfecho.de` |
 | `PUBLIC_APP_BASE_URL` | Public HTTPS origin, e.g. `https://pos.example.com` | Used for canonical/OG URLs, wallet logo, QR flows |
-| `EMAIL_FROM` | Tera-owned sender mailbox | The legacy `noreply@satisfecho.de` fallback is unsafe for production |
+| `EMAIL_FROM` | Tera-owned sender mailbox | Required once SMTP credentials are set: production startup rejects the legacy `noreply@satisfecho.de` sender, and sends from `satisfecho.de` are blocked at runtime |
 | SMTP settings | Real transactional mail provider | Verify SPF/DKIM/DMARC for the Tera domain |
 | `API_URL`, `WS_URL` (frontend) | Public API/WebSocket origins | Must match the deployed reverse proxy |
 | Terms / privacy URLs, company name | Tera legal entity and reviewed policies | Do not present upstream-operated legal text as Tera's own |
-| Support contact | Tera support channel | Decide whether to keep the legacy in-app support account (see compatibility doc) |
+| Support contact | `SUPPORT_EMAIL` (optional) | Leave empty to hide the in-app support workflow; set it only to a mailbox you control. Upstream support addresses are rejected in production |
 | Loyalty | Optional: Google/Apple Wallet issuer/keys | Wallet logo now derives from `PUBLIC_APP_BASE_URL/favicon.ico` |
 | SaaS/marketing flags | Only enable what is actually operated by Tera | Upstream marketing automation is off-limits |
 
