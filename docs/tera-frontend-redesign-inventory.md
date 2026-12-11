@@ -56,3 +56,27 @@ All component paths below are relative to `front/src/app/`.
 | `/customer/register` | `customer/customer-register.component.ts` | Public | Guest customer account |
 | `/customer/verify-email` | `customer/customer-verify-email.component.ts` | Public | Email verification |
 | `/platform/login` | `platform/platform-login.component.ts` | Public | Platform operator portal |
+
+### Public guest and tenant surfaces
+
+These pages must work without staff auth and often without a customer account. They
+share tenant branding, language selection, and public link conventions.
+
+| Route | Component | Access | Notes |
+| --- | --- | --- | --- |
+| `/menu/:token` | `menu/menu.component.ts` | Public | Table QR menu, cart, ordering, WebSocket updates |
+| `/menu/:token/payment-success` | `menu/payment-success.component.ts` | Public | Payment return |
+| `/display/:tableToken` | `customer-display/customer-display.component.ts` | Public | Second-screen live order summary |
+| `/public-menu/:tenantId` | `public-menu/public-menu.component.ts` | Public | Tenant public menu |
+| `/delivery/:tenantId` | `delivery/delivery-checkout.component.ts` | Public | Delivery checkout |
+| `/delivery/:tenantId/payment-success` | `delivery/delivery-payment-success.component.ts` | Public | Delivery payment return |
+| `/delivery/:tenantId/track` | `delivery/delivery-track.component.ts` | Public | Delivery tracking |
+| `/book/:tenantId` | `book/book.component.ts` | Public | Reservation booking |
+| `/:publicSlug/book` | `book/book.component.ts` | Public | Slug-first booking alias |
+| `/waitlist/:tenantId` | `waitlist-public/waitlist-public.component.ts` | Public | Waiting list |
+| `/feedback/:tenantId` | `feedback-public/feedback-public.component.ts` | Public | Guest feedback |
+| `/loyalty` | `loyalty-public/loyalty-public.component.ts` | Public | Loyalty entry |
+| `/loyalty/:tenantId` | `loyalty-public/loyalty-public.component.ts` | Public | Loyalty per tenant |
+| `/loyalty/card/:memberToken` | `loyalty-public/loyalty-card-public.component.ts` | Public | Member card / wallet |
+| `/orders` | `orders-public/orders-public.component.ts` | Public | Tenant ordering link list |
+| `/reservation` | `reservation-view/reservation-view.component.ts` | Public | Reservation lookup/management |
