@@ -202,3 +202,22 @@ redesign; do not remove existing behavior without visual regression coverage.
 
 RTL support is global (`_rtl.scss`, `document.dir`) and includes sidebar, tables,
 forms, icons, and phone/tablet behavior. Arabic and Urdu are RTL.
+
+## Complexity hotspots
+
+| Area | Evidence | Redesign risk |
+| --- | --- | --- |
+| Settings | `settings.component.ts` 5,381 lines; 21 sections; 10 child settings components | Very high; avoid a full rewrite in one pass |
+| Orders POS | `orders.component.ts` 5,082 lines | Very high; core revenue flow, forms, WebSocket, offline queue |
+| Tables | `tables-canvas.component.ts` 3,234; `tables.component.ts` 2,022 | High; drag/drop, deactivation guard, real-time |
+| Working plan | `working-plan.component.ts` 1,976 | High; schedule grid, roles, notifications |
+| Menu | `menu.component.ts` 1,870; `menu.component.html` 1,221; `menu.component.scss` 2,729 | Highest visual debt; public QR flow, cart, payments, WebSocket |
+| Products | `products.component.ts` 1,564 | High; catalog, stock, imports, pricing helper |
+| Kitchen/bar | `kitchen-display.component.ts` 1,207 | High; second-screen readability, real-time |
+| Reservations | `reservations.component.ts` 1,202 | High; diary, public booking parity |
+| Reports | `reports.component.html` 596; SCSS 770 | AG Grid theming and print/export behavior |
+| Book/delivery | `book.component.scss` 711; checkout HTML 393 | Public conversion flows |
+
+Largest external templates: menu (1,221), reports (596), book (417), delivery
+checkout (393), loyalty public (254), feedback public (252). Largest component
+styles: menu (2,729), reports (770), book (711), sidebar (602), products (423).
