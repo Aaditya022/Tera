@@ -38,15 +38,7 @@ def _public_api_base() -> str:
 
 
 def is_safe_http_url(url: str) -> bool:
-    try:
-        parsed = urlparse(url.strip())
-    except Exception:
-        return False
-    if parsed.scheme not in ("http", "https"):
-        return False
-    if not parsed.netloc:
-        return False
-    return True
+    return allowed_http_destination(url.strip())
 
 
 def click_redirect_url(tracking_token: str, target_url: str) -> str:
