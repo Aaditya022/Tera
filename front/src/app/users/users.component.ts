@@ -780,6 +780,8 @@ export class UsersComponent implements OnInit {
   }
 
   openSupportAccessModal() {
+    const support = this.supportEmail();
+    if (!support) return;
     const existing = this.users().find((u) => this.isSupportUser(u));
     if (existing) {
       this.openEditModal(existing, true);
@@ -787,7 +789,7 @@ export class UsersComponent implements OnInit {
     }
     this.editingUser.set(null);
     this.supportAccessFromShortcut.set(false);
-    this.formEmail = SUPPORT_USER_EMAIL;
+    this.formEmail = support;
     this.formFullName = this.translate.instant('USERS.SUPPORT_DEFAULT_NAME');
     this.formRole = 'admin';
     this.formPassword = '';
