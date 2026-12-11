@@ -421,24 +421,22 @@ class Settings(BaseSettings):
         return self
 
     @model_validator(mode="after")
-    def _reject_upstream_mail_identity_in_production(self) -> "Settings":
-        """Tera must not send or advertise mail as the original upstream project.
-
-        The legacy ``noreply@satisfecho.de`` fallback stays in place for local
-        development and tests, but production refuses it once SMTP credentials
-        are configured. ``send_email`` also blocks legacy senders at runtime so
-        a tenant-level SMTP setup cannot bypass this check.
-        """
-        if not self.is_production:
-            return self
+    def _validate_deployment_destinations(self) -> "Settings":
+        """Check operator-controlled destinations before any credentials are used."""
+        for field in ('public_app_base_url', 'public_terms_of_service_url', 'public_privacy_policy_url',
+                      'meta_oauth_redirect_uri', 'product_vision_api_url', 'loyalty_apple_web_service_base_url',
+                      'fiscal_middleware_base_url', 'tse_provider_base_url'):
+            value = getattr(self, field)
+            if value and not allowed_http_destination(value):
+                raise ValueError(f'Invalid deployment destination for {field.upper()}')
+        if retired_host(self.smtp_host) or _is_legacy_upstream_email(self.platform_operator_email):
+            raise ValueError('Retired SMTP host or platform notification mailbox')
         smtp_configured = bool(
             (self.smtp_user or "").strip() and (self.smtp_password or "").strip()
         )
-        if smtp_configured and not is_deployment_mailbox(self.email_from):
+        if (smtp_configured or self.email_from) and not is_deployment_mailbox(self.email_from):
             raise ValueError(
-                "Production SMTP requires a valid sender. "
-                "Set EMAIL_FROM to a mailbox on a domain you control; the legacy "
-                "noreply@satisfecho.de fallback is unsafe. "
+                "SMTP requires an explicit EMAIL_FROM on a domain you control. "
                 "See docs/0004-deployment.md."
             )
         if self.support_email and not is_deployment_mailbox(self.support_email):
