@@ -31,3 +31,19 @@ invent a Tera domain, mailbox, or legal entity.
 
 With SMTP unset or invalid, mail is skipped and the application keeps working.
 No message is sent to an upstream mailbox.
+
+## Redirects, links, and public URLs
+
+- Operator URL settings (`PUBLIC_APP_BASE_URL`, legal URLs, Meta OAuth redirect,
+  product vision endpoint, Wallet base URL, fiscal/TSE base URLs) are validated
+  as HTTP(S) origins without credentials, backslashes, or retired hosts.
+- Newsletter click targets must resolve to a public HTTP(S) URL that is not a
+  retired host.
+- Revolut payment `redirect_url` / `cancel_url` and SaaS checkout
+  `success_url` / `cancel_url` are validated before use.
+- Tenant public terms/privacy/website URLs are normalized and rejected when they
+  point at retired hosts.
+- Frontend runtime API/WebSocket configuration rejects retired origins through
+  `front/src/environments/deployment-endpoint.ts`.
+- The wallet logo derives from the configured public origin; no upstream asset is
+  fetched.
