@@ -16,6 +16,7 @@ zerops:
       deployFiles:
         - web-dist
         - zerops-web.conf
+        - scripts/init-zerops-web.sh
       cache: front/node_modules
     run:
       base: alpine/nginx@latest
@@ -24,6 +25,8 @@ zerops:
           httpSupport: true
       documentRoot: web-dist
       siteConfigPath: zerops-web.conf
+      initCommands:
+        - sh scripts/init-zerops-web.sh
       healthCheck:
         httpGet:
           port: 80
