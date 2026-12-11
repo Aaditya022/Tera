@@ -110,7 +110,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log('\n>>> RESULT: amvara9 smoke test passed (API + landing + login + book).');
+  console.log('\n>>> RESULT: deployment smoke test passed (API + landing + login + book).');
   process.exit(0);
 }
 
