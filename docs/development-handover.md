@@ -38,3 +38,12 @@ Current production checks passed:
   - Active web version: `zZQ8K62gQXaRb9F5zQvvJg`, sequence 10.
   - Rollback web version: `XVGoO6KdQkudxqdaytEXsg`, sequence 6, remains available.
   - API version `NSZ58j3tRgubqAZFn3XoPA`, sequence 14, remains active.
+
+## Current production deployment status
+
+- Project: `tera` (`TyAo1JtVR52AEL11hNRgFw`).
+- API version: `NSZ58j3tRgubqAZFn3XoPA`, sequence 14, `ACTIVE`.
+- Web version: `zZQ8K62gQXaRb9F5zQvvJg`, sequence 10, `ACTIVE`.
+- Rollback web version: `XVGoO6KdQkudxqdaytEXsg`, sequence 6, `BACKUP`.
+- Autoscaling: `1/1` for API and web.
+- Live URL: https://web-2cea.prg1.zerops.app
