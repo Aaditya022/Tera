@@ -77,3 +77,21 @@ port 80 mapping for marketing slugs was removed as well.
 - The production Docker build (`front/Dockerfile.prod`) and Zerops build invoke
   the publisher after `ng build`. Operators can run
   `npm run sitemap:publish --prefix front`.
+
+## Archived upstream tooling
+
+These scripts now exit with status 2 unless `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1`:
+
+- `scripts/sync-all-marketing-sites.sh`
+- `scripts/fetch-marketing-artifact.sh`
+- `scripts/marketing-repos-preflight.sh`
+- `scripts/refresh-expired-marketing-artifacts.sh`
+- `scripts/trigger-marketing-deploy.sh`
+- `scripts/deploy-amvara9.sh`
+- `scripts/upstream-repos-preflight.sh`
+- `scripts/promote-development-to-master.sh`
+- `scripts/flatten-marketing-for-angular.sh`
+
+The deployment smoke script was renamed from `test-amvara9-smoke` to
+`test:deployment-smoke` / `front/scripts/test-deployment-smoke.mjs` and defaults
+to loopback, never an upstream site.
