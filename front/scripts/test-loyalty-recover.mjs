@@ -45,7 +45,7 @@ const CHROME_PATH =
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const TENANT_ID = Number(process.env.TENANT_ID || process.env.LOGIN_TENANT_ID || 1);
-const UNIQUE = `recover372.${Date.now()}@amvara.de`;
+const UNIQUE = requireTestEmail('TEST_EMAIL');
 
 async function detectBaseUrl() {
   let baseUrl = process.env.BASE_URL;
