@@ -149,7 +149,7 @@ async function main() {
     }
 
     await browser.close();
-    console.log('\n>>> RESULT: /about loads; footer About link works; Amvara Consulting S.L. visible.');
+    console.log('\n>>> RESULT: /about loads; footer About link works; upstream attribution visible.');
     process.exit(0);
   } catch (err) {
     console.error('Error:', err.message);
