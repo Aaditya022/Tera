@@ -326,3 +326,14 @@ and screen-reader checks, especially for POS, kitchen, menu, booking, and checko
   branding, i18n keys, and offline/print behavior.
 - Re-run visual checks at 360/390px, 768px, 1024px, and 1440px, plus RTL and
   reduced-motion modes.
+
+## Open questions
+
+- Should Tera have its own production domain and support mailbox before the
+  redesign ships? Currently placeholders/env configuration are required.
+- Which surfaces are in scope for the redesign versus rebrand-only (marketing
+  microsites and upstream runbooks are preserved)?
+- Is a component library or design-token pipeline acceptable, or should the
+  redesign stay dependency-light on the existing SCSS system?
+- How will AG Grid reports, print layouts, and kitchen/bar second-screen displays
+  be visually tested?
