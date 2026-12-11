@@ -34,21 +34,21 @@ class TestClubLoyalty(PgClientTestCase):
 
         pwd = security.get_password_hash("x")
         self.admin = models.User(
-            email="loyalty-admin@amvara.de",
+            email="loyalty-admin@example.org",
             hashed_password=pwd,
             full_name="Admin",
             role=models.UserRole.admin,
             tenant_id=self.tenant.id,
         )
         self.waiter = models.User(
-            email="loyalty-waiter@amvara.de",
+            email="loyalty-waiter@example.org",
             hashed_password=pwd,
             full_name="Waiter",
             role=models.UserRole.waiter,
             tenant_id=self.tenant.id,
         )
         self.other_admin = models.User(
-            email="loyalty-other@amvara.de",
+            email="loyalty-other@example.org",
             hashed_password=pwd,
             full_name="Other",
             role=models.UserRole.admin,
