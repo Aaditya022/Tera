@@ -3432,7 +3432,7 @@
         "HERO_SUBTITLE": "Auto-hébergez ou exécutez dans le cloud sous AGPLv3 — inspectez, étendez et évitez le verrouillage fournisseur.",
         "BENEFIT_1": "Accès complet au code sur GitHub.",
         "BENEFIT_2": "Auto-hébergez sans frais de licence ou utilisez Tera hébergé.",
-        "BENEFIT_3": "Support communautaire et commercial via Amvara.",
+        "BENEFIT_3": "Support communautaire via le suivi public des problèmes du projet.",
         "HOW_1": "Clonez le dépôt et suivez le setup du README.",
         "HOW_2": "Exécutez avec Docker Compose sur votre infrastructure.",
         "HOW_3": "Ou inscrivez-vous à Tera hébergé avec mises à jour gérées."
