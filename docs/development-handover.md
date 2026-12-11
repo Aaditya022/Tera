@@ -226,3 +226,7 @@ See `docs/production-deployment-runbook.md` for baseline, backup, health, and ro
 3. Edit only non-secret configuration values.
 4. Run `./run.sh` or `./run.sh -dev`.
 5. For production work, use the existing Zerops CLI and the runbook in `docs/production-deployment-runbook.md`.
+
+## Next planned phase
+
+Complete the frontend UI/UX redesign while preserving all existing functionality.
