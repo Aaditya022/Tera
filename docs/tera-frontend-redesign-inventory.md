@@ -38,3 +38,21 @@ All component paths below are relative to `front/src/app/`.
 | `/manual-usuario` | `user-manual/user-manual-page.component.ts` | Public | Long-form manual |
 | `/terms` | `legal/legal-document.component.ts` | Public | `data.legalDoc = terms` |
 | `/privacy` | `legal/legal-document.component.ts` | Public | `data.legalDoc = privacy` |
+
+### Authentication, onboarding, and account recovery
+
+| Route | Component | Access | Notes |
+| --- | --- | --- | --- |
+| `/login` | `auth/login.component.ts` | Public | Staff login; Tera issues/contact links |
+| `/register`, `/signup` | `auth/register.component.ts` | Public | Owner signup/onboarding |
+| `/forgot-password` | `auth/forgot-password.component.ts` | Public | Staff and provider scope |
+| `/reset-password` | `auth/reset-password.component.ts` | Public | Token flow |
+| `/paywall` | `auth/paywall.component.ts` | Auth guard | Subscription gate |
+| `/provider/login` | `provider/provider-login.component.ts` | Public | Provider portal |
+| `/provider/register` | `provider/provider-register.component.ts` | Public | Provider signup |
+| `/provider/forgot-password` | `auth/forgot-password.component.ts` | Public | `data.passwordResetScope = provider` |
+| `/courier/login` | `courier/courier-login.component.ts` | Public | Courier portal |
+| `/customer/login` | `customer/customer-login.component.ts` | Public | Guest customer account |
+| `/customer/register` | `customer/customer-register.component.ts` | Public | Guest customer account |
+| `/customer/verify-email` | `customer/customer-verify-email.component.ts` | Public | Email verification |
+| `/platform/login` | `platform/platform-login.component.ts` | Public | Platform operator portal |
