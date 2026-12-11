@@ -12,3 +12,7 @@ Current production checks passed:
 - `GET /api/health` -> `200`, JSON.
 - `GET /runtime-config.js` -> `200`, JavaScript, with `Cache-Control: no-store`.
 - Authenticated WebSocket connection to `/ws/tenant/1` opened successfully.
+
+## Latest main commit
+
+`bba33ec248c8da3f6f00d7dd9135aa22a95f696a`
