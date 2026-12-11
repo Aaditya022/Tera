@@ -163,3 +163,11 @@ Rollback is a redeploy of the previous images plus the previous environment file
 The archived scripts remain disabled by default, so a rollback does not restart
 upstream synchronization by itself. Re-enabling any archived tool requires
 `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1` and operator review.
+
+## Related documents
+
+- [Rebranding audit](tera-rebranding-audit.md)
+- [Change log](tera-rebranding-changes.md)
+- [Legacy compatibility](tera-legacy-compatibility.md)
+- [Deployment checklist](tera-rebranding-deployment-checklist.md)
+- [Test report](tera-rebranding-test-report.md)
