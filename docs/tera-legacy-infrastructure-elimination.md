@@ -47,3 +47,20 @@ No message is sent to an upstream mailbox.
   `front/src/environments/deployment-endpoint.ts`.
 - The wallet logo derives from the configured public origin; no upstream asset is
   fetched.
+
+## Outbound marketing synchronization removed
+
+The previous flow fetched upstream marketing microsite artifacts at container
+start (GitHub token or sibling repositories) and generated nginx includes. That
+flow was removed from:
+
+- `front/docker-entrypoint.sh`
+- `docker-compose.yml`, `docker-compose.dev.yml`, `docker-compose.prod.yml`
+- `front/Dockerfile.prod`, `front/angular.json`, `front/nginx.conf`
+- `zerops.yaml`, `zerops-web.conf`
+
+`front/sites/**` is no longer copied into images, mounted, or served. The
+`config/marketing-sites.json` manifest and the upstream marketing scripts are
+archived behind `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1`, are documented as
+upstream-only, and are excluded from normal builds. The development-only host
+port 80 mapping for marketing slugs was removed as well.
