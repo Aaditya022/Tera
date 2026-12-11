@@ -16,3 +16,18 @@ invent a Tera domain, mailbox, or legal entity.
   remain; they are never used as active destinations.
 - Archived upstream operator tools may remain only behind an explicit guard and
   are never invoked by Tera builds or deployments.
+
+## Email and support identity
+
+| Control | Behavior |
+| --- | --- |
+| `EMAIL_FROM` default | Empty string in every environment; no upstream fallback |
+| Startup validation | If SMTP is configured or `EMAIL_FROM` is set, it must be one valid mailbox on a non-retired domain (all environments) |
+| Runtime send guard | `send_email()` refuses an unset, malformed, display-name/list, or retired sender in every environment, even with tenant SMTP overrides |
+| SMTP test | Uses the configured sender as the test recipient instead of the SMTP username |
+| Tenant overrides | Tenant `smtp_host` must be non-retired; tenant `email_from` must be a valid non-retired mailbox |
+| Support access | `SUPPORT_EMAIL` is optional and has no default; startup rejects retired or malformed values, and `/public/support-contact` returns `null` when unset |
+| Test mail | Pytest captures `aiosmtplib.send`; smoke scripts require a controlled inbox through `test-mailbox.mjs`; fixtures use `@example.org` / `tera.test` |
+
+With SMTP unset or invalid, mail is skipped and the application keeps working.
+No message is sent to an upstream mailbox.
