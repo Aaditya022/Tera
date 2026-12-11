@@ -168,7 +168,7 @@ async function main() {
     console.log('   View/Cancel link:', viewCancelHref ? 'yes' : 'no');
     console.log('');
     console.log('PASS: Test reservation created. If tenant has SMTP configured, a confirmation');
-    console.log('      email should be sent. Check backend logs on amvara9 for:');
+    console.log('      email should be sent. Check backend logs on the deployed host for:');
     console.log('      "Reservation confirmation email sent" or "Reservation confirmation skipped".');
   } catch (err) {
     console.error('Error:', err.message);
