@@ -80,3 +80,14 @@ share tenant branding, language selection, and public link conventions.
 | `/loyalty/card/:memberToken` | `loyalty-public/loyalty-card-public.component.ts` | Public | Member card / wallet |
 | `/orders` | `orders-public/orders-public.component.ts` | Public | Tenant ordering link list |
 | `/reservation` | `reservation-view/reservation-view.component.ts` | Public | Reservation lookup/management |
+
+### Protected portals
+
+| Route | Component | Guard | Notes |
+| --- | --- | --- | --- |
+| `/provider` | `provider/provider-dashboard.component.ts` | `providerGuard` | Provider products/orders |
+| `/courier` | `courier/courier-home.component.ts` | `courierGuard` | Courier job list |
+| `/courier/orders/:id` | `courier/courier-order-detail.component.ts` | `courierGuard` | Courier job detail |
+| `/customer` | `customer/customer-home.component.ts` | `customerGuard` | Customer order history |
+| `/platform` | `platform/platform-dashboard.component.ts` | `platformGuard` | Tenant list/activity |
+| `/platform/tenants/:tenantId` | `platform/platform-tenant-detail.component.ts` | `platformGuard` | Tenant detail |
