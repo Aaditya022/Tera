@@ -16,7 +16,8 @@ and [legacy infrastructure elimination](tera-legacy-infrastructure-elimination.m
 | Per-route titles, descriptions, robots, canonical, OG updates | `front/src/app/services/seo.service.ts` (started from `App`) |
 | Share image (1200×630) | `front/public/og-image.png` |
 | Crawler rules | `front/public/robots.txt` |
-| Marketing URL list | `front/public/sitemap.xml` |
+| Marketing URL list | `front/scripts/sitemap.template.xml` (routes with a `your-domain.tld` placeholder) |
+| Sitemap publisher | `front/scripts/publish-sitemap.mjs` (writes the build output only when `PUBLIC_APP_BASE_URL` is set and non-retired) |
 | Prod nginx: serve robots/sitemap as real files (no SPA fallback) | `front/nginx.conf` |
 
 English meta copy is intentional for crawlers; guest flows (`/book/:id`, `/delivery/:id`, etc.) still set their own document titles in-component.
