@@ -62,7 +62,7 @@ class TestOverbooking0025(PgClientTestCase):
         self.session.refresh(self.tenant)
 
         owner = models.User(
-            email=f"overbooking-0025-{suffix}@amvara.de",
+            email=f"overbooking-0025-{suffix}@example.org",
             hashed_password=security.get_password_hash("x"),
             full_name="Owner",
             role=models.UserRole.owner,
