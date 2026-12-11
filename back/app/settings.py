@@ -3,6 +3,7 @@ from pathlib import Path
 from email_validator import EmailNotValidError, validate_email
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from .deployment_destinations import allowed_http_destination, retired_host
 
 
 _SETTINGS_FILE = Path(__file__).resolve()
