@@ -112,3 +112,22 @@ share tenant branding, language selection, and public link conventions.
 | `/catalog` | `catalog/catalog.component.ts` | `authGuard`, `uiModuleGuard('providers')` | Provider catalog |
 | `/working-plan` | `working-plan/working-plan.component.ts` | `authGuard`, `uiModuleGuard('working_plan')`, `scheduleGuard`, redirect guard | View redirect |
 | `/working-plan/:view` | `working-plan/working-plan.component.ts` | same minus redirect guard | Week/calendar |
+
+### Admin, settings, reports, and inventory
+
+| Route | Component | Guards | Notes |
+| --- | --- | --- | --- |
+| `/settings` | `settings/settings.component.ts` | `authGuard`, `adminGuard` | 21 sections; see below |
+| `/users` | `users/users.component.ts` | `authGuard`, `adminGuard`, `uiModuleGuard('users')` | Staff and configurable support workflow |
+| `/contracts` | `staff-contracts/staff-contracts.component.ts` | `authGuard`, `uiModuleGuard('contracts')`, `permissionGuard('staff_contract:read')` | Staff contracts |
+| `/reports` | `reports/reports.component.ts` | `authGuard`, `adminGuard` | AG Grid sales/revenue reports |
+| `/translations` | redirect to `/settings` | - | Legacy alias |
+| `/inventory` | `inventory/inventory.routes.ts` | `authGuard`, `adminGuard`, `uiModuleGuard('inventory')` | Lazy child routes; bare path redirects to `/inventory/items` |
+| `/inventory/items` | `inventory/inventory-items/inventory-items.component.ts` | inherited | Items |
+| `/inventory/suppliers` | `inventory/suppliers/suppliers.component.ts` | inherited | Suppliers |
+| `/inventory/warehouses` | `inventory/warehouses/warehouses.component.ts` | inherited | Warehouses |
+| `/inventory/purchase-orders` | `inventory/purchase-orders/purchase-orders.component.ts` | inherited | Purchase orders |
+| `/inventory/purchase-orders/:id` | `inventory/purchase-orders/purchase-order-detail.component.ts` | inherited | PO detail |
+| `/inventory/stock` | `inventory/stock-dashboard/stock-dashboard.component.ts` | inherited | Stock |
+| `/inventory/reports` | `inventory/reports/inventory-reports.component.ts` | inherited | Inventory reports |
+| `**` | redirect to `/` | - | Fallback |
