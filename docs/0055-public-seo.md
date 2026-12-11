@@ -2,11 +2,11 @@
 
 Short note for marketing / public surfaces of the Angular SPA (`front/`).
 
-The document title, descriptions and local share image are branded Tera. Legacy
-absolute URLs in the static shell, sitemap, robots file and server-side SEO
-fallback still point to the upstream website. Correct those together after
-submission using the permanent deployment origin; do not bake a temporary tunnel
-URL into crawler metadata. See [the branding audit](tera-branding-audit.md).
+The document title, descriptions and local share image are branded Tera. Absolute
+crawler URLs are derived from the runtime origin or from a validated
+`PUBLIC_APP_BASE_URL`; no upstream website is used as a fallback. Do not bake a
+temporary tunnel URL into crawler metadata. See [the branding audit](tera-branding-audit.md)
+and [legacy infrastructure elimination](tera-legacy-infrastructure-elimination.md).
 
 ## What we ship
 
