@@ -9,6 +9,7 @@
  *   BASE_URL, CUSTOMER_EMAIL, CUSTOMER_PASSWORD, CUSTOMER_FULL_NAME, HEADLESS
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
 import { isHeadless } from './puppeteer-headless.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -37,7 +38,7 @@ async function main() {
   }
 
   const ts = Date.now();
-  const email = process.env.CUSTOMER_EMAIL || `customer-${ts}@amvara.de`;
+  const email = requireTestEmail('CUSTOMER_EMAIL');
   const password = process.env.CUSTOMER_PASSWORD || 'testpass123';
   const fullName = process.env.CUSTOMER_FULL_NAME || 'Test Customer';
 

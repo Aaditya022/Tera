@@ -10,13 +10,14 @@
  *
  * Env:
  *   BASE_URL          App URL (default: auto-detect 4203, 4202, 4200, or http://127.0.0.1:4202)
- *   REGISTER_EMAIL    Email (default: test-<timestamp>@amvara.de)
+ *   REGISTER_EMAIL    Email (default: fixture@example.org)
  *   REGISTER_PASSWORD Password (default: testpass123)
  *   REGISTER_FULL_NAME Full name (default: Test User)
  *   REGISTER_TENANT_NAME Organization name (default: Test Restaurant)
  *   HEADLESS       Default headless; set 0, false, or no for a visible browser.
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
 import { isHeadless } from './puppeteer-headless.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -45,7 +46,7 @@ async function main() {
   }
   const registerUrl = new URL('/register', baseUrl).href;
 
-  const email = process.env.REGISTER_EMAIL || `test-${Date.now()}@amvara.de`;
+  const email = requireTestEmail('REGISTER_EMAIL');
   const password = process.env.REGISTER_PASSWORD || 'testpass123';
   const fullName = process.env.REGISTER_FULL_NAME || 'Test User';
   const tenantName = process.env.REGISTER_TENANT_NAME || 'Test Restaurant';

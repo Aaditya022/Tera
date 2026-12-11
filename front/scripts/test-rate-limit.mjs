@@ -19,6 +19,8 @@
  *   SKIP_REGISTER_LIMIT Set to 1 to skip register rate limit test
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
+
 const LOGIN_LIMIT = 5;   // 5 attempts per 15 min
 const REGISTER_LIMIT = 3; // 3 per hour
 
@@ -48,7 +50,7 @@ async function main() {
       const res = await fetch(loginUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ username: 'rate-limit-test@amvara.de', password: 'wrong' }),
+        body: new URLSearchParams({ username: 'fixture@example.org', password: 'wrong' }),
       });
       loginStatuses.push(res.status);
       console.log('   Attempt', i + 1, '->', res.status, i < LOGIN_LIMIT ? '' : '(expect 429)');
@@ -73,7 +75,7 @@ async function main() {
     for (let i = 0; i < REGISTER_LIMIT + 1; i++) {
       const params = new URLSearchParams({
         tenant_name: 'Rate Limit Test Tenant',
-        email: `rate-limit-reg-${Date.now()}-${i}@amvara.de`,
+        email: requireTestEmail('TEST_EMAIL'),
         password: 'testpass123',
         full_name: 'Test',
       });

@@ -1,5 +1,5 @@
 # Tera public site
-# Replace https://your-domain.tld below with the deployment origin (PUBLIC_APP_BASE_URL).
+# The static build can advertise an explicitly configured deployment sitemap.
 User-agent: *
 Allow: /
 Allow: /features
@@ -41,5 +41,3 @@ Disallow: /guest-feedback
 Disallow: /provider/
 Disallow: /courier/
 Disallow: /platform/
-
-Sitemap: https://your-domain.tld/sitemap.xml

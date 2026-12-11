@@ -13,7 +13,7 @@
  * Env:
  *   BASE_URL           App URL (default: auto-detect 4203, 4202, 4200)
  *   REQUIRE_PAYWALL    Set 1/true to fail (exit 1) when paywall is disabled instead of skip
- *   REGISTER_EMAIL     Optional; default test-paywall-<ts>@amvara.de
+ *   REGISTER_EMAIL     Optional; default fixture@example.org
  *   REGISTER_PASSWORD  Default: testpass123
  *   HEADLESS           Default headless; set 0/false/no for a visible browser
  *
@@ -22,6 +22,7 @@
  *   docker compose --env-file config.env -f docker-compose.yml -f docker-compose.dev.yml up -d back
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
 import { isHeadless } from './puppeteer-headless.mjs';
 import { createRequire } from 'module';
 import { existsSync, readFileSync } from 'fs';
@@ -129,7 +130,7 @@ async function main() {
   const requirePaywall = truthy(process.env.REQUIRE_PAYWALL);
   const headless = isHeadless();
   const stamp = Date.now();
-  const email = process.env.REGISTER_EMAIL || `test-paywall-${stamp}@amvara.de`;
+  const email = requireTestEmail('REGISTER_EMAIL');
   const password = process.env.REGISTER_PASSWORD || 'testpass123';
   const fullName = process.env.REGISTER_FULL_NAME || 'Paywall Smoke';
   const tenantName = process.env.REGISTER_TENANT_NAME || `Paywall Smoke ${stamp}`;

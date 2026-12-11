@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Puppeteer test: create one public reservation (with email) for deploy verification.
- * Use after deploying backend to amvara9 to trigger a reservation and check that
+ * Use after deploying the backend to trigger a reservation and check that
  * confirmation email is queued (see backend logs: "Reservation confirmation email sent"
  * or "Reservation confirmation skipped: ... has no SMTP configured").
  *
@@ -10,12 +10,13 @@
  *   BASE_URL=http://127.0.0.1:4202 HEADLESS=1 node front/scripts/test-reservation-create.mjs
  *
  * Env:
- *   BASE_URL   Default: http://127.0.0.1:4202 (amvara9). For local: auto-detect 4203/4202/4200.
+ *   BASE_URL   Default: http://127.0.0.1:4202. For local: auto-detect 4203/4202/4200.
  *   TENANT_ID  Tenant for /book/:id (default 1)
- *   TEST_EMAIL Customer email for the reservation (default ralf.roeber@amvara.de so confirmations can be verified).
+ *   TEST_EMAIL Required controlled inbox for the reservation confirmation test.
  *   HEADLESS       Default headless; set 0, false, or no for a visible browser.
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
 import { isHeadless } from './puppeteer-headless.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -82,7 +83,7 @@ async function main() {
     console.log('   Form visible');
 
     const testName = 'Test User ' + Date.now();
-    const testEmail = process.env.TEST_EMAIL || 'ralf.roeber@amvara.de';
+    const testEmail = requireTestEmail('TEST_EMAIL');
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     const dateStr = tomorrow.toISOString().slice(0, 10);
@@ -167,7 +168,7 @@ async function main() {
     console.log('   View/Cancel link:', viewCancelHref ? 'yes' : 'no');
     console.log('');
     console.log('PASS: Test reservation created. If tenant has SMTP configured, a confirmation');
-    console.log('      email should be sent. Check backend logs on amvara9 for:');
+    console.log('      email should be sent. Check backend logs on the deployed host for:');
     console.log('      "Reservation confirmation email sent" or "Reservation confirmation skipped".');
   } catch (err) {
     console.error('Error:', err.message);

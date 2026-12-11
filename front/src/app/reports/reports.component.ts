@@ -730,7 +730,7 @@ export class ReportsComponent implements OnInit {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `pos2-sales-${from}-${to}.xlsx`;
+        a.download = `tera-sales-${from}-${to}.xlsx`;
         a.click();
         URL.revokeObjectURL(url);
         this.exporting.set(false);
@@ -752,7 +752,7 @@ export class ReportsComponent implements OnInit {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `pos2-sales-${report}-${from}-${to}.csv`;
+        a.download = `tera-sales-${report}-${from}-${to}.csv`;
         a.click();
         URL.revokeObjectURL(url);
         this.exporting.set(false);

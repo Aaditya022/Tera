@@ -1,4 +1,5 @@
 import { commitHash, version } from './commit-hash';
+import { deploymentEndpoint } from './deployment-endpoint';
 import { version as packageVersion } from '../../package.json';
 
 // DEV only: when commit-hash.ts still has placeholder 0.0.0 (e.g. ng serve without get-commit-hash.js)
@@ -7,6 +8,7 @@ import { version as packageVersion } from '../../package.json';
 const getWindowConfig = (key: string, fallback: string): string => {
   if (typeof window === 'undefined') return fallback;
   const value = (window as any)[key];
+  if (key === '__API_URL__' || key === '__WS_URL__') return deploymentEndpoint(value ?? fallback, fallback, window.location.origin);
   return value !== undefined ? value : fallback;
 };
 

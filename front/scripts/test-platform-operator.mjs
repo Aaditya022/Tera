@@ -3,6 +3,7 @@
  * Smoke test: platform operator login and dashboard.
  * Usage: BASE_URL=http://127.0.0.1:4202 node front/scripts/test-platform-operator.mjs
  */
+import { requireTestEmail } from './test-mailbox.mjs';
 import { createRequire } from 'module';
 import { isHeadless } from './puppeteer-headless.mjs';
 
@@ -10,7 +11,7 @@ const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer-core');
 
 const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4202';
-const EMAIL = process.env.PLATFORM_OPERATOR_EMAIL || 'platform-test@amvara.de';
+const EMAIL = requireTestEmail('PLATFORM_OPERATOR_EMAIL');
 const PASSWORD = process.env.PLATFORM_OPERATOR_PASSWORD || 'test-platform-ops-123';
 
 const CHROME_PATH =

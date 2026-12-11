@@ -10,12 +10,13 @@
  * Env:
  *   BASE_URL             App URL (default: auto-detect 4203, 4202, 4200 or http://127.0.0.1:4202)
  *   PROVIDER_NAME       Provider/company name (default: Test Provider <timestamp>)
- *   PROVIDER_EMAIL      Email (default: provider-<timestamp>@amvara.de)
+ *   PROVIDER_EMAIL      Email (default: fixture@example.org)
  *   PROVIDER_PASSWORD   Password (default: testpass123)
  *   PROVIDER_FULL_NAME  Full name (default: Test Provider User)
  *   HEADLESS       Default headless; set 0, false, or no for a visible browser.
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
 import { isHeadless } from './puppeteer-headless.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -45,7 +46,7 @@ async function main() {
 
   const ts = Date.now();
   const providerName = process.env.PROVIDER_NAME || `Test Provider ${ts}`;
-  const email = process.env.PROVIDER_EMAIL || `provider-${ts}@amvara.de`;
+  const email = requireTestEmail('PROVIDER_EMAIL');
   const password = process.env.PROVIDER_PASSWORD || 'testpass123';
   const fullName = process.env.PROVIDER_FULL_NAME || 'Test Provider User';
 

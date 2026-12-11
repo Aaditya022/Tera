@@ -10,6 +10,7 @@
  * Env: BASE_URL; LOGIN_EMAIL / LOGIN_PASSWORD (or DEMO_LOGIN_*); TENANT_ID; HEADLESS
  */
 
+import { requireTestEmail } from './test-mailbox.mjs';
 import { isHeadless } from './puppeteer-headless.mjs';
 import { createRequire } from 'module';
 import { readFileSync, existsSync } from 'fs';
@@ -44,7 +45,7 @@ const CHROME_PATH =
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const TENANT_ID = Number(process.env.TENANT_ID || process.env.LOGIN_TENANT_ID || 1);
-const UNIQUE = `recover372.${Date.now()}@amvara.de`;
+const UNIQUE = requireTestEmail('TEST_EMAIL');
 
 async function detectBaseUrl() {
   let baseUrl = process.env.BASE_URL;

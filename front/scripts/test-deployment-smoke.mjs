@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Puppeteer smoke test for amvara9 production (www.satisfecho.de).
+ * Deployment smoke test. Defaults to loopback; use only an origin you operate.
  * Visits landing, login, public book page, and checks API health. No login required.
  *
  * Usage (from repo root):
- *   node front/scripts/test-amvara9-smoke.mjs
- *   BASE_URL=https://www.satisfecho.de HEADLESS=1 node front/scripts/test-amvara9-smoke.mjs
+ *   node front/scripts/test-deployment-smoke.mjs
+ *   BASE_URL=http://127.0.0.1:4202 HEADLESS=1 node front/scripts/test-deployment-smoke.mjs
  *
  * Env:
- *   BASE_URL   Base URL (default: https://www.satisfecho.de)
+ *   BASE_URL   Base URL (default: http://127.0.0.1:4202)
  *   HEADLESS       Default headless; set 0, false, or no for a visible browser.
  */
 
@@ -21,13 +21,13 @@ const CHROME_PATH =
   process.env.PUPPETEER_EXECUTABLE_PATH ||
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-const DEFAULT_BASE = 'https://www.satisfecho.de';
+const DEFAULT_BASE = 'http://127.0.0.1:4202';
 
 async function main() {
   const baseUrl = process.env.BASE_URL || DEFAULT_BASE;
   const headless = isHeadless();
 
-  console.log('amvara9 smoke test');
+  console.log('deployment smoke test');
   console.log('BASE_URL:', baseUrl);
   console.log('Headless:', headless);
   console.log('---');
@@ -110,7 +110,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log('\n>>> RESULT: amvara9 smoke test passed (API + landing + login + book).');
+  console.log('\n>>> RESULT: deployment smoke test passed (API + landing + login + book).');
   process.exit(0);
 }
 
