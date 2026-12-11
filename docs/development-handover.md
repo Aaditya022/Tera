@@ -47,3 +47,9 @@ Current production checks passed:
 - Rollback web version: `XVGoO6KdQkudxqdaytEXsg`, sequence 6, `BACKUP`.
 - Autoscaling: `1/1` for API and web.
 - Live URL: https://web-2cea.prg1.zerops.app
+
+## Known bugs and unresolved issues
+
+1. **Email/support configuration:** `SUPPORT_EMAIL`, `EMAIL_FROM`, SMTP settings, and terms/privacy URLs remain unset, so support/contact features are intentionally inactive.
+2. **Optional integrations:** Stripe, Revolut, Meta, loyalty, fiscal, and similar optional integrations are not configured in the current production environment.
+3. **Full backend test suite:** Some backend tests still have pre-existing fixture/environment failures; use targeted checks for releases.
