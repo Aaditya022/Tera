@@ -21,8 +21,8 @@ automation; this pass does not do so.
 | Migration revisions and file names under `back/alembic/versions/` | DB history | Alembic revision graph; never rename applied migrations |
 | `POS2` network/volume/container names | compose files, deploy scripts, docs | Infrastructure addresses; changing them breaks existing deployments and volumes |
 | `Gustazo` demo fixtures | i18n/demo content/seeds | Demo tenant content is data, not product branding |
-| `support@satisfecho.de` (`SUPPORT_USER_EMAIL`, backend and frontend checks) | support-access workflow | Retained upstream support identity with owner-granted admin access; see risk note |
-| `noreply@satisfecho.de` (`EMAIL_FROM` fallback) | backend settings, `config.env.example` | Safe fallback only; deployments **must** override. Not replaced because no Tera mailbox exists |
+| `SUPPORT_EMAIL` (optional deployment setting) | support-access workflow | Replaced the hardcoded upstream identity in Phase 2. Unset hides the owner/admin support action; existing DB users are untouched |
+| `noreply@satisfecho.de` (`EMAIL_FROM` fallback) | backend settings, `config.env.example`, tests | Retained only for local dev/tests. Production rejects it at startup when SMTP is configured and blocks it at send time |
 | `satisfecho-delivery` feature demo route | Angular route/feature data | Compatibility with existing links/tests |
 
 ## Legal, historical, and attribution content (preserve)
