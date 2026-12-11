@@ -454,7 +454,7 @@ npm run test:provider-register --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 node front/scripts/test-provider-register.mjs
 ```
 
-- **Env:** `BASE_URL`, `PROVIDER_NAME`, `PROVIDER_EMAIL` (default: `provider-<timestamp>@amvara.de`), `PROVIDER_PASSWORD`, `PROVIDER_FULL_NAME`, `HEADLESS`.
+- **Env:** `BASE_URL`, `PROVIDER_NAME`, `PROVIDER_EMAIL` (required controlled test inbox; no default), `PROVIDER_PASSWORD`, `PROVIDER_FULL_NAME`, `HEADLESS`.
 - Opens `/provider/register`, fills form, submits; asserts success or reports error.
 
 **End-user customer register + login** (#340; creates a customer account; no cleanup):
