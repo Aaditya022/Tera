@@ -59,3 +59,24 @@ Current production checks passed:
 - Complete the planned frontend UI/UX redesign while preserving all existing functionality.
 - Configure the remaining email/support environment variables when those features are needed.
 - Integrate the archived web stability probe scripts into a repeatable test workflow if desired.
+
+## Local development setup instructions
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Aaditya022/Tera.git
+   cd Tera
+   ```
+2. Copy the environment template:
+   ```bash
+   cp config.env.example config.env
+   ```
+3. Edit `config.env` for non-secret values such as hostnames, ports, CORS origins, and feature flags.
+4. Start the local stack:
+   ```bash
+   ./run.sh
+   ```
+   For hot reload and LAN access, use:
+   ```bash
+   ./run.sh -dev
+   ```
