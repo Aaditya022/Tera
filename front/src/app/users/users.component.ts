@@ -8,9 +8,6 @@ import { ConfirmationModalComponent } from '../shared/confirmation-modal.compone
 import { FocusFirstInputDirective } from '../shared/focus-first-input.directive';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-/** Legacy upstream support login for owner-granted temporary admin access (issue #257). */
-export const SUPPORT_USER_EMAIL = 'support@satisfecho.de';
-
 @Component({
   selector: 'app-users',
   standalone: true,
