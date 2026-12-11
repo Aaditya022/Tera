@@ -3,6 +3,7 @@
 Tera is based on Satisfecho POS. See [the rebrand change log](tera-rebrand.md)
 and the 2026-12 completion set: [audit](tera-rebranding-audit.md),
 [changes](tera-rebranding-changes.md), [legacy compatibility](tera-legacy-compatibility.md),
+[legacy infrastructure elimination](tera-legacy-infrastructure-elimination.md),
 [test report](tera-rebranding-test-report.md), and
 [deployment checklist](tera-rebranding-deployment-checklist.md). The machine-readable
 ledger is [tera-rebranding-inventory.tsv](tera-rebranding-inventory.tsv), and the
