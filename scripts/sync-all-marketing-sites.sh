@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Archived upstream operator tool. Never called by Tera builds or deployments.
+[ "${ALLOW_ARCHIVED_UPSTREAM_TOOLS:-0}" = 1 ] || { echo "Archived upstream tool disabled" >&2; exit 2; }
 # Populate front/sites/<slug>/ from CI artifacts (token) or local ng build (sibling ../NNN_slug repos).
 # Reads config/marketing-sites.json; optional sibling auto-discovery for folders matching ^[0-9]{3}_*
 #
