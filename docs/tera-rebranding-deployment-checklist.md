@@ -50,21 +50,30 @@ must be supplied by the operator.
       changes the shortcut only; it does not revoke anyone's access.
 - [ ] With SMTP enabled, verify a single valid operator-controlled sender (no
       display name or address list) in `EMAIL_FROM` and tenant SMTP overrides.
-      A blank Compose value is not a valid production sender.
+      A blank value is not a valid sender. Leaving SMTP unconfigured must disable
+      mail without attempting an upstream fallback.
+- [ ] Review existing historical support users with the read-only query in
+      [`tera-legacy-infrastructure-elimination.md`](tera-legacy-infrastructure-elimination.md);
+      rotate or disable them as needed.
+- [ ] Run `python scripts/check-legacy-destinations.py` from the repository root.
 - [ ] Check wallet pass generation uses the configured public origin.
 
 ## 4. Frontend build and validation
 
-- [ ] `cd front && npm ci --ignore-scripts && npm run build` succeeds with the
-      committed lockfile (Node 22 LTS recommended; Node 26 builds with a
-      deprecation warning).
+- [ ] `cd front && npm ci --ignore-scripts && npm run build -- --configuration production-static`
+      succeeds with the committed lockfile (Node 22 LTS recommended; Node 26
+      builds with a deprecation warning).
+- [ ] With `PUBLIC_APP_BASE_URL` set, run `npm run sitemap:publish --prefix front`
+      (or rely on the production Docker/Zerops build) and confirm 38 same-origin
+      URLs plus the robots sitemap line; with it unset, confirm no sitemap.
 - [ ] Load the landing page, About, Pricing, docs links, and provider auth; verify
       every GitHub link opens the Tera repository and no link points at the
       upstream project unless intentionally historical.
 - [ ] Verify canonical/OG/Twitter metadata clearly reports the real deployment
       origin, not `satisfecho.de`.
 - [ ] Verify locale switching and legal/support pages render in all 10 locales.
-- [ ] Verify `robots.txt` and `sitemap.xml` are served with the production origin.
+- [ ] Verify `robots.txt` is served and `sitemap.xml` is served with the
+      production origin only when it was configured at build time.
 
 ## 5. Smoke tests
 
