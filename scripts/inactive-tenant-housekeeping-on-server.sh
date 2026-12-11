@@ -2,7 +2,7 @@
 # Inactive tenant housekeeping (#442): warn after 30d, soft-delete after +7d, hard-delete after +60d.
 # Skips demo tenant id 1 unless --include-demo is passed.
 #
-# Manual (from repo root on the server, e.g. amvara9):
+# Manual (from repo root on the server):
 #   cd /path/to/pos && ./scripts/inactive-tenant-housekeeping-on-server.sh
 # Dry-run:
 #   cd /path/to/pos && ./scripts/inactive-tenant-housekeeping-on-server.sh --dry-run

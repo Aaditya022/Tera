@@ -73,10 +73,5 @@ if [ -f /app/scripts/get-commit-hash.js ]; then
   fi
 fi
 
-# Optional: populate front/sites/<slug>/ and front/marketing-flat/ (docker-compose.dev mounts ./scripts → /pos-scripts)
-if [ -f /pos-scripts/sync-all-marketing-sites.sh ] && [ "${SYNC_MARKETING_ON_START:-${SYNC_GUSTAZO_ON_START:-1}}" != "0" ]; then
-  /bin/bash /pos-scripts/sync-all-marketing-sites.sh || true
-fi
-
 # Execute the original command
 exec "$@"

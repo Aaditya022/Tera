@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Archived upstream operator tool. Never called by Tera builds or deployments.
+[ "${ALLOW_ARCHIVED_UPSTREAM_TOOLS:-0}" = 1 ] || { echo "Archived upstream tool disabled" >&2; exit 2; }
 # Preflight for agent 011: public activity on the upstream watch list (config/upstream-watch.json).
 # Writes a digest and G011_* summary lines for agents2/pos-cursor-loop.sh.
 #

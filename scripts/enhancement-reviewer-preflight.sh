@@ -452,7 +452,7 @@ if [[ -x "${ROOT}/scripts/reset-demo-data-on-server.sh" ]]; then
     emit "demo_daily_reset=documented (docs mention 04:00 UTC cron + reset-demo-data-on-server.sh)"
   else
     G008_DEMO_SIGNALS=1
-    emit "SIGNAL demo_daily_reset_not_scheduled Existing reset path is manual/cron-only — consider FEAT for amvara9 cron"
+    emit "SIGNAL demo_daily_reset_not_scheduled Existing reset path is manual/cron-only — consider FEAT for a deployment host cron"
   fi
 else
   emit "demo_reset_script=not_executable (chmod +x scripts/reset-demo-data-on-server.sh)"

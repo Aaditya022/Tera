@@ -2,12 +2,12 @@
 # Cancel abandoned unpaid public Tera Delivery checkouts past the TTL (all tenants).
 # Idempotent; does not touch staff-created delivery orders or re-notify kitchen.
 #
-# Manual (from repo root on the server, e.g. amvara9):
+# Manual (from repo root on the server):
 #   cd /path/to/pos && ./scripts/cleanup-unpaid-public-delivery-on-server.sh
 # Dry-run:
 #   cd /path/to/pos && ./scripts/cleanup-unpaid-public-delivery-on-server.sh --dry-run
 # Or via SSH:
-#   ssh amvara9 "cd /path/to/pos && ./scripts/cleanup-unpaid-public-delivery-on-server.sh"
+#   ssh your-server "cd /path/to/tera && ./scripts/cleanup-unpaid-public-delivery-on-server.sh"
 #
 # Host cron (UTC) — see docs/0001-ci-cd-amvara9.md (separate from tenant-1 demo reset):
 #   15 * * * * cd /path/to/pos && ./scripts/cleanup-unpaid-public-delivery-on-server.sh >>/var/log/pos-unpaid-public-delivery-cleanup.log 2>&1

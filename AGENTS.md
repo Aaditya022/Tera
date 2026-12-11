@@ -40,7 +40,7 @@ Full-stack Point of Sale (POS) system.
 │   └── package.json    # Angular dependencies & scripts
 ├── docker-compose.yml       # Base services (DB, front, back, haproxy)
 ├── docker-compose.dev.yml   # Local overlay (HAProxy port 4202, no HTTPS)
-├── docker-compose.prod.yml  # Production overlay (amvara9: 80/443, SSL certs)
+├── docker-compose.prod.yml  # Production overlay (80/443, SSL certs)
 └── run.sh              # Main development entry script
 ```
 
@@ -93,9 +93,9 @@ See **Reservation tests (Puppeteer)** and **Demo tables** below for more test sc
 
 ## Docker: status, port, and logs
 
-**Compose files:** Local dev = `docker compose -f docker-compose.yml -f docker-compose.dev.yml`. Upstream production (amvara9) = `docker compose -f docker-compose.yml -f docker-compose.prod.yml`. Use the same `-f` list for `ps`, `logs`, `exec`, etc.
+**Compose files:** Local dev = `docker compose -f docker-compose.yml -f docker-compose.dev.yml`. Production = `docker compose -f docker-compose.yml -f docker-compose.prod.yml`. Use the same `-f` list for `ps`, `logs`, `exec`, etc.
 
-**Upstream deploy (amvara9) - migrations:** `scripts/deploy-amvara9.sh` starts only db+redis, runs `python -m app.migrate` then `python -m app.migrate --sync-idempotent` (repair when schema_version was wrong), then starts all services. So the app never serves traffic before migrations. Host access stays in operator docs. Do not copy host names, paths, or SSH steps into task files.
+**Production deploy - migrations:** The archived `scripts/deploy-amvara9.sh` is disabled unless `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1` and is not part of Tera deployment. A Tera deploy flow should start only db+redis, run `python -m app.migrate` then `python -m app.migrate --sync-idempotent` (repair when schema_version was wrong), then start all services, so the app never serves traffic before migrations. Host access stays in operator docs. Do not copy host names, paths, or SSH steps into task files.
 
 When debugging the running app (e.g. frontend not loading a route, API issues):
 
@@ -131,7 +131,7 @@ Run these from the repo root or from `front/` when the app is up (e.g. on port 4
 **Staff flow (login → reservations → create → cancel):**
 
 ```bash
-cd /path/to/pos2
+cd /path/to/tera
 source .env   # optional: provides DEMO_LOGIN_EMAIL, DEMO_LOGIN_PASSWORD
 export LOGIN_EMAIL="${DEMO_LOGIN_EMAIL:-$LOGIN_EMAIL}"
 export LOGIN_PASSWORD="${DEMO_LOGIN_PASSWORD:-$LOGIN_PASSWORD}"
@@ -143,7 +143,7 @@ Or set `LOGIN_EMAIL` and `LOGIN_PASSWORD` in the environment (no password in thi
 **Public flow (no login: book page → submit → view/cancel by token):**
 
 ```bash
-cd /path/to/pos2/front
+cd /path/to/tera/front
 node scripts/debug-reservations-public.mjs
 ```
 
@@ -166,7 +166,7 @@ When testing a deployed Tera origin, the front container’s nginx must strip th
 
 ## Demo tables (seed and test)
 
-The demo restaurant (tenant id 1) should have **T01-T10**: T01-T05 with 4 seats, T06-T10 with 2 seats, on a single floor "Main". **Deploy** runs the seed automatically (`scripts/deploy-amvara9.sh`). If the database was reinitialized or tables were lost outside deploy, seed manually and run the check.
+The demo restaurant (tenant id 1) should have **T01-T10**: T01-T05 with 4 seats, T06-T10 with 2 seats, on a single floor "Main". The deployment flow should run the seed automatically (`python -m app.seeds.seed_demo_tables`). If the database was reinitialized or tables were lost outside deploy, seed manually and run the check.
 
 **Seed tables (idempotent; creates only missing tables):**
 
@@ -192,7 +192,7 @@ Exit 0 means tenant 1 has T01-T10 with the correct seat counts; exit 1 reports m
 
 **Puppeteer test (demo data):** Verifies tenant 1 has ≥10 tables and ≥10 products and /book/1 loads. Run with tenant 1 credentials: `BASE_URL=http://127.0.0.1:4202 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-demo-data.mjs` (or `npm run test:demo-data` from front/). Runs headless by default; use `HEADLESS=0` to show the browser.
 
-**Puppeteer test (catalog + images):** `front/scripts/test-catalog.mjs` logs in, opens /catalog, and reports total cards, how many have loaded images vs placeholders. Compare local and deployed Tera environments: `BASE_URL=http://127.0.0.1:4202 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-catalog.mjs` (use your Tera origin for the deployed environment). Catalog data (ProductCatalog, ProviderProduct, images) comes from wine/beer/pizza import seeds, not from deploy; amvara9 has no catalog unless those imports are run on the server.
+**Puppeteer test (catalog + images):** `front/scripts/test-catalog.mjs` logs in, opens /catalog, and reports total cards, how many have loaded images vs placeholders. Compare local and deployed Tera environments: `BASE_URL=http://127.0.0.1:4202 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-catalog.mjs` (use your Tera origin for the deployed environment). Catalog data (ProductCatalog, ProviderProduct, images) comes from wine/beer/pizza import seeds, not from deploy; a deployed environment has no catalog unless those imports are run on the server.
 
 ## Development conventions
 

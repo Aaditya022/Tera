@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Archived upstream operator tool. Never called by Tera builds or deployments.
+[ "${ALLOW_ARCHIVED_UPSTREAM_TOOLS:-0}" = 1 ] || { echo "Archived upstream tool disabled" >&2; exit 2; }
 # Deploy script for amvara9. Run from repo root on the server (e.g. /path/to/pos).
 # Usage: cd /path/to/pos && bash deploy-amvara9.sh
 # Or from CI: ssh server "cd /path/to/pos && bash -s" < scripts/deploy-amvara9.sh

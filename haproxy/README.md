@@ -3,7 +3,7 @@
 HAProxy is the single entry point for end-user traffic. There are two config files:
 
 - **`haproxy.cfg`** - Used with **docker-compose.dev.yml** (local). Listens on **80** and **4202** only; no HTTPS, no certs. Use `http://localhost:4202/`.
-- **`haproxy.prod.cfg`** - Used with **docker-compose.prod.yml** (amvara9/production). Listens on **80** and **443**; HTTP→HTTPS redirect; SSL certs from `certbot/haproxy-certs`; strips the **`Server`** response header on the public frontend. See `certbot/README.md` and `docs/0026-haproxy-ssl-amvara9.md`.
+- **`haproxy.prod.cfg`** - Used with **docker-compose.prod.yml** (production). Listens on **80** and **443**; HTTP→HTTPS redirect; SSL certs from `certbot/haproxy-certs`; strips the **`Server`** response header on the public frontend. See `certbot/README.md` and `docs/0026-haproxy-ssl-amvara9.md`.
 
 ## Routing
 
@@ -24,7 +24,7 @@ You can override these by setting environment variables:
 ## Usage
 
 - **Local (dev):** `docker compose -f docker-compose.yml -f docker-compose.dev.yml up`. HAProxy published on **4202**; use `http://localhost:4202/`.
-- **Production (amvara9):** `docker compose -f docker-compose.yml -f docker-compose.prod.yml up`. HAProxy on **80** and **443**; certs from `certbot/haproxy-certs`.
+- **Production:** `docker compose -f docker-compose.yml -f docker-compose.prod.yml up`. HAProxy on **80** and **443**; certs from `certbot/haproxy-certs`.
 
 ## Testing
 

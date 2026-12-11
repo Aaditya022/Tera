@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Archived upstream operator tool. Never called by Tera builds or deployments.
+[ "${ALLOW_ARCHIVED_UPSTREAM_TOOLS:-0}" = 1 ] || { echo "Archived upstream tool disabled" >&2; exit 2; }
 # Trigger production deploy on amvara9 (fetches marketing artifacts + restarts stack).
 # Requires gh auth with workflow scope on satisfecho/pos.
 

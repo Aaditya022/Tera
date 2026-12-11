@@ -7,16 +7,14 @@ zerops:
           cd front
           npm ci --ignore-scripts
           npm run build -- --configuration production-static
+          node scripts/publish-sitemap.mjs
           node scripts/inject-version-into-index.js
         - |
           rm -rf web-dist
           mkdir -p web-dist
           cp -R front/dist/front/browser/. web-dist/
-          cp -R front/sites web-dist/sites
-          MARKETING_SITES_BASE=front/sites MARKETING_SITES_ROOT=/var/www/web-dist/sites sh front/scripts/generate-marketing-nginx-include.sh > web-marketing.conf
       deployFiles:
         - web-dist
-        - web-marketing.conf
         - zerops-web.conf
       cache: front/node_modules
     run:
