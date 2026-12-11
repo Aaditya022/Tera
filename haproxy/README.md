@@ -24,7 +24,7 @@ You can override these by setting environment variables:
 ## Usage
 
 - **Local (dev):** `docker compose -f docker-compose.yml -f docker-compose.dev.yml up`. HAProxy published on **4202**; use `http://localhost:4202/`.
-- **Production (amvara9):** `docker compose -f docker-compose.yml -f docker-compose.prod.yml up`. HAProxy on **80** and **443**; certs from `certbot/haproxy-certs`.
+- **Production:** `docker compose -f docker-compose.yml -f docker-compose.prod.yml up`. HAProxy on **80** and **443**; certs from `certbot/haproxy-certs`.
 
 ## Testing
 
