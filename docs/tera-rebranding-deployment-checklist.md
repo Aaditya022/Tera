@@ -83,7 +83,9 @@ must be supplied by the operator.
 - [ ] Reports, reservations, loyalty, promo settings.
 - [ ] WebSocket updates reach the UI (`ws-bridge`).
 - [ ] The automated Puppeteer scripts under `front/scripts/` run against the
-      deployed origin where applicable; upstream-only scripts are not run.
+      deployed origin where applicable; upstream-only and archived scripts are
+      not run. Deployment smoke: `BASE_URL=https://your-domain.tld npm run
+      test:deployment-smoke --prefix front`.
 
 ## 6. Rollback plan
 
