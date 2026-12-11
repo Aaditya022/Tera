@@ -15,7 +15,7 @@ Current production checks passed:
 
 ## Latest main commit
 
-`3cfde05bbe05f990aa37bac99c5a9b17cff2caef`
+`a5287a05927c2ecd61f34e239279c6aa14b56b70`
 
 ## Active development branches
 
