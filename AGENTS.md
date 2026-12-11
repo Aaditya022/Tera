@@ -93,9 +93,9 @@ See **Reservation tests (Puppeteer)** and **Demo tables** below for more test sc
 
 ## Docker: status, port, and logs
 
-**Compose files:** Local dev = `docker compose -f docker-compose.yml -f docker-compose.dev.yml`. Upstream production (amvara9) = `docker compose -f docker-compose.yml -f docker-compose.prod.yml`. Use the same `-f` list for `ps`, `logs`, `exec`, etc.
+**Compose files:** Local dev = `docker compose -f docker-compose.yml -f docker-compose.dev.yml`. Production = `docker compose -f docker-compose.yml -f docker-compose.prod.yml`. Use the same `-f` list for `ps`, `logs`, `exec`, etc.
 
-**Upstream deploy (amvara9) - migrations:** `scripts/deploy-amvara9.sh` starts only db+redis, runs `python -m app.migrate` then `python -m app.migrate --sync-idempotent` (repair when schema_version was wrong), then starts all services. So the app never serves traffic before migrations. Host access stays in operator docs. Do not copy host names, paths, or SSH steps into task files.
+**Production deploy - migrations:** The archived `scripts/deploy-amvara9.sh` is disabled unless `ALLOW_ARCHIVED_UPSTREAM_TOOLS=1` and is not part of Tera deployment. A Tera deploy flow should start only db+redis, run `python -m app.migrate` then `python -m app.migrate --sync-idempotent` (repair when schema_version was wrong), then start all services, so the app never serves traffic before migrations. Host access stays in operator docs. Do not copy host names, paths, or SSH steps into task files.
 
 When debugging the running app (e.g. frontend not loading a route, API issues):
 
