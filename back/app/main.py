@@ -16635,8 +16635,12 @@ def _revolut_create_order(
         "merchant_order_ext_ref": merchant_order_ext_ref,
     }
     if redirect_url:
+        if not allowed_http_destination(redirect_url):
+            raise HTTPException(status_code=400, detail="Invalid checkout return destination")
         payload["redirect_url"] = redirect_url
     if cancel_url:
+        if not allowed_http_destination(cancel_url):
+            raise HTTPException(status_code=400, detail="Invalid checkout cancel destination")
         payload["cancel_url"] = cancel_url
     resp = requests.post(url, json=payload, headers=headers, timeout=15)
     resp.raise_for_status()
