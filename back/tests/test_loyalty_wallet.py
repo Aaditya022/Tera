@@ -79,7 +79,7 @@ def _write_fake_google_sa(dir_path: Path) -> Path:
                 "project_id": "test",
                 "private_key_id": "abc",
                 "private_key": pem,
-                "client_email": "wallet-test@amvara.de",
+                "client_email": "wallet-test@example.org",
                 "client_id": "123",
                 "token_uri": "https://oauth2.googleapis.com/token",
             }
@@ -99,7 +99,7 @@ class TestLoyaltyWallet(PgClientTestCase):
 
         pwd = security.get_password_hash("x")
         self.admin = models.User(
-            email="wallet-admin@amvara.de",
+            email="wallet-admin@example.org",
             hashed_password=pwd,
             full_name="Admin",
             role=models.UserRole.admin,
