@@ -166,7 +166,7 @@ When testing a deployed Tera origin, the front container’s nginx must strip th
 
 ## Demo tables (seed and test)
 
-The demo restaurant (tenant id 1) should have **T01-T10**: T01-T05 with 4 seats, T06-T10 with 2 seats, on a single floor "Main". **Deploy** runs the seed automatically (`scripts/deploy-amvara9.sh`). If the database was reinitialized or tables were lost outside deploy, seed manually and run the check.
+The demo restaurant (tenant id 1) should have **T01-T10**: T01-T05 with 4 seats, T06-T10 with 2 seats, on a single floor "Main". The deployment flow should run the seed automatically (`python -m app.seeds.seed_demo_tables`). If the database was reinitialized or tables were lost outside deploy, seed manually and run the check.
 
 **Seed tables (idempotent; creates only missing tables):**
 
