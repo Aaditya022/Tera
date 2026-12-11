@@ -6,6 +6,7 @@
     "prebuild": "node scripts/get-commit-hash.js",
     "start": "node scripts/get-commit-hash.js && ng serve",
     "build": "ng build",
+    "sitemap:publish": "node scripts/publish-sitemap.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:front": "node dist/front/server/server.mjs",
