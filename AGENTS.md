@@ -40,7 +40,7 @@ Full-stack Point of Sale (POS) system.
 │   └── package.json    # Angular dependencies & scripts
 ├── docker-compose.yml       # Base services (DB, front, back, haproxy)
 ├── docker-compose.dev.yml   # Local overlay (HAProxy port 4202, no HTTPS)
-├── docker-compose.prod.yml  # Production overlay (amvara9: 80/443, SSL certs)
+├── docker-compose.prod.yml  # Production overlay (80/443, SSL certs)
 └── run.sh              # Main development entry script
 ```
 
