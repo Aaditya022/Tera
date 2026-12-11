@@ -11,10 +11,13 @@ uppercase-constant variants.
 This audit supersedes the "deferred" section of the earlier
 [`tera-branding-audit.md`](tera-branding-audit.md) (2026-11-24), which was
 produced while a live demo stack was running and intentionally limited itself to
-safe display changes. The machine-readable ledger for the current tree is
-[`tera-rebranding-inventory.tsv`](tera-rebranding-inventory.tsv).
+safe display changes. The machine-readable ledger for the Phase 1 tree is
+[`tera-rebranding-inventory.tsv`](tera-rebranding-inventory.tsv). Phase 2 deltas
+(support identity, mail-sender guards, legal copy) are recorded in
+[`tera-rebranding-changes.md`](tera-rebranding-changes.md); the ledger itself is a
+Phase 1 snapshot and was not regenerated line-by-line.
 
-## Reference counts
+## Reference counts (Phase 1 snapshot)
 
 Occurrence counts exclude the two inventory ledgers themselves (they are metadata
 about matches, not product references) and use the tracked working tree.
