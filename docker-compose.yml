@@ -68,12 +68,6 @@ services:
       - GOOGLE_ANALYTICS_MEASUREMENT_ID=${GOOGLE_ANALYTICS_MEASUREMENT_ID:-}
       # Optional: host git short hash — bind mount is ./front only (no .git); entrypoint runs get-commit-hash.js
       - COMMIT_HASH=${COMMIT_HASH:-}
-      # Marketing sites under /<slug>/ (see config/marketing-sites.json, scripts/sync-all-marketing-sites.sh)
-      - MARKETING_ARTIFACT_TOKEN=${MARKETING_ARTIFACT_TOKEN:-}
-      - SYNC_MARKETING_ON_START=${SYNC_MARKETING_ON_START:-1}
-      - MARKETING_REFRESH_EVERY_START=${MARKETING_REFRESH_EVERY_START:-0}
-      - MARKETING_SYNC_FORCE=${MARKETING_SYNC_FORCE:-0}
-      - MARKETING_NG_CONFIGURATION=${MARKETING_NG_CONFIGURATION:-production}
     volumes:
       - ./front:/app
       - /app/node_modules
