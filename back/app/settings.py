@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from email_validator import EmailNotValidError, validate_email
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -28,6 +29,34 @@ def _is_placeholder_secret(value: str) -> bool:
     return (value or "").strip().upper().startswith(_PLACEHOLDER_SECRET_PREFIX)
 
 
+_LEGACY_UPSTREAM_EMAIL_DOMAIN = "satisfecho.de"
+
+
+def _is_legacy_upstream_email(value: str) -> bool:
+    """True for addresses on the original upstream project's domain.
+
+    Tera must not send or advertise mail as the upstream identity. The check is
+    intentionally domain-based so it also catches aliases such as
+    ``noreply@satisfecho.de`` and ``support@satisfecho.de``.
+    """
+    addr = (value or "").strip().lower()
+    if "@" not in addr:
+        return False
+    domain = addr.rsplit("@", 1)[1].rstrip(".")
+    return domain == _LEGACY_UPSTREAM_EMAIL_DOMAIN or domain.endswith(
+        f".{_LEGACY_UPSTREAM_EMAIL_DOMAIN}"
+    )
+
+
+def is_deployment_mailbox(value: str) -> bool:
+    """Check a single mailbox, not a display name, list or deliverability claim."""
+    try:
+        mailbox = validate_email(value, check_deliverability=False)
+    except EmailNotValidError:
+        return False
+    return not _is_legacy_upstream_email(mailbox.normalized)
+
+
 class Settings(BaseSettings):
     """
     App configuration.
@@ -39,6 +68,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=_ENV_FILE_PATHS if _ENV_FILE_PATHS else None,
         env_file_encoding="utf-8",
+        hide_input_in_errors=True,  # Startup validation errors must not log credentials.
         extra="ignore",
     )
 
@@ -180,6 +210,17 @@ class Settings(BaseSettings):
     platform_operator_email: str = Field(
         default="",
         validation_alias="PLATFORM_OPERATOR_EMAIL",
+    )
+    # Optional support mailbox for owner/admin-granted temporary support access.
+    # No default: Tera has not invented a support address. When empty, the staff
+    # Users page hides the "Add support access" workflow.
+    support_email: str = Field(
+        default="",
+        validation_alias="SUPPORT_EMAIL",
+        description=(
+            "Optional support mailbox used to pre-fill owner/admin-granted support "
+            "access. Leave empty to hide the in-app support workflow."
+        ),
     )
 
     # Meta (Facebook / Instagram marketing OAuth + Graph API)
@@ -380,8 +421,34 @@ class Settings(BaseSettings):
             raise ValueError(
                 "Production refuses placeholder secrets: "
                 + ", ".join(bad)
-                + ". Set strong random values (see config.env.example; "
-                "deploy-amvara9.sh generates them on virgin deploy)."
+                + ". Set strong random values (see config.env.example)."
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _reject_upstream_mail_identity_in_production(self) -> "Settings":
+        """Tera must not send or advertise mail as the original upstream project.
+
+        The legacy ``noreply@satisfecho.de`` fallback stays in place for local
+        development and tests, but production refuses it once SMTP credentials
+        are configured. ``send_email`` also blocks legacy senders at runtime so
+        a tenant-level SMTP setup cannot bypass this check.
+        """
+        if not self.is_production:
+            return self
+        smtp_configured = bool(
+            (self.smtp_user or "").strip() and (self.smtp_password or "").strip()
+        )
+        if smtp_configured and not is_deployment_mailbox(self.email_from):
+            raise ValueError(
+                "Production SMTP requires a valid sender. "
+                "Set EMAIL_FROM to a mailbox on a domain you control; the legacy "
+                "noreply@satisfecho.de fallback is unsafe. "
+                "See docs/0004-deployment.md."
+            )
+        if self.support_email and not is_deployment_mailbox(self.support_email):
+            raise ValueError(
+                "Set SUPPORT_EMAIL to a valid non-upstream mailbox you control, or leave it empty."
             )
         return self
 

@@ -19,7 +19,7 @@ from .reservation_email_template import (
     render_reminder_email,
     wrap_html_email,
 )
-from .settings import settings
+from .settings import is_deployment_mailbox, settings
 
 if TYPE_CHECKING:
     from .models import Tenant
@@ -138,6 +138,13 @@ async def send_email(
 
     from_addr = from_email or cfg["from_email"]
     from_n = from_name or cfg["from_name"]
+
+    if settings.is_production and not is_deployment_mailbox(from_addr):
+        logger.error(
+            "Invalid production sender; set EMAIL_FROM or the tenant From address "
+            "to a mailbox you control."
+        )
+        return False
 
     message = MIMEMultipart("alternative")
     message["Subject"] = subject
@@ -549,6 +556,14 @@ async def test_smtp_connection(tenant: Optional["Tenant"] = None) -> dict:
         return {
             "success": False,
             "message": "SMTP credentials not configured (configure in Settings → Email or in config.env)",
+        }
+    if settings.is_production and not is_deployment_mailbox(cfg["from_email"]):
+        return {
+            "success": False,
+            "message": (
+                "Email is not configured with a Tera-owned sender. Set EMAIL_FROM "
+                "(and the tenant From address, if used) to a mailbox you control."
+            ),
         }
 
     try:

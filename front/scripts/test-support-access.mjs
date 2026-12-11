@@ -1,9 +1,14 @@
 #!/usr/bin/env node
 /**
- * Puppeteer test: /users "Add Satisfecho support" pre-fills support@satisfecho.de as admin.
+ * Puppeteer test: /users support-access workflow honors the deployment SUPPORT_EMAIL.
+ *
+ * When SUPPORT_EMAIL is set, the "Add support access" action must pre-fill that
+ * mailbox as admin. When it is unset, the action must be hidden (the workflow is
+ * intentionally unavailable so Tera never invents or reuses a support identity).
  *
  * Env:
  *   BASE_URL       App URL (default: auto-detect 4203/4202/4200)
+ *   SUPPORT_EMAIL  Deployment support mailbox from server config (optional)
  *   LOGIN_EMAIL    Admin or owner user email (required)
  *   LOGIN_PASSWORD Password
  *   HEADLESS       Default headless; set 0 for visible browser.
@@ -14,7 +19,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer-core');
 
-const SUPPORT_EMAIL = 'support@satisfecho.de';
+const SUPPORT_EMAIL = (process.env.SUPPORT_EMAIL || '').trim().toLowerCase();
 
 const CHROME_PATH =
   process.env.PUPPETEER_EXECUTABLE_PATH ||
@@ -75,19 +80,36 @@ async function main() {
       process.exit(1);
     }
 
-    await page.goto(new URL('/users', baseUrl).href, { waitUntil: 'networkidle2', timeout: 15000 });
-    await sleep(1000);
+    const [contactResponse] = await Promise.all([
+      page.waitForResponse(res => new URL(res.url()).pathname.endsWith('/public/support-contact')),
+      page.goto(new URL('/users', baseUrl).href, { waitUntil: 'networkidle2', timeout: 15000 }),
+    ]);
+    const contact = await contactResponse.json();
+    if (!contactResponse.ok() || contact.support_email?.toLowerCase() !== (SUPPORT_EMAIL || undefined)) {
+      throw new Error('Support contact response does not match the expected deployment configuration');
+    }
     if (!page.url().includes('/users')) {
       console.log('FAIL: not on /users');
       await browser.close();
       process.exit(1);
     }
 
-    const supportBtn = await page.waitForSelector('[data-testid="add-support-access"]', {
-      timeout: 8000,
-    });
+    const selector = '[data-testid="add-support-access"]';
+    const supportBtn = SUPPORT_EMAIL ? await page.waitForSelector(selector) : await page.$(selector);
+
+    if (!SUPPORT_EMAIL) {
+      if (supportBtn) {
+        console.log('FAIL: support access button should be hidden when SUPPORT_EMAIL is unset');
+        await browser.close();
+        process.exit(1);
+      }
+      console.log('OK: support access workflow hidden (SUPPORT_EMAIL unset)');
+      await browser.close();
+      process.exit(0);
+    }
+
     if (!supportBtn) {
-      console.log('FAIL: support access button not found');
+      console.log('FAIL: support access button not found while SUPPORT_EMAIL is configured');
       await browser.close();
       process.exit(1);
     }

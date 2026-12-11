@@ -728,6 +728,11 @@ export interface PublicLegalUrls {
   privacy_policy_url: string | null;
 }
 
+/** GET /public/support-contact - optional deployment support mailbox (never invented). */
+export interface PublicSupportContact {
+  support_email: string | null;
+}
+
 /** GET /reservations/book-calendar — one month of open/closed days from opening hours. */
 export interface ReservationBookCalendarDay {
   date: string;
@@ -3955,6 +3960,11 @@ export class ApiService {
   /** Product-wide legal URLs from server config (landing, auth). Public, no auth. */
   getPublicLegalUrls(): Observable<PublicLegalUrls> {
     return this.http.get<PublicLegalUrls>(`${this.apiUrl}/public/legal-urls`);
+  }
+
+  /** Optional deployment support mailbox (Users page). Public, no auth; null hides support UI. */
+  getPublicSupportContact(): Observable<PublicSupportContact> {
+    return this.http.get<PublicSupportContact>(`${this.apiUrl}/public/support-contact`);
   }
 
   /** Resolve QR/menu token or printed table name (e.g. T01) to menu token. Public, no auth. */

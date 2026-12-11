@@ -1260,6 +1260,22 @@ def get_public_legal_urls(
     }
 
 
+@app.get("/public/support-contact")
+@public_menu_ip_limit()
+def get_public_support_contact(
+    request: Request,
+    response: Response,
+) -> dict[str, str | None]:
+    """Optional deployment support mailbox for owner/admin-granted access.
+
+    Returns ``None`` when the operator has not configured ``SUPPORT_EMAIL``; the
+    staff Users page then hides the support-access workflow. Public and safe:
+    only the deliberately configured contact address is exposed.
+    """
+    support_email = (settings.support_email or "").strip()
+    return {"support_email": support_email or None}
+
+
 @app.get("/public/tenants/{tenant_ref}")
 @public_menu_ip_limit()
 def get_public_tenant(

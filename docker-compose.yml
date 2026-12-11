@@ -31,6 +31,7 @@ services:
       - SMTP_USE_TLS=${SMTP_USE_TLS:-true}
       - EMAIL_FROM=${EMAIL_FROM:-}
       - EMAIL_FROM_NAME=${EMAIL_FROM_NAME:-Tera}
+      - SUPPORT_EMAIL=${SUPPORT_EMAIL:-}
       # Platform SaaS paywall (from --env-file config.env). Default off for local/demo.
       - SAAS_PAYWALL_ENABLED=${SAAS_PAYWALL_ENABLED:-false}
       - SAAS_TRIAL_DAYS=${SAAS_TRIAL_DAYS:-14}

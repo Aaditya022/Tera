@@ -8,9 +8,6 @@ import { ConfirmationModalComponent } from '../shared/confirmation-modal.compone
 import { FocusFirstInputDirective } from '../shared/focus-first-input.directive';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-/** Legacy upstream support login for owner-granted temporary admin access (issue #257). */
-export const SUPPORT_USER_EMAIL = 'support@satisfecho.de';
-
 @Component({
   selector: 'app-users',
   standalone: true,
@@ -645,7 +642,10 @@ export class UsersComponent implements OnInit {
   showDeleteConfirm = signal(false);
   userToDelete = signal<User | null>(null);
 
-  /** True when edit modal was opened via "Add Satisfecho support" for an existing support user. */
+  /** Configured deployment support mailbox; null hides the owner/admin support-access workflow. */
+  supportEmail = signal<string | null>(null);
+
+  /** True when edit modal was opened via "Add support access" for the configured support user. */
   supportAccessFromShortcut = signal(false);
 
   // Available roles based on current user's permissions
@@ -655,6 +655,21 @@ export class UsersComponent implements OnInit {
     this.currentUser.set(this.api.getCurrentUser());
     this.loadUsers();
     this.updateAvailableRoles();
+    this.loadSupportConfig();
+  }
+
+  private loadSupportConfig() {
+    this.api.getPublicSupportContact().subscribe({
+      next: (config) => {
+        const email = (config.support_email || '').trim();
+        this.supportEmail.set(email || null);
+      },
+      error: () => this.supportEmail.set(null),
+    });
+  }
+
+  private normalizedSupportEmail(): string {
+    return (this.supportEmail() || '').trim().toLowerCase();
   }
 
   loadUsers() {
@@ -722,16 +737,19 @@ export class UsersComponent implements OnInit {
   }
 
   isSupportUser(user: User): boolean {
-    return user.email.trim().toLowerCase() === SUPPORT_USER_EMAIL;
+    const support = this.normalizedSupportEmail();
+    return !!support && user.email.trim().toLowerCase() === support;
   }
 
   isSupportEmailForm(): boolean {
-    return this.formEmail.trim().toLowerCase() === SUPPORT_USER_EMAIL;
+    const support = this.normalizedSupportEmail();
+    return !!support && this.formEmail.trim().toLowerCase() === support;
   }
 
   canManageSupportAccess(): boolean {
     const current = this.currentUser();
-    return current?.role === 'owner' || current?.role === 'admin';
+    const canManage = current?.role === 'owner' || current?.role === 'admin';
+    return !!canManage && !!this.normalizedSupportEmail();
   }
 
   canDeleteUser(user: User): boolean {
@@ -762,6 +780,8 @@ export class UsersComponent implements OnInit {
   }
 
   openSupportAccessModal() {
+    const support = this.supportEmail();
+    if (!support) return;
     const existing = this.users().find((u) => this.isSupportUser(u));
     if (existing) {
       this.openEditModal(existing, true);
@@ -769,7 +789,7 @@ export class UsersComponent implements OnInit {
     }
     this.editingUser.set(null);
     this.supportAccessFromShortcut.set(false);
-    this.formEmail = SUPPORT_USER_EMAIL;
+    this.formEmail = support;
     this.formFullName = this.translate.instant('USERS.SUPPORT_DEFAULT_NAME');
     this.formRole = 'admin';
     this.formPassword = '';
