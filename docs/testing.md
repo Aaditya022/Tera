@@ -522,7 +522,7 @@ npm run test:register --prefix front
 # Or: BASE_URL=https://your-domain.tld node front/scripts/test-register.mjs
 ```
 
-- **Env:** `BASE_URL`, `REGISTER_EMAIL`, `REGISTER_PASSWORD`, `REGISTER_FULL_NAME`, `REGISTER_TENANT_NAME`, `HEADLESS`. Uses unique email by default (`test-<timestamp>@amvara.de`).
+- **Env:** `BASE_URL`, `REGISTER_EMAIL` (required controlled test inbox; no default), `REGISTER_PASSWORD`, `REGISTER_FULL_NAME`, `REGISTER_TENANT_NAME`, `HEADLESS`.
 
 ---
 
