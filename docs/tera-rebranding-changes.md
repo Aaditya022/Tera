@@ -24,7 +24,7 @@ modifications in this pass; the earlier pass is recorded in
 | `settings/loyalty-settings.component.ts`, `settings/print-settings.component.ts` | Docs links to `satisfecho/pos/blob/master/...` | `teraDocUrl()` to `Aaditya022/Tera/blob/main/...` | Docs host is the Tera repository |
 | `orders/orders.component.ts` | Invoice OSS line linked to `github.com/satisfecho/pos`; "Satisfecho Delivery" comments | `TERA_BRANDING.repoUrl`; "Tera Delivery" comments | AGPL source link must point at the running codebase |
 | `settings/promo-settings.component.ts` | Option label `satisfecho_delivery` | Label `Tera Delivery` (value unchanged) | Display branding; persisted channel value preserved |
-| `users/users.component.ts` | Comment named Satisfecho support | Comment marks it as the legacy upstream support account | Documented compatibility; email unchanged |
+| `users/users.component.ts` | Comment named Satisfecho support | Comment marks it as the legacy upstream support account | Phase 1 documentation only; superseded by the configurable support workflow in Phase 2 |
 | `app.routes.ts` | Comment "Satisfecho marketing" | "Tera marketing" | Comment-only correction |
 
 The production Angular build was executed after these changes (see the test
@@ -41,7 +41,7 @@ removed or renamed.
 | `back/app/settings.py` | Example origins/domains `satisfecho.de`; ROADMAP comment | `your-domain.tld`; `ROADMAP.md` | Deployment-neutral examples |
 | `back/app/loyalty_wallet.py` | Google Wallet logo `https://satisfecho.de/favicon.ico` | `PUBLIC_APP_BASE_URL` + `/favicon.ico`, else Tera GitHub raw favicon | No upstream asset dependency; configurable origin |
 | `back/app/tse_service.py` | "not a claim of BSI certification by Satisfecho alone" | "...by the software authors alone" | Neutral disclaimer; TSE stub token preserved |
-| `back/app/settings.py` | `EMAIL_FROM` fallback `noreply@satisfecho.de` | Unchanged, now commented and flagged as a required deployment setting | Avoid inventing a Tera mailbox; preserve email behavior |
+| `back/app/settings.py` | `EMAIL_FROM` fallback `noreply@satisfecho.de` | Unchanged in Phase 1, commented and flagged as a required deployment setting | Avoid inventing a Tera mailbox; Phase 2 adds production startup/runtime rejection |
 
 `OrderChannel.satisfecho_delivery`, API paths, session markers, the TSE stub
 token, models, migrations, auth, payments, tax, and tenant isolation are unchanged.
@@ -61,10 +61,89 @@ token, models, migrations, auth, payments, tax, and tenant isolation are unchang
 | `docs/README.md`, `README.md` | Links to the new rebranding documents | Discoverability |
 
 Upstream-only tooling is intentionally not repointed: `front/scripts/test-amvara9-smoke.mjs`,
-`front/scripts/record-promo-video.mjs`, `front/scripts/test-support-access.mjs`,
-`front/sites/**`, `config/marketing-sites.json`, marketing/deploy scripts, and the
+`front/scripts/record-promo-video.mjs`, `front/sites/**`,
+`config/marketing-sites.json`, marketing/deploy scripts, and the
 `docs/0001-*`/`0026-*`/`0027-*`/`0029-*`/`0057-*` runbooks. See
 [`tera-legacy-compatibility.md`](tera-legacy-compatibility.md).
+
+## Phase 2 (2026-12-10): configurable support and mail identity, legal copy
+
+Phase 1 intentionally left two deployment-owned values in place: the upstream
+support account and the upstream `EMAIL_FROM` fallback. Phase 2 removes the
+active support identity and makes both values safe when a deployment is
+misconfigured, without inventing a Tera mailbox or domain.
+
+### Support access
+
+| File | Change |
+| --- | --- |
+| `back/app/settings.py` | New optional `support_email` (`SUPPORT_EMAIL`); production rejects upstream `satisfecho.de` support addresses and malformed values |
+| `back/app/main.py` | New public, rate-limited `GET /public/support-contact`; returns a configured support email or null |
+| `front/src/app/services/api.service.ts` | `PublicSupportContact` and `getPublicSupportContact()` |
+| `front/src/app/users/users.component.ts` | Removed `SUPPORT_USER_EMAIL`; loads the configured mailbox, pre-fills it, hides the support action when unset, and normalizes comparisons |
+| `front/scripts/test-support-access.mjs` | Asserts the action is hidden when `SUPPORT_EMAIL` is unset, or pre-filled when set |
+| `config.env.example`, `docs/testing.md`, deployment/legacy docs | Document `SUPPORT_EMAIL`; no default support address |
+
+The workflow still creates an owner/admin-authorized admin user only when the
+operator deliberately configures a mailbox. Existing historical database users
+are not deleted or rotated automatically; operators should review them.
+
+### Mail sender safety
+
+| File | Change |
+| --- | --- |
+| `back/app/settings.py` | `_is_legacy_upstream_email()` detects `satisfecho.de` and subdomains; production startup rejects the legacy `EMAIL_FROM` once SMTP credentials are configured, and rejects upstream/malformed `SUPPORT_EMAIL` |
+| `back/app/email_service.py` | `send_email()` refuses legacy From addresses in production; `test_smtp_connection()` reports a safe configuration error |
+| `back/tests/test_email_from_production.py` | New subprocess tests for startup acceptance/rejection plus runtime send-guard tests with `aiosmtplib.send` mocked |
+
+The local/test default remains `noreply@satisfecho.de` so
+`back/tests/test_settings_defaults.py` and development workflows are unchanged.
+Production SMTP configuration is now the trigger for startup rejection, and
+runtime sends are blocked regardless of tenant-level SMTP settings.
+
+### Legal and marketing copy
+
+Updated 15 keys in each of the 10 locale files (`ar`, `bg`, `ca`, `de`, `en`,
+`es`, `fr`, `hi`, `ur`, `zh-CN`):
+
+- Terms and privacy titles/intros no longer name the upstream service or domain;
+  platform responsibility is described as the platform operator's.
+- `LANDING.COMPANY_OPERATOR`, `ABOUT_PAGE.COMPANY_BODY`, and
+  `ABOUT_PAGE.OPEN_SOURCE_BODY` describe Tera as an independent distribution while
+  preserving Satisfecho POS / Amvara Consulting S.L. attribution.
+- `LANDING.OPEN_SOURCE_TAGLINE` is location-neutral.
+- Support labels are provider-neutral (`Add support access`, `Support`,
+  `Support` default display name).
+- `FEATURE_DETAIL` open-source benefit now points to the project issue tracker,
+  not a commercial support offer.
+- `scripts/seed-feature-detail-i18n.py` carries the same updated benefit copy so
+  re-seeding cannot reintroduce the old marketing line.
+
+`front/src/app/services/seo.service.ts` now describes Tera independently on
+`/about`; `front/scripts/test-about.mjs` asserts the upstream `Satisfecho POS`
+attribution instead of the operator name. `docs/README.md`, `README.md`,
+`docs/testing.md`, `docs/tera-legacy-compatibility.md`, and
+`docs/tera-rebranding-deployment-checklist.md` were updated to match.
+
+### Other Phase 2 changes
+
+- `.env.example`: provider test email defaults to
+  `provider@your-restaurant.com` instead of an upstream mailbox.
+- `AGENTS.md`: mail-test guidance now requires an operator-controlled inbox
+  without hardcoding an upstream address.
+- `config.env.example`: production secret replacement, host-cron, wallet Pass
+  Type ID, and mail-sender guidance no longer assume the upstream host.
+- `docs/tera-frontend-redesign-inventory.md`: new frontend redesign inventory
+  (routes, shared shells, tokens, breakpoints, complexity hotspots, dependencies).
+
+### Phase 2 verification
+
+- `npm run build`: pass in 29.29 s; same pre-existing NG8107, menu SCSS budget,
+  CommonJS, and Node deprecation warnings as Phase 1.
+- `npm test -- --watch=false --browsers=ChromeHeadless`: **18/18 pass**.
+- `git diff --check`: clean.
+- Backend tests: **not executed** (no Python/Docker); `back/tests/test_email_from_production.py`
+  must run on a capable host before deployment.
 
 ## What was not changed
 

@@ -110,7 +110,7 @@ Kitchen display and customer menu, captured from the running Tera demo on 2026-1
 | **Provider portal** | Suppliers register at `/provider/register`, log in at `/provider/login`, and manage their catalog at `/provider` (tile/list view, search, add/edit/delete products, company details). See [docs/0014-provider-portal.md](docs/0014-provider-portal.md). |
 | **Tenant branding (public)** | Per-tenant **background colour**, **primary button colour** (blue OOBE default when unset), and **header background image** for book, menu, waitlist, delivery, feedback, and reservation-view pages. Set in Settings → Business profile; optional dark overlay when a header image is used. See [docs/0028-tenant-public-branding.md](docs/0028-tenant-public-branding.md). |
 | **Public features (marketing)** | Product capabilities for prospects at **`/features`** (no login). Linked from the landing nav (“View all features”); uses the same landing site footer as the home page. |
-| **Public about** | Company / About us at **`/about`** (no login). Names **Amvara Consulting S.L.**; linked from marketing nav and footer Support. |
+| **Public about** | About Tera at **`/about`** (no login), including upstream attribution and open-source links; linked from marketing nav and footer Support. |
 
 Planned, not yet implemented: Order Phase 4 (batch operations, audit, item replacement) and a stricter “must pay before continuing” flow. Further security items (for example CAPTCHA after failed logins) are in [ROADMAP.md](ROADMAP.md).
 
@@ -150,11 +150,11 @@ preparation and the clean-database bootstrap procedure are documented in the
    ```bash
    cp config.env.example config.env
    ```
-   Local defaults are enough to start. For production or a custom domain, set `API_URL`, `WS_URL`, `CORS_ORIGINS`, and `SECRET_KEY`. Use `https://` and `wss://` in production. See [docs/0004-deployment.md](docs/0004-deployment.md). Variable meanings are in [Configuration](#configuration).
+   Local defaults are enough to start. For production or a custom domain, set `API_URL`, `WS_URL`, `CORS_ORIGINS`, `SECRET_KEY`, and a real `EMAIL_FROM` on a domain you control (the legacy fallback is rejected once production SMTP is configured). Use `https://` and `wss://` in production. See [docs/0004-deployment.md](docs/0004-deployment.md). Variable meanings are in [Configuration](#configuration).
 
 3. **Start all services**
    - **Local (development):** `docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file config.env up -d`
-   - **Production (e.g. amvara9):** `docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file config.env up -d`
+   - **Production (single host):** `docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file config.env up -d`
 
 4. **Find the app URL**
    Run `docker compose -f docker-compose.yml -f docker-compose.dev.yml ps` (or with `.prod.yml` if you used prod). Read the **PORTS** column for `haproxy` (for example `0.0.0.0:4202->4202/tcp`). The host port is the app URL. The route list is [Access Points](#access-points). If the port is not 4202, use that port in those URLs.

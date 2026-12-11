@@ -65,7 +65,7 @@ Pytest sets **`RATE_LIMIT_ENABLED=false`** via `back/tests/conftest.py` (and `pg
 
 `tests/test_public_menu_order_response.py` checks that the first public menu order response is **`created`** and the next is **`updated`** (same `order_id`).
 
-`tests/test_settings_defaults.py` asserts the **`EMAIL_FROM`** settings default is **`noreply@satisfecho.de`** (not **`example.com`**).
+`tests/test_settings_defaults.py` asserts the **`EMAIL_FROM`** settings default is **`noreply@satisfecho.de`** (not **`example.com`**) so local dev/tests keep working. Production does not rely on that fallback: when SMTP credentials are configured, startup rejects the upstream sender and `send_email` blocks any `satisfecho.de` From address at runtime. `tests/test_email_from_production.py` covers both paths.
 
 **Note:** `GET /users/me` returns **200** with JSON **`null`** when there is no session (not **401**), so the SPA auth probe does not show as a failed request for guests.
 
@@ -437,7 +437,7 @@ npm run test:about --prefix front
 # Or: BASE_URL=http://127.0.0.1:4202 node front/scripts/test-about.mjs
 ```
 
-- No login. From home, asserts footer `data-testid="landing-about"` and company line with **Amvara Consulting S.L.**; opens `/about`, asserts translated hero, company section naming Amvara Consulting S.L., no pageerror.
+- No login. From home, asserts footer `data-testid="landing-about"` and the upstream attribution line (**Satisfecho POS**); opens `/about`, asserts translated hero, the attribution section, no pageerror.
 
 ---
 
@@ -629,16 +629,15 @@ npm run test:api-docs --prefix front
 
 ---
 
-### 11c. amvara9 production smoke
+### 11c. Upstream amvara9 smoke (preserved, not for Tera deployments)
 
-Landing, login page, public book page, and `/api/health` against production. **Default `BASE_URL` is `https://www.satisfecho.de`** - set an explicit local `BASE_URL` if you do not intend to hit prod.
+This script is preserved upstream tooling: **its default `BASE_URL` is `https://www.satisfecho.de`**, the original project's site. Do not use it as a Tera production check or point it at an origin you do not own. Set an explicit local `BASE_URL` only if you intentionally run it.
 
 ```bash
-npm run test:amvara9-smoke --prefix front
-# Local override: BASE_URL=http://127.0.0.1:4202 npm run test:amvara9-smoke --prefix front
+BASE_URL=http://127.0.0.1:4202 npm run test:amvara9-smoke --prefix front
 ```
 
-- **Env:** `BASE_URL` (default production), `HEADLESS`. No login credentials.
+- **Env:** `BASE_URL` (required for local Tera use), `HEADLESS`. No login credentials.
 
 ---
 
@@ -734,16 +733,16 @@ npm run test:settings-logo --prefix front
 
 ---
 
-### 13d. Support access (Users → Add Satisfecho support)
+### 13d. Support access (Users → Add support access)
 
-Login as admin or owner, open `/users`, use **Add Satisfecho support**, and assert the form pre-fills `support@satisfecho.de` as admin.
+Supported only when the deployment sets `SUPPORT_EMAIL`. Login as admin or owner, open `/users`, and assert the support action pre-fills that configured mailbox as admin. When `SUPPORT_EMAIL` is unset, the action must be hidden - Tera never invents or reuses an upstream support address.
 
 ```bash
-npm run test:support-access --prefix front
-# Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 LOGIN_EMAIL=... LOGIN_PASSWORD=... node front/scripts/test-support-access.mjs
+SUPPORT_EMAIL=support@your-domain.tld npm run test:support-access --prefix front
+# Or: BASE_URL=http://127.0.0.1:4202 HEADLESS=1 LOGIN_EMAIL=... LOGIN_PASSWORD=... SUPPORT_EMAIL=support@your-domain.tld node front/scripts/test-support-access.mjs
 ```
 
-- **Env:** `BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD` (admin or owner), `HEADLESS`.
+- **Env:** `BASE_URL`, `SUPPORT_EMAIL` (optional; unset asserts the hidden state), `LOGIN_EMAIL`, `LOGIN_PASSWORD` (admin or owner), `HEADLESS`.
 
 ---
 
@@ -819,7 +818,7 @@ From repo root: `npm run <script> --prefix front`. From `front/`: `npm run <scri
 | `record-promo-video` | `scripts/record-promo-video.mjs` (marketing walkthrough screencast → 1080p MP4 + copyleft bed; see `docs/0075-promo-videos.md`; outputs under `tmp/promo/`) |
 | `test:features` | `scripts/test-features.mjs` (public `/features`: hero title, category sections, home/register nav; no login) |
 | `test:pricing` | `scripts/test-pricing.mjs` (public `/pricing`: QR free tier, support €50/h, live `GET /saas/config` price/trial, self-host card, billing note vs `enabled`; no login) |
-| `test:about` | `scripts/test-about.mjs` (public `/about`: footer About link, Amvara Consulting S.L. on page + footer; no login) |
+| `test:about` | `scripts/test-about.mjs` (public `/about`: footer About link, upstream Satisfecho POS attribution on page + footer; no login) |
 | Print agent (manual / API) | Backend: `pytest tests/test_print_jobs.py`; LAN dry-run: create agent in Settings → Printing, then `PRINT_AGENT_API_BASE=http://127.0.0.1:4202/api PRINT_AGENT_TOKEN=… PRINT_AGENT_DRY_RUN=1 python3 scripts/print-agent/print_agent.py` and enqueue via Orders → Print kitchen / invoice (`docs/0070-hardware-printing.md`) |
 | `test:feedback-public-i18n` | `scripts/test-feedback-public-i18n.mjs` (public `/feedback/:tenant` and `?token=`; locale picker en/de/fr/es/ca/zh-CN/hi; invalid `/feedback/0`; no raw `FEEDBACK.*` in DOM; document titles localized) |
 | `test:guest-feedback-staff` | `scripts/test-guest-feedback-staff.mjs` (staff `/guest-feedback`: login → shell + list GET; empty OK; no raw `FEEDBACK.*`; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
@@ -851,7 +850,7 @@ From repo root: `npm run <script> --prefix front`. From `front/`: `npm run <scri
 | `test:settings-otp-copy` | `scripts/test-settings-otp-copy.mjs` (Settings → Security OTP secret Copy; starts setup, checks clipboard, cancels; #377) |
 | `test:settings-otp-disable-password` | `scripts/test-settings-otp-disable-password.mjs` (Settings → Security disable OTP with account password while logged in; #401) |
 | `test:otp-recovery-codes` | `scripts/test-otp-recovery-codes.mjs` (enable OTP → save recovery codes → login with one code → reuse fails; #400) |
-| `test:support-access` | `scripts/test-support-access.mjs` (Users → Add Satisfecho support pre-fills `support@satisfecho.de`; admin/owner) |
+| `test:support-access` | `scripts/test-support-access.mjs` (Users support action honors configured `SUPPORT_EMAIL`; hidden when unset; admin/owner) |
 | `test:kitchen-timer` | `scripts/test-kitchen-timer.mjs` (Kitchen `/kitchen`: Timer settings + Waiting timer when orders exist) |
 | `test:book-whatsapp` | `scripts/test-book-whatsapp-puppeteer.mjs` (public `/book/1` WhatsApp CTA; optional `API_BASE`; no login) |
 | `test:public-book-slug` | `scripts/test-public-book-slug.mjs` (public `/{slug}/book` + numeric `/book/1` canonicalize; no login; #415) |
@@ -870,7 +869,7 @@ From repo root: `npm run <script> --prefix front`. From `front/`: `npm run <scri
 | `test:staff-delivery` | `scripts/test-staff-delivery.mjs` (staff `/staff/orders`: create Tera Delivery + edit address/phone; inherited display assertion needs updating; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
 | `test:api-docs` | `scripts/test-api-docs.mjs` (Swagger `/api/docs` + OpenAPI; no login) |
 | `test:websocket` | `scripts/test-websocket.mjs` (post-login WS on `/orders`; needs ws-bridge + `LOGIN_*` / `DEMO_LOGIN_*`) |
-| `test:amvara9-smoke` | `scripts/test-amvara9-smoke.mjs` (prod smoke: landing/login/book + `/api/health`; **default `BASE_URL=https://www.satisfecho.de`**) |
+| `test:amvara9-smoke` | `scripts/test-amvara9-smoke.mjs` (preserved upstream smoke; **default `BASE_URL=https://www.satisfecho.de`** - not a Tera deployment check, set `BASE_URL` explicitly) |
 | `test:menu-logo` | `scripts/test-menu-logo.mjs` (customer `/menu/:token` shows restaurant logo; needs `LOGIN_*` or `TABLE_TOKEN`) |
 | `test:settings-contact-tax` | `scripts/test-settings-contact-tax-dropdown.mjs` (Settings → Taxes default tax IVA options + save persistence; needs `LOGIN_*` / `DEMO_LOGIN_*`) |
 | `test:staff-menu-link` | `scripts/test-staff-menu-link-puppeteer.mjs` (staff Open menu → place order without PIN modal; needs open order + `LOGIN_*`) |
@@ -1052,6 +1051,6 @@ npm run test:bartender-role --prefix front
 ## Maintenance notes
 
 - **Selectors:** Tests use stable selectors (e.g. `[data-testid="..."]`, `.auth-card`, `.order-card`). When changing UI, update tests or add data-testids so tests stay green.
-- **Port detection:** Scripts try 4203, 4202, 4200 then fallback (e.g. satisfecho.de). For CI or fixed port, set `BASE_URL`.
+- **Port detection:** Scripts try 4203, 4202, 4200 then use their local fallback. For CI or a fixed/deployed origin, set `BASE_URL` explicitly; do not let a test drift to an upstream site.
 - **Credentials:** Never commit real credentials. Use `.env` (gitignored) or env vars; document only variable names in this file.
 - **Chrome:** Use `puppeteer-core` and system Chrome; no install of Chromium via npm (see AGENTS.md). On other OS, set `PUPPETEER_EXECUTABLE_PATH` if needed.

@@ -11,10 +11,13 @@ uppercase-constant variants.
 This audit supersedes the "deferred" section of the earlier
 [`tera-branding-audit.md`](tera-branding-audit.md) (2026-11-24), which was
 produced while a live demo stack was running and intentionally limited itself to
-safe display changes. The machine-readable ledger for the current tree is
-[`tera-rebranding-inventory.tsv`](tera-rebranding-inventory.tsv).
+safe display changes. The machine-readable ledger for the Phase 1 tree is
+[`tera-rebranding-inventory.tsv`](tera-rebranding-inventory.tsv). Phase 2 deltas
+(support identity, mail-sender guards, legal copy) are recorded in
+[`tera-rebranding-changes.md`](tera-rebranding-changes.md); the ledger itself is a
+Phase 1 snapshot and was not regenerated line-by-line.
 
-## Reference counts
+## Reference counts (Phase 1 snapshot)
 
 Occurrence counts exclude the two inventory ledgers themselves (they are metadata
 about matches, not product references) and use the tracked working tree.
@@ -76,26 +79,46 @@ Additional preserved classes:
 6. **Agent instructions:** `AGENTS.md` now names the Tera remote and `main` branch
    policy so future automation does not push to the upstream repository.
 
+## Phase 2 closure (2026-12-10)
+
+Phase 1 left the upstream support identity and sender fallback deployable. Phase 2
+closes the support and mail-branding gaps:
+
+- The hardcoded frontend support account is removed. `SUPPORT_EMAIL` is optional;
+  when empty, the Users page hides the support-access workflow. The backend exposes
+  only the deliberately configured value through the public, rate-limited
+  `/public/support-contact` endpoint.
+- Production startup rejects `EMAIL_FROM` on the upstream domain when SMTP is
+  configured, rejects upstream or malformed `SUPPORT_EMAIL`, and runtime email
+  sending refuses upstream senders. The local/test fallback remains for
+  compatibility.
+- Terms and privacy copy in all 10 locales is operator-neutral Tera copy. Upstream
+  attribution remains in About, footer, open-source copy, LICENSE, and history.
+- The feature-detail seed script no longer writes the old Amvara support line, and
+  `.env.example` uses an operator-owned provider test address placeholder.
+- Static scans also leave the new public endpoint and test-like upstream addresses
+  in `back/tests/**` unchanged: those are fixtures, not production identity.
+
 ## Risks and controls
 
 | Risk | Control |
 | --- | --- |
 | Breaking persisted delivery orders by renaming the enum | Enum, routes, session marker, and migration history untouched |
-| Breaking tenant login or support access | `support@satisfecho.de` and its workflow preserved; flagged for operator decision |
-| Misrepresenting authorship or legal promises | Attribution, LICENSE, company/legal translations preserved |
+| Breaking tenant login or support access | Support access is now configuration-driven (`SUPPORT_EMAIL`); production rejects upstream support identities and hides the action when unset |
+| Misrepresenting authorship or legal promises | Attribution, LICENSE, and history preserved; legal translations rewritten as operator-neutral Tera copy |
 | Fabricated production URLs | No Tera domain invented; placeholder documented in robots/sitemap and deployment checklist |
 | SEO regression | Origin-relative canonical/OG fallbacks; runtime service still sets absolute URLs in the browser |
-| Frontend regression | Production Angular build executed after changes; no TS/Angular errors |
+| Frontend regression | Production Angular build and 18/18 Jasmine specs pass after Phase 2 |
 | Backend regression | No business logic or schema changed; backend tests not executable in this environment (documented in the test report) |
 
 ## Unresolved items
 
-- A verified Tera production domain and support/sender mailboxes do not exist yet;
-  `PUBLIC_APP_BASE_URL`, `EMAIL_FROM`, `CORS_ORIGINS`, robots/sitemap origins, and
-  legal URLs must be configured per deployment.
-- The upstream support account (`support@satisfecho.de`) still has owner-granted
-  admin access by design. Replacing it requires a Tera-owned support identity and
-  a coordinated frontend/backend change; see the legacy compatibility document.
+- A verified Tera production domain and sender mailbox do not exist yet;
+  `PUBLIC_APP_BASE_URL`, `EMAIL_FROM`, `SUPPORT_EMAIL`, `CORS_ORIGINS`,
+  robots/sitemap origins, and legal URLs must be configured per deployment.
+- Existing historical database users for an upstream support mailbox are not
+  removed automatically. Operators should review or rotate them after configuring
+  their own `SUPPORT_EMAIL`; the frontend no longer treats them specially.
 - Upstream-operated files (`docs/0001-ci-cd-amvara9.md`, `docs/0026-*`, deploy
   scripts, marketing automation) remain as historical/upstream tooling and must
   not be run against Tera infrastructure.

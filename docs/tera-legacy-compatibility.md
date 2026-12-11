@@ -21,8 +21,8 @@ automation; this pass does not do so.
 | Migration revisions and file names under `back/alembic/versions/` | DB history | Alembic revision graph; never rename applied migrations |
 | `POS2` network/volume/container names | compose files, deploy scripts, docs | Infrastructure addresses; changing them breaks existing deployments and volumes |
 | `Gustazo` demo fixtures | i18n/demo content/seeds | Demo tenant content is data, not product branding |
-| `support@satisfecho.de` (`SUPPORT_USER_EMAIL`, backend and frontend checks) | support-access workflow | Retained upstream support identity with owner-granted admin access; see risk note |
-| `noreply@satisfecho.de` (`EMAIL_FROM` fallback) | backend settings, `config.env.example` | Safe fallback only; deployments **must** override. Not replaced because no Tera mailbox exists |
+| `SUPPORT_EMAIL` (optional deployment setting) | support-access workflow | Replaced the hardcoded upstream identity in Phase 2. Unset hides the owner/admin support action; existing DB users are untouched |
+| `noreply@satisfecho.de` (`EMAIL_FROM` fallback) | backend settings, `config.env.example`, tests | Retained only for local dev/tests. Production rejects it at startup when SMTP is configured and blocks it at send time |
 | `satisfecho-delivery` feature demo route | Angular route/feature data | Compatibility with existing links/tests |
 
 ## Legal, historical, and attribution content (preserve)
@@ -32,28 +32,28 @@ automation; this pass does not do so.
 - `README.md` upstream attribution and badges that describe the original project.
 - `docs/` historical audits, deployment reports, CI runbooks, manual operator
   notes, and upstream issue/MR links.
-- Terms-of-service and privacy translations that identify the original operator /
-  company. These were **not** rewritten as Tera legal promises; a deployment that
-  presents them as its own terms must review and replace them with its own legal
-  entity and contact details.
+- Upstream attribution in active copy (About, footer, open-source feature) and the
+  README. Active TOS/privacy text no longer names the upstream operator or domain;
+  it is operator-neutral Tera copy. A deployment must still have the resulting
+  legal text reviewed and supply its own entity/contact details.
 - Upstream marketing content (`front/sites/**`, `config/marketing-sites.json`) and
   upstream-operated tools (`test-amvara9-smoke.mjs`, `record-promo-video.mjs`,
-  `test-support-access.mjs`, marketing/deploy scripts and related docs).
+  marketing/deploy scripts and related docs). `test-support-access.mjs` now reads
+  the deployment `SUPPORT_EMAIL` instead of a hardcoded identity.
 
-## Risk note: the upstream support account
+## Support access (resolved in Phase 2)
 
-`support@satisfecho.de` is a real upstream-operated identity with owner access to
-support-enabled tenants by design. Retaining it preserves the documented support
-workflow, but it is an operational dependency on a third party. A future Tera
-release should:
+The hardcoded `support@satisfecho.de` helper constant and translations are gone.
+`SUPPORT_EMAIL` is an optional server setting; `/public/support-contact` exposes it
+to the staff Users page, which pre-fills that mailbox only when configured and
+otherwise hides the "Add support access" action. Authentication and authorization
+are unchanged: the account is still created by an owner/admin through normal user
+management, with no backend auth bypass.
 
-1. Introduce a Tera-owned support identity and make it configurable
-   (`SUPPORT_USER_EMAIL` already exists).
-2. Update the support-access checks and translations in the same change.
-3. Rotate/disable the upstream account after migrating tenants that rely on it.
-4. Document the change in the changelog and deployment checklist.
-
-This pass intentionally does not alter authentication or authorization logic.
+Existing installations may still have a user row with the old address. Phase 2
+does not delete, rename, or lock out any account. Operators should review that
+account, rotate its password, and disable/remove it when migrating away from the
+upstream support identity. No migration is required for data compatibility.
 
 ## Proposed (not executed) delivery-channel rename
 
@@ -82,4 +82,7 @@ copy of production data. `scripts/migrate-demo-to-postgres.sh` and
 - [ ] Backend test suite (requires Python + PostgreSQL/Redis; not available in the
       audit environment).
 - [ ] End-to-end delivery, support-access, and wallet tests on a running stack.
+- [ ] Production EMAIL_FROM/support-identity guards verified. Tests exist in
+      `back/tests/test_email_from_production.py` but require an approved Python
+      environment.
 - [ ] Deployment smoke test with the Tera configuration applied.

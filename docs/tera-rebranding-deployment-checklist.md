@@ -12,11 +12,11 @@ must be supplied by the operator.
 | `POSTGRES_*` | Production database credentials | Back up before upgrading |
 | `CORS_ORIGINS` | Comma-separated real frontend origin(s) | Use the Tera origin, not `satisfecho.de` |
 | `PUBLIC_APP_BASE_URL` | Public HTTPS origin, e.g. `https://pos.example.com` | Used for canonical/OG URLs, wallet logo, QR flows |
-| `EMAIL_FROM` | Tera-owned sender mailbox | The legacy `noreply@satisfecho.de` fallback is unsafe for production |
+| `EMAIL_FROM` | Tera-owned sender mailbox | Required once SMTP credentials are set: production startup rejects the legacy `noreply@satisfecho.de` sender, and sends from `satisfecho.de` are blocked at runtime |
 | SMTP settings | Real transactional mail provider | Verify SPF/DKIM/DMARC for the Tera domain |
 | `API_URL`, `WS_URL` (frontend) | Public API/WebSocket origins | Must match the deployed reverse proxy |
 | Terms / privacy URLs, company name | Tera legal entity and reviewed policies | Do not present upstream-operated legal text as Tera's own |
-| Support contact | Tera support channel | Decide whether to keep the legacy in-app support account (see compatibility doc) |
+| Support contact | `SUPPORT_EMAIL` (optional) | Leave empty to hide the in-app support workflow; set it only to a mailbox you control. Upstream support addresses are rejected in production |
 | Loyalty | Optional: Google/Apple Wallet issuer/keys | Wallet logo now derives from `PUBLIC_APP_BASE_URL/favicon.ico` |
 | SaaS/marketing flags | Only enable what is actually operated by Tera | Upstream marketing automation is off-limits |
 
@@ -43,8 +43,13 @@ must be supplied by the operator.
       migrations.
 - [ ] Check delivery flows: create a guest order, staff order, and status update;
       verify `order_channel = satisfecho_delivery` is still written and read.
-- [ ] Check support access if enabled, knowing it uses
-      `support@satisfecho.de` by default.
+- [ ] Check the support-access workflow matches `SUPPORT_EMAIL`: configured
+      mailbox pre-fills; unset hides the action. Do not use an upstream address.
+- [ ] Review existing upstream support users in each tenant. Changing `SUPPORT_EMAIL`
+      changes the shortcut only; it does not revoke anyone's access.
+- [ ] With SMTP enabled, verify a single valid operator-controlled sender (no
+      display name or address list) in `EMAIL_FROM` and tenant SMTP overrides.
+      A blank Compose value is not a valid production sender.
 - [ ] Check wallet pass generation uses the configured public origin.
 
 ## 4. Frontend build and validation

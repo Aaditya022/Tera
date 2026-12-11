@@ -29,6 +29,40 @@ Output location after changes: `front/dist/front`. Initial bundle 452.74 kB raw 
 Baseline and after builds produce the same warning set, so no regression was
 introduced by the rebranding edits.
 
+## Phase 2 verification (2026-12-10)
+
+Phase 2 added configurable support identity, production mail-sender guards,
+legal/marketing copy updates, and the frontend redesign inventory. Checks run on
+the modified worktree:
+
+| Check | Result |
+| --- | --- |
+| `npm run build` | **Pass**, 29.29 s bundle generation; same pre-existing warning set |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | **Pass**, 18/18 specs (3 spec files) |
+| `git diff --check` | Clean |
+| i18n JSON parse (10 locales) | 10/10 valid |
+| `node front/scripts/test-about.mjs` / `test-support-access.mjs` | **Not run** (require a running stack) |
+| `pytest back/tests/test_email_from_production.py` | **Not run** (no Python/Docker) |
+
+The new backend test file covers production startup rejection/acceptance and the
+runtime send guard with `aiosmtplib.send` mocked. It must be executed on a
+Python-capable host before a production rollout.
+
+### Recovery verification (2026-12-11)
+
+- Production Angular browser/server build passed (44.802 s); ChromeHeadless passed
+  all 18 Jasmine specs. All 10 locale files parse and their key paths match HEAD
+  at recovery (`54eb859`).
+- Puppeteer `test:about`, `test:features`, and `test:landing-provider-links` passed
+  against the built browser bundle on loopback using `index.csr.html` and empty
+  runtime configuration. No backend was simulated. These check UI and links only.
+- `test:landing-version` displayed the version but failed its seeded restaurant
+  assertion without the backend; `test:pricing` could not read `/api/saas/config`.
+  The authenticated support test, backend pytest, Docker build and live integration
+  suites remain blocked: no local stack, usable Python interpreter or Docker CLI.
+- Recovery tightened blank/malformed sender validation and added coverage for
+  tenant SMTP overrides. No live mail was sent.
+
 ## Verification performed
 
 - Full production Angular build, twice (baseline worktree and modified tree).
@@ -49,7 +83,7 @@ introduced by the rebranding edits.
 
 | Area | Reason | Residual risk |
 | --- | --- | --- |
-| Backend `pytest` / API tests | No Python interpreter and no Docker on host | Low: backend business logic/schema untouched; changes are docstrings, seed copy, URL constants, UA strings, wallet logo URL, and disclaimer text |
+| Backend `pytest` / API tests | No Python interpreter and no Docker on host | Low: backend business logic/schema untouched; Phase 2 adds support-email settings, one public endpoint, and mail-sender guards, covered by `test_email_from_production.py` but not executed here |
 | Database migrations | No PostgreSQL; no schema changes in this pass | None expected |
 | Live stack smoke tests | No Docker/WSL; stack cannot run | Medium: runtime behavior not exercised here; a deployment smoke test is required |
 | Puppeteer E2E (`front/scripts/*.mjs`) | Requires a running app and Chrome; no stack available | Medium: verify on the deployment host with the checklist |
@@ -58,7 +92,7 @@ introduced by the rebranding edits.
 
 These gaps are also listed in
 [`tera-rebranding-deployment-checklist.md`](tera-rebranding-deployment-checklist.md).
-No backend or E2E test is reported as passed in this document.
+No backend or full-stack E2E test is reported as passed in this document.
 
 ## Commands used
 
@@ -67,6 +101,7 @@ No backend or E2E test is reported as passed in this document.
 cd front
 npm ci --ignore-scripts
 npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
 
 # clean baseline (separate git worktree at main)
 git worktree add <temp>/tera-baseline HEAD
@@ -78,8 +113,8 @@ git worktree remove --force <temp>/tera-baseline
 
 ## Verdict
 
-Frontend compilation and static asset validation **pass**, with only the
-pre-existing warnings listed above. Backend and end-to-end verification remain
-**blocked by the environment** and must be completed on a Docker-capable host
-before production rollout. No regression was observed in the checks that could be
-executed.
+Frontend compilation, unit specs, and static asset validation **pass**, with only
+the pre-existing warnings listed above. Backend and end-to-end verification remain
+**blocked by the environment** and must be completed on a Docker/Python-capable
+host before production rollout. No regression was observed in the checks that
+could be executed.
