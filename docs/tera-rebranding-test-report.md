@@ -121,7 +121,7 @@ full-stack E2E/live mail. See the Phase 3 document for the operator checklist.
 
 | Area | Reason | Residual risk |
 | --- | --- | --- |
-| Backend `pytest` / API tests | No Python interpreter and no Docker on host | Low: backend business logic/schema untouched; Phase 2 adds support-email settings, one public endpoint, and mail-sender guards, covered by `test_email_from_production.py` but not executed here |
+| Backend `pytest` / API tests | No backend dependencies or Docker on host | Low: backend business logic/schema untouched; destination-policy tests execute standalone (3 pass), but `test_email_from_production.py` and the full suite are not executed here |
 | Database migrations | No PostgreSQL; no schema changes in this pass | None expected |
 | Live stack smoke tests | No Docker/WSL; stack cannot run | Medium: runtime behavior not exercised here; a deployment smoke test is required |
 | Puppeteer E2E (`front/scripts/*.mjs`) | Requires a running app and Chrome; no stack available | Medium: verify on the deployment host with the checklist |
