@@ -1051,6 +1051,6 @@ npm run test:bartender-role --prefix front
 ## Maintenance notes
 
 - **Selectors:** Tests use stable selectors (e.g. `[data-testid="..."]`, `.auth-card`, `.order-card`). When changing UI, update tests or add data-testids so tests stay green.
-- **Port detection:** Scripts try 4203, 4202, 4200 then fallback (e.g. satisfecho.de). For CI or fixed port, set `BASE_URL`.
+- **Port detection:** Scripts try 4203, 4202, 4200 then use their local fallback. For CI or a fixed/deployed origin, set `BASE_URL` explicitly; do not let a test drift to an upstream site.
 - **Credentials:** Never commit real credentials. Use `.env` (gitignored) or env vars; document only variable names in this file.
 - **Chrome:** Use `puppeteer-core` and system Chrome; no install of Chromium via npm (see AGENTS.md). On other OS, set `PUPPETEER_EXECUTABLE_PATH` if needed.
